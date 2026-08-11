@@ -152,9 +152,9 @@ export default function Navbar() {
               Contact
             </Link>
 
-            <Link to="/booking" className="btn-primary text-sm py-2.5 px-5 whitespace-nowrap shrink-0">
+            <a href="https://meet.zoho.ca/preet/intro" target="_blank" rel="noreferrer" className="btn-primary text-sm py-2.5 px-5 whitespace-nowrap shrink-0">
               Book Consultation
-            </Link>
+            </a>
           </div>
 
           {/* Mobile Toggle */}
@@ -226,9 +226,9 @@ export default function Navbar() {
                 Contact
               </Link>
 
-              <Link to="/booking" className="btn-primary text-center mt-3">
+              <a href="https://meet.zoho.ca/preet/intro" target="_blank" rel="noreferrer" className="btn-primary text-center mt-3">
                 Book Consultation
-              </Link>
+              </a>
             </div>
           </motion.div>
         )}
