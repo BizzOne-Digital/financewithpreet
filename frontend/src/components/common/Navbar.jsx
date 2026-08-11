@@ -23,17 +23,28 @@ const ArrowRight = () => (
 const simpleLinks = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
-  { name: 'Home Financing', path: '/home-financing' },
 ]
 
 const dropdowns = [
   {
-    name: 'Wealth Planning',
-    viewAll: '/services#wealth-planning',
+    name: 'Home Financing',
+    viewAll: '/home-financing',
     items: [
-      { name: 'Overview', path: '/services#wealth-planning' },
-      { name: 'Retirement Planning', path: '/services#wealth-planning' },
-      { name: 'Education Savings', path: '/services#wealth-planning' },
+      { name: 'Overview', path: '/home-financing' },
+      { name: 'Buying a Home', path: '/home-financing' },
+      { name: 'Renewing a Mortgage', path: '/home-financing' },
+      { name: 'Refinancing', path: '/home-financing' },
+    ],
+  },
+  {
+    name: 'Wealth Planning',
+    viewAll: '/wealth-planning',
+    items: [
+      { name: 'Overview', path: '/wealth-planning' },
+      { name: 'First Home Savings', path: '/wealth-planning/first-home-savings' },
+      { name: 'Education Planning', path: '/wealth-planning/education-planning' },
+      { name: 'Wealth Building', path: '/wealth-planning/wealth-building' },
+      { name: 'Retirement Planning', path: '/wealth-planning/retirement-planning' },
     ],
   },
   {
@@ -48,11 +59,11 @@ const dropdowns = [
   },
   {
     name: 'Learning centre',
+    viewAll: '/learning-centre',
     items: [
+      { name: 'Browse Resources', path: '/learning-centre' },
       { name: 'Blog', path: '/blog' },
-      { name: 'Buying Guides', path: '/blog' },
-      { name: 'Financial Calculators', path: '/blog' },
-      { name: 'Videos', path: '/blog' },
+      { name: 'Financial Calculators', path: '/learning-centre#tools' },
       { name: 'FAQs', path: '/faq' },
     ],
   },

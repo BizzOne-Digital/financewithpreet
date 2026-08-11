@@ -5,6 +5,8 @@ const schema = new mongoose.Schema({
   phone: String,
   subject: String,
   message: String,
+  preferredContact: String,
+  serviceInterested: String,
   status: { type: String, enum: ['new','contacted','closed'], default: 'new' },
 }, { timestamps: true })
 module.exports = mongoose.model('Lead', schema)

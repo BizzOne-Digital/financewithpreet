@@ -33,13 +33,13 @@ const MapPinIcon = () => (
 const quickLinks = [
   ['Home', '/'],
   ['About', '/about'],
-  ['Learning Centre', '/blog'],
+  ['Learning Centre', '/learning-centre'],
   ['FAQs', '/faq'],
-  ['Financial Calculators', '/blog'],
+  ['Financial Calculators', '/learning-centre#tools'],
 ]
 const serviceLinks = [
   ['Home Financing', '/home-financing'],
-  ['Wealth Planning', '/services#wealth-planning'],
+  ['Wealth Planning', '/wealth-planning'],
   ['Financial Protection', '/services#financial-protection'],
   ['Visitor to Canada Insurance', '/services#financial-protection'],
 ]

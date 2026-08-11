@@ -46,7 +46,7 @@ const pillars = [
 
 export default function FinancialJourney() {
   return (
-    <section className="py-28 bg-gray-50 relative overflow-hidden">
+    <section id="services-section" className="py-28 bg-gray-50 relative overflow-hidden scroll-mt-24">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
