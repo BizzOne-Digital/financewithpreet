@@ -43,7 +43,7 @@ const values = [
 const pillars = [
   { t: 'Mortgage Solutions', d: 'The right home financing at every stage.', to: '/home-financing' },
   { t: 'Investment Planning', d: 'Building lasting, long-term wealth.', to: '/services#wealth-planning' },
-  { t: 'Insurance Planning', d: 'Protecting what matters most to your family.', to: '/services#financial-protection' },
+  { t: 'Insurance Planning', d: 'Protecting what matters most to your family.', to: '/financial-protection' },
 ]
 
 const promises = [

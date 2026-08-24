@@ -264,13 +264,19 @@ export function FaqSection({ bg = 'beige', title = 'Frequently Asked Questions',
   )
 }
 
-export function ContinueJourney() {
+export function ContinueJourney({
+  secondTo = '/home-financing',
+  secondIcon = '🏠',
+  secondTitle = 'Explore Home Financing',
+  secondText = 'See all our mortgage solutions in one place.',
+  text = 'Whether you want to learn more or explore other solutions, we\'ve created resources to help you take the next step.',
+} = {}) {
   return (
     <section className="py-20 bg-[#F8F5F0]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <h2 className="font-serif text-2xl md:text-3xl font-bold text-navy-900 mb-4">Continue Your Financial Journey</h2>
-          <p className="text-gray-600 max-w-xl mx-auto">Whether you want to learn more or explore other mortgage solutions, we've created resources to help you take the next step.</p>
+          <p className="text-gray-600 max-w-xl mx-auto">{text}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <Link to="/learning-centre" className="flex items-center gap-4 bg-white border border-gray-200 hover:border-gold-500/40 hover:shadow-lg rounded-2xl p-6 transition-all duration-300">
@@ -280,11 +286,11 @@ export function ContinueJourney() {
               <p className="text-gray-600 text-sm">Explore guides, calculators, and financial insights.</p>
             </div>
           </Link>
-          <Link to="/home-financing" className="flex items-center gap-4 bg-white border border-gray-200 hover:border-gold-500/40 hover:shadow-lg rounded-2xl p-6 transition-all duration-300">
-            <span className="text-2xl">🏠</span>
+          <Link to={secondTo} className="flex items-center gap-4 bg-white border border-gray-200 hover:border-gold-500/40 hover:shadow-lg rounded-2xl p-6 transition-all duration-300">
+            <span className="text-2xl">{secondIcon}</span>
             <div>
-              <p className="font-semibold text-navy-900">Explore Home Financing</p>
-              <p className="text-gray-600 text-sm">See all our mortgage solutions in one place.</p>
+              <p className="font-semibold text-navy-900">{secondTitle}</p>
+              <p className="text-gray-600 text-sm">{secondText}</p>
             </div>
           </Link>
         </div>

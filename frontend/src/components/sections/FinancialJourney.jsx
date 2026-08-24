@@ -40,7 +40,7 @@ const pillars = [
     desc: 'Protecting what matters most through insurance planning.',
     items: ['Life Insurance', 'Critical Illness Insurance', 'Disability Insurance', 'Visitors to Canada Insurance', 'Group Insurance'],
     cta: 'Explore Insurance Solutions',
-    to: '/services#financial-protection',
+    to: '/financial-protection',
   },
 ]
 

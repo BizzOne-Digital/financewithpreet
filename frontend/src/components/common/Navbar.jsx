@@ -49,12 +49,13 @@ const dropdowns = [
   },
   {
     name: 'Financial Protection',
-    viewAll: '/services#financial-protection',
+    viewAll: '/financial-protection',
     items: [
-      { name: 'Overview', path: '/services#financial-protection' },
-      { name: 'Life Insurance', path: '/services#financial-protection' },
-      { name: 'Critical Illness Insurance', path: '/services#financial-protection' },
-      { name: 'Visitors Insurance', path: '/services#financial-protection' },
+      { name: 'Overview', path: '/financial-protection' },
+      { name: 'Life Insurance', path: '/life-insurance' },
+      { name: 'Critical Illness Insurance', path: '/critical-illness-insurance' },
+      { name: 'Disability Insurance', path: '/disability-insurance' },
+      { name: 'Super Visa Insurance', path: '/super-visa-insurance' },
     ],
   },
   {

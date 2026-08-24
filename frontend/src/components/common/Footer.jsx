@@ -40,8 +40,8 @@ const quickLinks = [
 const serviceLinks = [
   ['Home Financing', '/home-financing'],
   ['Wealth Planning', '/wealth-planning'],
-  ['Financial Protection', '/services#financial-protection'],
-  ['Visitor to Canada Insurance', '/services#financial-protection'],
+  ['Financial Protection', '/financial-protection'],
+  ['Visitor to Canada Insurance', '/super-visa-insurance'],
 ]
 
 export default function Footer() {

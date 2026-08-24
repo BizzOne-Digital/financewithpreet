@@ -5,6 +5,9 @@ import FloatingActions from './components/common/FloatingActions'
 import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
+import FinancialProtection from './pages/FinancialProtection'
+import InsuranceSub from './pages/InsuranceSub'
+import ProtectionAssessment from './pages/ProtectionAssessment'
 import HomeFinancing from './pages/HomeFinancing'
 import HomeFinancingSub from './pages/HomeFinancingSub'
 import WealthPlanning from './pages/WealthPlanning'
@@ -35,6 +38,14 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/financial-protection" element={<FinancialProtection />} />
+        <Route path="/protection-assessment" element={<ProtectionAssessment />} />
+        <Route path="/life-insurance" element={<InsuranceSub slug="life-insurance" />} />
+        <Route path="/critical-illness-insurance" element={<InsuranceSub slug="critical-illness-insurance" />} />
+        <Route path="/disability-insurance" element={<InsuranceSub slug="disability-insurance" />} />
+        <Route path="/super-visa-insurance" element={<InsuranceSub slug="super-visa-insurance" />} />
+        <Route path="/childrens-insurance" element={<InsuranceSub slug="childrens-insurance" />} />
+        <Route path="/health-dental-insurance" element={<InsuranceSub slug="health-dental-insurance" />} />
         <Route path="/home-financing" element={<HomeFinancing />} />
         <Route path="/home-financing/:slug" element={<HomeFinancingSub />} />
         <Route path="/wealth-planning" element={<WealthPlanning />} />

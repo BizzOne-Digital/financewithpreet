@@ -15,7 +15,7 @@ const CalcIcon = () => <svg width="26" height="26" viewBox="0 0 24 24" fill="non
 const categories = [
   { icon: <HomeIcon />, title: 'Home Financing', desc: 'Buying your first home, refinancing, renewals, HELOCs and mortgage tips.', cta: 'Explore Mortgage Resources', to: '/home-financing' },
   { icon: <ChartIcon />, title: 'Wealth Planning', desc: 'Investing, retirement planning, RESPs, FHSAs and wealth building.', cta: 'Explore Wealth Resources', to: '/wealth-planning' },
-  { icon: <ShieldIcon />, title: 'Financial Protection', desc: 'Life insurance, critical illness, disability and family protection.', cta: 'Explore Protection Resources', to: '/services#financial-protection' },
+  { icon: <ShieldIcon />, title: 'Financial Protection', desc: 'Life insurance, critical illness, disability and family protection.', cta: 'Explore Protection Resources', to: '/financial-protection' },
 ]
 
 const smallGuides = ['TFSA vs RRSP', 'How Much Life Insurance Do I Need?', 'Mortgage Renewal Checklist', 'RESP Explained']
@@ -24,8 +24,8 @@ const guides = [
   { title: "First-Time Home Buyer's Guide", tag: 'Home Financing', to: '/blog' },
   { title: 'FHSA Explained', tag: 'First Home Savings', to: '/wealth-planning/first-home-savings' },
   { title: 'New Parent Financial Planning Guide', tag: 'Education Planning', to: '/wealth-planning/education-planning' },
-  { title: 'Life Insurance Needs', tag: 'Life Insurance', to: '/services#financial-protection' },
-  { title: 'Critical Illness Explained', tag: 'Critical Illness Insurance', to: '/services#financial-protection' },
+  { title: 'Life Insurance Needs', tag: 'Life Insurance', to: '/life-insurance' },
+  { title: 'Critical Illness Explained', tag: 'Critical Illness Insurance', to: '/critical-illness-insurance' },
   { title: 'Debt Consolidation Explained', tag: 'Mortgage Refinancing', to: '/home-financing' },
 ]
 
