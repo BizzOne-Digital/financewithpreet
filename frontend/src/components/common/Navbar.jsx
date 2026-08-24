@@ -125,9 +125,9 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.18 }}
-                      className="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-64"
+                      className="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-64 z-50"
                     >
-                      <div className="bg-navy-900/98 backdrop-blur-xl border border-gold-500/15 rounded-2xl shadow-navy-lg overflow-hidden p-2">
+                      <div className="bg-navy-900 border border-gold-500/15 rounded-2xl shadow-navy-lg overflow-hidden p-2">
                         {d.items.map(it => (
                           <Link key={it.name} to={it.path}
                             className="block px-4 py-2.5 rounded-xl text-sm text-gray-300 hover:text-gold-300 hover:bg-gold-500/10 transition-colors duration-150">
