@@ -1,19 +1,24 @@
 import { useState, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import Layout from '../components/common/Layout'
 import CTA from '../components/sections/CTA'
 
+const CATEGORIES = ['Home Financing', 'Wealth Planning', 'Financial Protection', 'General']
+
 const faqs = [
-  { q: 'Is the initial consultation really free?', a: 'Absolutely. Your first consultation with us is completely free with no obligation whatsoever. We believe in earning your trust first before discussing any financial products or services.' },
-  { q: 'Do I need to have a lot of money to start?', a: 'Not at all. Many of our clients start with very modest budgets. Whether you can save $50 or $5,000 a month, we have strategies and solutions that work for your current situation and grow with you.' },
-  { q: 'What is a TFSA and how much can I contribute?', a: 'A Tax-Free Savings Account (TFSA) lets your investments grow completely tax-free. For 2024, the annual contribution limit is $7,000. Unused contribution room carries forward, so if you\'ve never opened one, you could have up to $95,000 in room.' },
-  { q: 'What is an RESP and how does the government grant work?', a: 'A Registered Education Savings Plan (RESP) is a tax-sheltered account for your child\'s education. The government matches 20% of your contributions through the Canada Education Savings Grant (CESG), up to $500 per year — that\'s free money for your child\'s future.' },
-  { q: 'How much life insurance do I actually need?', a: 'A common guideline is 10-12x your annual income, but the right amount depends on your debts, number of dependents, lifestyle, and goals. We do a thorough needs analysis to find the right coverage at the right price.' },
-  { q: 'Can I work with you if I already have coverage elsewhere?', a: 'Yes. We offer free policy reviews to ensure your existing coverage is adequate and competitively priced. Many clients find they are over-paying or under-insured with their current policies.' },
-  { q: 'Do you serve clients across all of Canada?', a: 'Yes! We serve clients across all provinces and territories in Canada. Most of our consultations are done virtually via video call, phone, or Zoom, making it convenient no matter where you are.' },
-  { q: 'How do you get paid?', a: 'For insurance products, we are compensated by the insurance company through commissions — there is no out-of-pocket cost to you. For investment planning, we will always be transparent about any fees involved upfront.' },
-  { q: 'Do you offer services in Punjabi?', a: 'Yes! We are fully bilingual and can serve you in both English and Punjabi. We want you to feel completely comfortable and understood throughout the process.' },
-  { q: 'How long does the process take from first call to having coverage?', a: 'The timeline varies by product. Term life insurance can sometimes be approved within 24-48 hours. More complex applications may take 2-4 weeks. We guide you through every step and keep you informed throughout.' },
+  { cat: 'Home Financing', q: 'How much down payment do I need?', a: 'For many owner-occupied homes, the minimum starts at 5%, with higher requirements applying to portions of the purchase price above certain thresholds. Rules can change, so confirm your specific situation at time of purchase.' },
+  { cat: 'Home Financing', q: 'Should I refinance or renew my mortgage?', a: 'A renewal generally involves entering a new term when your existing one ends. Refinancing changes the mortgage structure and may involve increasing the amount borrowed.' },
+  { cat: 'Home Financing', q: 'What documents do I need for a mortgage application?', a: 'Identification, proof of income, Notice of Assessment, bank statements, existing debt information, and your purchase agreement once accepted. Self-employed applicants may need additional documentation.' },
+  { cat: 'Wealth Planning', q: 'What\'s the difference between a TFSA and RRSP?', a: 'An RRSP gives you a tax deduction today and you pay tax on withdrawal in retirement. A TFSA gives no deduction today, but growth and withdrawals are 100% tax-free. Most families benefit from using both strategically.' },
+  { cat: 'Wealth Planning', q: 'What is an RESP and how does the government grant work?', a: 'A Registered Education Savings Plan (RESP) is a tax-sheltered account for your child\'s education. The government matches 20% of your contributions through the CESG, up to $500 per year.' },
+  { cat: 'Wealth Planning', q: 'Do I need to have a lot of money to start investing?', a: 'Not at all. Many clients start with modest budgets. Whether you can save $50 or $5,000 a month, we have strategies that work for your situation and grow with you.' },
+  { cat: 'Financial Protection', q: 'How much life insurance should I have?', a: 'A common guideline is 10–12x your annual income, but the right amount depends on your debts, number of dependents, lifestyle, and goals. We do a thorough needs analysis to find the right coverage.' },
+  { cat: 'Financial Protection', q: 'Can I work with you if I already have coverage elsewhere?', a: 'Yes. We offer free policy reviews to ensure your existing coverage is adequate and competitively priced.' },
+  { cat: 'General', q: 'Is the initial consultation really free?', a: 'Absolutely. Your first consultation is completely free with no obligation. We believe in earning your trust first before discussing any financial products or services.' },
+  { cat: 'General', q: 'Do you serve clients across all of Canada?', a: 'Yes! We serve clients across all provinces and territories, mostly through virtual consultations via video call, phone, or Zoom.' },
+  { cat: 'General', q: 'How do you get paid?', a: 'For insurance products, we are compensated by the insurance company through commissions — no out-of-pocket cost to you. For investment planning, we are always transparent about any fees upfront.' },
+  { cat: 'General', q: 'Do you offer services in Punjabi?', a: 'Yes! We are fully bilingual and can serve you in both English and Punjabi.' },
 ]
 
 function FAQItem({ faq, index, open, onToggle }) {
@@ -66,6 +71,17 @@ function FAQItem({ faq, index, open, onToggle }) {
 
 export default function FAQ() {
   const [open, setOpen] = useState(null)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const initial = (searchParams.get('category') || '').split(',').filter(Boolean)
+  const [active, setActive] = useState(initial)
+
+  const toggle = (cat) => {
+    const next = active.includes(cat) ? active.filter(c => c !== cat) : [...active, cat]
+    setActive(next)
+    setSearchParams(next.length ? { category: next.join(',') } : {})
+  }
+
+  const filtered = active.length ? faqs.filter(f => active.includes(f.cat)) : faqs
 
   return (
     <Layout>
@@ -82,25 +98,44 @@ export default function FAQ() {
             Frequently Asked <span className="text-gold-400">Questions</span>
           </h1>
           <div className="w-16 h-0.5 bg-gold-500 mx-auto mb-6" />
-          <p className="text-gray-300 text-lg max-w-xl mx-auto">
+          <p className="text-gray-300 text-lg max-w-xl mx-auto mb-8">
             Get answers to the most common questions Canadian families ask about financial planning.
           </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {CATEGORIES.map(cat => (
+              <button key={cat} onClick={() => toggle(cat)}
+                className={`px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
+                  active.includes(cat) ? 'bg-gold-500 border-gold-500 text-navy-900' : 'border-white/20 text-gray-300 hover:border-gold-500/50'
+                }`}>
+                {cat}
+              </button>
+            ))}
+            {active.length > 0 && (
+              <button onClick={() => { setActive([]); setSearchParams({}) }} className="px-4 py-2 rounded-full text-sm font-medium text-gray-400 hover:text-white">
+                Clear filters
+              </button>
+            )}
+          </div>
         </motion.div>
       </section>
 
       <section className="py-24 bg-navy-900">
         <div className="max-w-2xl mx-auto px-4">
-          <div className="space-y-3">
-            {faqs.map((faq, i) => (
-              <FAQItem
-                key={i}
-                faq={faq}
-                index={i}
-                open={open === i}
-                onToggle={() => setOpen(open === i ? null : i)}
-              />
-            ))}
-          </div>
+          {filtered.length === 0 ? (
+            <p className="text-center text-gray-400">No questions found for the selected categories.</p>
+          ) : (
+            <div className="space-y-3">
+              {filtered.map((faq, i) => (
+                <FAQItem
+                  key={faq.q}
+                  faq={faq}
+                  index={i}
+                  open={open === faq.q}
+                  onToggle={() => setOpen(open === faq.q ? null : faq.q)}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

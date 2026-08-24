@@ -6,9 +6,11 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
 import HomeFinancing from './pages/HomeFinancing'
+import HomeFinancingSub from './pages/HomeFinancingSub'
 import WealthPlanning from './pages/WealthPlanning'
 import WealthPlanningSub from './pages/WealthPlanningSub'
 import LearningCentre from './pages/LearningCentre'
+import LearningArticles from './pages/LearningArticles'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import FAQ from './pages/FAQ'
@@ -34,9 +36,11 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/home-financing" element={<HomeFinancing />} />
+        <Route path="/home-financing/:slug" element={<HomeFinancingSub />} />
         <Route path="/wealth-planning" element={<WealthPlanning />} />
         <Route path="/wealth-planning/:slug" element={<WealthPlanningSub />} />
         <Route path="/learning-centre" element={<LearningCentre />} />
+        <Route path="/learning-centre/articles" element={<LearningArticles />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/faq" element={<FAQ />} />

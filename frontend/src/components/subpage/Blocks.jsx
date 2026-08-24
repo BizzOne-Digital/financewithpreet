@@ -1,0 +1,315 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
+
+export const ArrowRight = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+)
+const PlusIcon = ({ open }) => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className={`transition-transform duration-300 ${open ? 'rotate-45' : ''}`}>
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </svg>
+)
+const CheckIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+)
+
+const CTA_BUTTON_URL = 'https://meet.zoho.ca/preet/mortgage-consultation'
+const APPLY_URL = 'https://app.canadianmortgageapp.com/app/preet'
+
+function ExternalOrInternal({ href, children, className }) {
+  if (!href) return null
+  if (href.startsWith('/')) return <Link to={href} className={className}>{children}</Link>
+  return <a href={href} target="_blank" rel="noreferrer" className={className}>{children}</a>
+}
+
+export function SubHero({ badge, title, text, primaryCta, primaryHref = APPLY_URL, secondaryCta, secondaryHref = CTA_BUTTON_URL, image }) {
+  return (
+    <section className="relative bg-navy-950 text-white pt-40 pb-24 overflow-hidden">
+      <div className="absolute inset-0">
+        <img src={image} alt="" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-navy-950/65" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-navy-950/30" />
+      </div>
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
+      <motion.div
+        initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
+        className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+      >
+        {badge && <span className="gold-label">{badge}</span>}
+        <h1 className="font-serif text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">{title}</h1>
+        <div className="w-16 h-0.5 bg-gold-500 mx-auto mb-6" />
+        {Array.isArray(text) ? text.map((p, i) => (
+          <p key={i} className="text-gray-300 text-lg mb-4 last:mb-10">{p}</p>
+        )) : <p className="text-gray-300 text-lg mb-10">{text}</p>}
+        <div className="flex flex-wrap justify-center gap-4">
+          {primaryCta && <ExternalOrInternal href={primaryHref} className="btn-primary">{primaryCta}</ExternalOrInternal>}
+          {secondaryCta && <ExternalOrInternal href={secondaryHref} className="btn-outline">{secondaryCta}</ExternalOrInternal>}
+        </div>
+      </motion.div>
+    </section>
+  )
+}
+
+const bgMap = { white: 'bg-white', beige: 'bg-[#F8F5F0]', grey: 'bg-gray-50', lightgrey: 'bg-[#F5F5F5]', navy: 'bg-navy-950 text-white' }
+
+export function TextBlock({ bg = 'white', label, title, text, linkText, linkHref, callout }) {
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+          {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
+          <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-6 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{title}</h2>
+          {(Array.isArray(text) ? text : [text]).filter(Boolean).map((p, i) => (
+            <p key={i} className={`leading-relaxed mb-4 ${bg === 'navy' ? 'text-gray-300' : 'text-gray-600'}`}>
+              {p}{i === 0 && linkText && linkHref && (
+                <> <Link to={linkHref} className="text-gold-600 font-semibold hover:text-gold-700 underline">{linkText}</Link></>
+              )}
+            </p>
+          ))}
+          {callout && (
+            <div className={`mt-6 rounded-xl border-l-4 border-gold-500 p-5 ${bg === 'navy' ? 'bg-white/5' : 'bg-gold-500/5'}`}>
+              <p className={`text-sm leading-relaxed font-medium ${bg === 'navy' ? 'text-gray-200' : 'text-navy-800'}`}>{callout}</p>
+            </div>
+          )}
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+export function CardGrid({ bg = 'white', label, title, text, cards, cols = 3, cta }) {
+  const colClass = cols === 2 ? 'sm:grid-cols-2' : cols === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : cols === 6 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3'
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {(title || text) && (
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
+            className="text-center mb-12">
+            {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
+            {title && <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-4 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{title}</h2>}
+            <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-4" />
+            {text && <p className={`max-w-2xl mx-auto ${bg === 'navy' ? 'text-gray-300' : 'text-gray-600'}`}>{text}</p>}
+          </motion.div>
+        )}
+        <div className={`grid grid-cols-1 ${colClass} gap-5`}>
+          {cards.map((c, i) => (
+            <motion.div key={c.title}
+              initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-30px' }} transition={{ duration: 0.45, delay: (i % 6) * 0.06 }}
+              className={`flex flex-col rounded-2xl p-6 border transition-all duration-300 ${bg === 'navy' ? 'bg-white/5 border-white/10 hover:border-gold-500/40' : 'bg-gray-50 border-gray-200 hover:border-gold-500/40 hover:shadow-lg'}`}>
+              {c.icon && <div className="text-2xl mb-3 leading-none">{c.icon}</div>}
+              <h3 className={`font-semibold mb-2 text-[15px] ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{c.title}</h3>
+              {c.desc && <p className={`text-sm leading-relaxed ${bg === 'navy' ? 'text-gray-400' : 'text-gray-600'}`}>{c.desc}</p>}
+              {c.to && (
+                <Link to={c.to} className="inline-flex items-center gap-2 text-gold-600 font-semibold text-sm mt-3">
+                  {c.linkText || 'Learn More'} <ArrowRight />
+                </Link>
+              )}
+            </motion.div>
+          ))}
+        </div>
+        {cta && (
+          <div className="text-center mt-10">
+            <ExternalOrInternal href={cta.href} className="btn-primary inline-block">{cta.label}</ExternalOrInternal>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export function StepTimeline({ bg = 'white', label, title, text, steps, cta }) {
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
+          className="text-center mb-12">
+          {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
+          {title && <h2 className="font-serif text-2xl md:text-3xl font-bold text-navy-900 mb-4">{title}</h2>}
+          <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-4" />
+          {text && <p className="text-gray-600 max-w-2xl mx-auto">{text}</p>}
+        </motion.div>
+        <div className="space-y-4">
+          {steps.map((s, i) => (
+            <motion.div key={s.title}
+              initial={{ opacity: 0, x: -15 }} whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-30px' }} transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="flex gap-4 bg-gray-50 border border-gray-200 rounded-xl p-5">
+              <span className="font-serif text-xl font-bold text-gold-500 flex-shrink-0 w-10">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 className="font-semibold text-navy-900 mb-1">{s.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{s.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        {cta && (
+          <div className="text-center mt-10">
+            <ExternalOrInternal href={cta.href} className="btn-primary inline-block">{cta.label}</ExternalOrInternal>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export function CompareTable({ bg = 'white', title, text, columns, rows, note }) {
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+          {title && <h2 className="font-serif text-2xl md:text-3xl font-bold text-navy-900 mb-3 text-center">{title}</h2>}
+          <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-4" />
+          {text && <p className="text-gray-600 text-center max-w-2xl mx-auto mb-10">{text}</p>}
+          <div className="overflow-x-auto rounded-xl border border-gray-200">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-navy-900 text-white">
+                  {columns.map(c => <th key={c} className="px-4 py-3 text-left font-semibold whitespace-nowrap">{c}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r, i) => (
+                  <tr key={i} className={i % 2 ? 'bg-gray-50' : 'bg-white'}>
+                    {r.map((cell, j) => <td key={j} className="px-4 py-3 text-gray-700 border-t border-gray-100">{cell}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {note && <p className="text-gray-600 mt-6 leading-relaxed">{note}</p>}
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+export function ChecklistTwoCol({ bg = 'white', title, text, colA, colB, note }) {
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          {title && <h2 className="font-serif text-2xl md:text-3xl font-bold text-navy-900 mb-4">{title}</h2>}
+          <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-4" />
+          {text && <p className="text-gray-600 max-w-2xl mx-auto">{text}</p>}
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          {[colA, colB].filter(Boolean).map((col, ci) => (
+            <div key={ci}>
+              {col.heading && <h3 className="font-semibold text-navy-900 mb-4">{col.heading}</h3>}
+              <ul className="space-y-3">
+                {col.items.map(item => (
+                  <li key={item} className="flex items-start gap-3 text-gray-700 text-sm">
+                    <span className="w-5 h-5 bg-gold-500/15 rounded-full flex items-center justify-center text-gold-600 flex-shrink-0 mt-0.5"><CheckIcon /></span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        {note && <p className="text-gray-500 text-sm mt-8 italic">{note}</p>}
+      </div>
+    </section>
+  )
+}
+
+export function BulletList({ bg = 'white', title, text, items, closing }) {
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        {title && <h2 className="font-serif text-2xl md:text-3xl font-bold text-navy-900 mb-4 text-center">{title}</h2>}
+        <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-6" />
+        {text && <p className="text-gray-600 mb-6 text-center max-w-2xl mx-auto">{text}</p>}
+        <ul className="space-y-3 max-w-xl mx-auto">
+          {items.map(item => (
+            <li key={item} className="flex items-start gap-3 text-gray-700 text-sm bg-gray-50 border border-gray-200 rounded-lg p-4">
+              <span className="w-5 h-5 bg-gold-500/15 rounded-full flex items-center justify-center text-gold-600 flex-shrink-0 mt-0.5"><CheckIcon /></span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        {closing && <p className="text-navy-900 font-semibold text-center mt-8">{closing}</p>}
+      </div>
+    </section>
+  )
+}
+
+function FaqRow({ q, a }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="border-b border-gray-200 py-5">
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between text-left gap-4">
+        <span className="font-semibold text-navy-900 text-[15px]">{q}</span>
+        <span className="text-gold-600 flex-shrink-0"><PlusIcon open={open} /></span>
+      </button>
+      {open && <div className="text-gray-600 text-sm leading-relaxed mt-3 pr-8 space-y-2">
+        {a.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
+      </div>}
+    </div>
+  )
+}
+
+export function FaqSection({ bg = 'beige', title = 'Frequently Asked Questions', items }) {
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="font-serif text-2xl md:text-3xl font-bold text-navy-900 mb-10 text-center">{title}</h2>
+        <div>
+          {items.map((f, i) => <FaqRow key={i} q={f.q} a={f.a} />)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function ContinueJourney() {
+  return (
+    <section className="py-20 bg-[#F8F5F0]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold text-navy-900 mb-4">Continue Your Financial Journey</h2>
+          <p className="text-gray-600 max-w-xl mx-auto">Whether you want to learn more or explore other mortgage solutions, we've created resources to help you take the next step.</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <Link to="/learning-centre" className="flex items-center gap-4 bg-white border border-gray-200 hover:border-gold-500/40 hover:shadow-lg rounded-2xl p-6 transition-all duration-300">
+            <span className="text-2xl">📚</span>
+            <div>
+              <p className="font-semibold text-navy-900">Continue Learning</p>
+              <p className="text-gray-600 text-sm">Explore guides, calculators, and financial insights.</p>
+            </div>
+          </Link>
+          <Link to="/home-financing" className="flex items-center gap-4 bg-white border border-gray-200 hover:border-gold-500/40 hover:shadow-lg rounded-2xl p-6 transition-all duration-300">
+            <span className="text-2xl">🏠</span>
+            <div>
+              <p className="font-semibold text-navy-900">Explore Home Financing</p>
+              <p className="text-gray-600 text-sm">See all our mortgage solutions in one place.</p>
+            </div>
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function SubFinalCta({ title, text, primaryLabel = 'Book a Mortgage Consultation', primaryHref = CTA_BUTTON_URL, secondaryLabel = 'Start My Mortgage Application', secondaryHref = APPLY_URL }) {
+  return (
+    <section className="py-24 bg-navy-950 relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/50 to-transparent" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-gold-500/6 blur-[100px] rounded-full pointer-events-none" />
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+        className="relative z-10 max-w-2xl mx-auto px-4 text-center">
+        <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-4">{title}</h2>
+        <div className="w-16 h-0.5 bg-gold-500 mx-auto mb-6" />
+        <p className="text-gray-300 text-lg mb-10">{text}</p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <ExternalOrInternal href={primaryHref} className="btn-primary">{primaryLabel}</ExternalOrInternal>
+          <ExternalOrInternal href={secondaryHref} className="btn-outline">{secondaryLabel}</ExternalOrInternal>
+        </div>
+      </motion.div>
+    </section>
+  )
+}
+
+export { CTA_BUTTON_URL, APPLY_URL }

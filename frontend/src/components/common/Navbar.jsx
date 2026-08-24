@@ -31,9 +31,9 @@ const dropdowns = [
     viewAll: '/home-financing',
     items: [
       { name: 'Overview', path: '/home-financing' },
-      { name: 'Buying a Home', path: '/home-financing' },
-      { name: 'Renewing a Mortgage', path: '/home-financing' },
-      { name: 'Refinancing', path: '/home-financing' },
+      { name: 'Buying a Home', path: '/home-financing/buying-a-home' },
+      { name: 'Renewing a Mortgage', path: '/home-financing/mortgage-renewal' },
+      { name: 'Refinancing', path: '/home-financing/mortgage-refinancing' },
     ],
   },
   {
@@ -113,10 +113,10 @@ export default function Navbar() {
               <div key={d.name} className="relative shrink-0"
                 onMouseEnter={() => setActiveDrop(d.name)}
                 onMouseLeave={() => setActiveDrop(null)}>
-                <button className="flex items-center gap-1.5 font-medium text-sm whitespace-nowrap text-gray-300 hover:text-gold-300 transition-colors duration-200 py-1">
+                <Link to={d.viewAll || '#'} className="flex items-center gap-1.5 font-medium text-sm whitespace-nowrap text-gray-300 hover:text-gold-300 transition-colors duration-200 py-1">
                   {d.name}
                   <span className={`transition-transform duration-200 ${activeDrop === d.name ? 'rotate-180 text-gold-400' : ''}`}><ChevronDown /></span>
-                </button>
+                </Link>
 
                 <AnimatePresence>
                   {activeDrop === d.name && (
