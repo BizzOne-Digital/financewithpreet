@@ -20,6 +20,7 @@ const APPLY_URL = 'https://app.canadianmortgageapp.com/app/preet'
 function ExternalOrInternal({ href, children, className }) {
   if (!href) return null
   if (href.startsWith('/')) return <Link to={href} className={className}>{children}</Link>
+  if (href.startsWith('#')) return <a href={href} className={className}>{children}</a>
   return <a href={href} target="_blank" rel="noreferrer" className={className}>{children}</a>
 }
 
@@ -59,14 +60,17 @@ export function TextBlock({ bg = 'white', label, title, text, linkText, linkHref
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
           {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
-          <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-6 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{title}</h2>
+          {title && <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-6 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{title}</h2>}
           {(Array.isArray(text) ? text : [text]).filter(Boolean).map((p, i) => (
             <p key={i} className={`leading-relaxed mb-4 ${bg === 'navy' ? 'text-gray-300' : 'text-gray-600'}`}>
               {p}{i === 0 && linkText && linkHref && (
-                <> <Link to={linkHref} className="text-gold-600 font-semibold hover:text-gold-700 underline">{linkText}</Link></>
+                <> <ExternalOrInternal href={linkHref} className="text-gold-600 font-semibold hover:text-gold-700 underline">{linkText}</ExternalOrInternal></>
               )}
             </p>
           ))}
+          {(Array.isArray(text) ? text : [text]).filter(Boolean).length === 0 && linkText && linkHref && (
+            <ExternalOrInternal href={linkHref} className="inline-flex items-center gap-2 text-gold-600 font-semibold hover:text-gold-700">{linkText} <ArrowRight /></ExternalOrInternal>
+          )}
           {callout && (
             <div className={`mt-6 rounded-xl border-l-4 border-gold-500 p-5 ${bg === 'navy' ? 'bg-white/5' : 'bg-gold-500/5'}`}>
               <p className={`text-sm leading-relaxed font-medium ${bg === 'navy' ? 'text-gray-200' : 'text-navy-800'}`}>{callout}</p>
@@ -299,7 +303,7 @@ export function ContinueJourney({
   )
 }
 
-export function SubFinalCta({ title, text, primaryLabel = 'Book a Mortgage Consultation', primaryHref = CTA_BUTTON_URL, secondaryLabel = 'Start My Mortgage Application', secondaryHref = APPLY_URL }) {
+export function SubFinalCta({ title, text, contact = false, primaryLabel = 'Book a Mortgage Consultation', primaryHref = CTA_BUTTON_URL, secondaryLabel = 'Start My Mortgage Application', secondaryHref = APPLY_URL }) {
   return (
     <section className="py-24 bg-navy-950 relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/50 to-transparent" />
@@ -311,7 +315,17 @@ export function SubFinalCta({ title, text, primaryLabel = 'Book a Mortgage Consu
         <p className="text-gray-300 text-lg mb-10">{text}</p>
         <div className="flex flex-wrap justify-center gap-4">
           <ExternalOrInternal href={primaryHref} className="btn-primary">{primaryLabel}</ExternalOrInternal>
-          <ExternalOrInternal href={secondaryHref} className="btn-outline">{secondaryLabel}</ExternalOrInternal>
+          {contact ? (
+            <>
+              <a href="tel:8732882055" className="inline-flex items-center justify-center gap-3 border-2 border-gold-500 bg-gold-500/10 text-gold-300 hover:border-gold-400 hover:bg-gold-500/20 font-bold px-8 py-3 rounded-lg transition-all duration-300">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+                (873) 288-2055
+              </a>
+              <a href="https://wa.me/18732882055" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-8 py-3 rounded-lg transition-all duration-300">WhatsApp</a>
+            </>
+          ) : (
+            <ExternalOrInternal href={secondaryHref} className="btn-outline">{secondaryLabel}</ExternalOrInternal>
+          )}
         </div>
       </motion.div>
     </section>

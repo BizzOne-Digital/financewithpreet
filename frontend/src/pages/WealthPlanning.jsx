@@ -3,12 +3,26 @@ import { motion } from 'framer-motion'
 import Layout from '../components/common/Layout'
 import CTA from '../components/sections/CTA'
 
+const SUB_LINKS = {
+  'FHSA': '/wealth-planning/fhsa',
+  'TFSA': '/wealth-planning/tfsa',
+  'First Home Buying Strategy': '/wealth-planning/first-home-buying-strategy',
+  'RESP': '/wealth-planning/resp',
+  'Education Planning': '/wealth-planning/education-planning',
+  "Children's Insurance": '/childrens-insurance',
+  'Non-Registered Investments': '/wealth-planning/non-registered-investments',
+  'Investment Planning': '/wealth-planning/investment-planning',
+  'RRSP': '/wealth-planning/rrsp',
+  'Retirement Planning': '/wealth-planning/retirement-planning',
+}
+
 const BOOK_URL = 'https://meet.zoho.ca/preet/investment-wealth-planning'
 
 const HomeIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
 const GradCapIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
 const SproutIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 22V12"/><path d="M12 12C12 6 7 6 5 4c0 6 3 8 7 8z"/><path d="M12 12c0-6 5-6 7-8 0 6-3 8-7 8z"/></svg>
 const BeachIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="10" r="4"/><path d="M2 22c3-4 7-6 10-6s7 2 10 6"/></svg>
+const PhoneIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
 const ArrowRight = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
 const CheckIcon = () => <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
 const BookIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -33,7 +47,7 @@ const solutions = [
     desc: "Create an education savings plan that helps prepare for your child's future while making the most of available government incentives.",
     best: 'Parents and grandparents',
     to: '/wealth-planning/education-planning',
-    leadsTo: ['RESP', 'Education Planning'],
+    leadsTo: ['RESP', 'Education Planning', "Children's Insurance"],
   },
   {
     icon: <SproutIcon />, title: 'Wealth Building',
@@ -84,10 +98,9 @@ export default function WealthPlanning() {
       {/* Section 1 — Hero */}
       <section className="relative bg-navy-950 text-white pt-40 pb-24 overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=1400&q=80" alt=""
+          <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1600&q=80" alt="Family looking toward the future together"
             className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-navy-950/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-navy-950/30" />
+          <div className="absolute inset-0 bg-black/45" />
         </div>
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
 
@@ -170,7 +183,9 @@ export default function WealthPlanning() {
                 <p className="text-xs text-gray-500 mb-4"><span className="font-semibold text-navy-800">Best suited for:</span> {s.best}</p>
                 <ul className="flex flex-wrap gap-2 mb-6">
                   {s.leadsTo.map(l => (
-                    <li key={l} className="text-xs bg-gold-500/10 text-gold-700 font-medium px-3 py-1 rounded-full">{l}</li>
+                    <li key={l}>
+                      <Link to={SUB_LINKS[l]} className="inline-block text-xs bg-gold-500/10 text-gold-700 hover:bg-gold-500 hover:text-navy-950 font-medium px-3 py-1 rounded-full transition-colors">{l}</Link>
+                    </li>
                   ))}
                 </ul>
                 <Link to={s.to} className="inline-flex items-center gap-2 text-gold-600 font-semibold text-sm mt-auto group">
@@ -277,7 +292,8 @@ export default function WealthPlanning() {
         <a href={BOOK_URL} target="_blank" rel="noreferrer"
           className="inline-flex items-center justify-center gap-3 btn-primary text-base px-8 py-4">Book a Wealth Planning Consultation</a>
         <a href="tel:8732882055"
-          className="inline-flex items-center justify-center gap-3 border-2 border-gold-500 bg-gold-500/10 text-gold-300 hover:border-gold-400 hover:bg-gold-500/20 font-bold px-8 py-4 rounded-lg transition-all duration-300 text-base backdrop-blur-sm shadow-gold">(873) 288-2055</a>
+          className="inline-flex items-center justify-center gap-3 border-2 border-gold-500 bg-gold-500/10 text-gold-300 hover:border-gold-400 hover:bg-gold-500/20 font-bold px-8 py-4 rounded-lg transition-all duration-300 text-base backdrop-blur-sm shadow-gold">
+          <PhoneIcon /> (873) 288-2055</a>
         <a href="https://wa.me/18732882055" target="_blank" rel="noreferrer"
           className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-8 py-4 rounded-lg transition-all duration-300 text-base">WhatsApp</a>
       </CTA>

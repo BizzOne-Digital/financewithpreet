@@ -1,33 +1,57 @@
-import { useParams, Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { useParams, Navigate } from 'react-router-dom'
 import Layout from '../components/common/Layout'
+import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, ContinueJourney, SubFinalCta } from '../components/subpage/Blocks'
+import { wealthPages } from '../data/wealthPlanningContent'
 
-const titles = {
-  'first-home-savings': 'First Home Savings',
-  'education-planning': 'Education Planning',
-  'wealth-building': 'Wealth Building',
-  'retirement-planning': 'Retirement Planning',
+const BOOK_URL = 'https://meet.zoho.ca/preet/investment-wealth-planning'
+
+const renderers = {
+  hero: SubHero, text: TextBlock, cards: CardGrid, steps: StepTimeline,
+  table: CompareTable, checklist: ChecklistTwoCol, bullets: BulletList, faq: FaqSection,
 }
 
 export default function WealthPlanningSub() {
-  const { slug } = useParams()
-  const title = titles[slug] || 'Wealth Planning'
+  const { slug = '' } = useParams()
+  const page = wealthPages[slug.toLowerCase()]
+
+  useEffect(() => {
+    if (!page) return
+    const prev = document.title
+    document.title = page.metaTitle || prev
+    const meta = document.querySelector('meta[name="description"]')
+    const prevDesc = meta?.getAttribute('content')
+    if (meta && page.metaDescription) meta.setAttribute('content', page.metaDescription)
+    return () => {
+      document.title = prev
+      if (meta && prevDesc != null) meta.setAttribute('content', prevDesc)
+    }
+  }, [page])
+
+  if (!page) return <Navigate to="/wealth-planning" replace />
+
+  const [hero, ...rest] = page.sections
+  const HeroComp = renderers[hero.type]
 
   return (
     <Layout>
-      <section className="pt-40 pb-28 bg-navy-950 text-white text-center">
-        <div className="max-w-2xl mx-auto px-4">
-          <span className="gold-label">Wealth Planning</span>
-          <h1 className="font-serif text-3xl md:text-5xl font-bold text-white mb-6">{title}</h1>
-          <div className="w-16 h-0.5 bg-gold-500 mx-auto mb-6" />
-          <p className="text-gray-300 text-lg mb-10">
-            This guide is coming soon. In the meantime, book a free consultation and we'll walk you through {title.toLowerCase()} directly.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/booking" className="btn-primary">Book a Free Consultation</Link>
-            <Link to="/wealth-planning" className="btn-outline">Back to Wealth Planning</Link>
-          </div>
-        </div>
-      </section>
+      <HeroComp {...hero.props} />
+      <div id="content" className="scroll-mt-24">
+        {rest.map((s, i) => {
+          const Comp = renderers[s.type]
+          if (!Comp) return null
+          return <Comp key={i} {...s.props} />
+        })}
+      </div>
+      <ContinueJourney
+        secondTo="/wealth-planning" secondIcon="📈"
+        secondTitle="Explore Wealth Planning" secondText="See all our wealth planning solutions in one place."
+      />
+      <SubFinalCta
+        primaryLabel="Book a Wealth Planning Consultation" primaryHref={BOOK_URL}
+        secondaryLabel="Explore Wealth Planning" secondaryHref="/wealth-planning"
+        {...page.finalCta}
+      />
     </Layout>
   )
 }
