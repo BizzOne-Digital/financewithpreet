@@ -60,7 +60,7 @@ export default function LatestBlogs() {
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: i * 0.12 }}
             >
-              <Link to={`/blog/${blog.slug}`}
+              <Link to={`/learning-centre/articles/${blog.slug}`}
                 className="group block bg-white border border-gray-200 rounded-2xl overflow-hidden hover:border-gold-500/40 hover:-translate-y-1 hover:shadow-xl transition-all duration-400">
                 <div className="relative h-52 overflow-hidden">
                   <img src={blog.image} alt={blog.title}

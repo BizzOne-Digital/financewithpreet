@@ -90,7 +90,7 @@ export default function Blog() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
                 >
-                  <Link to={`/blog/${blog.slug}`}
+                  <Link to={`/learning-centre/articles/${blog.slug}`}
                     className="group block bg-navy-800/60 border border-navy-600/40 rounded-2xl overflow-hidden hover:border-gold-500/30 hover:-translate-y-1 hover:shadow-gold transition-all duration-400">
                     <div className="relative h-52 overflow-hidden">
                       <img src={blog.image} alt={blog.title}

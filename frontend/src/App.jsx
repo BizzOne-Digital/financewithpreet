@@ -14,8 +14,11 @@ import WealthPlanning from './pages/WealthPlanning'
 import WealthPlanningSub from './pages/WealthPlanningSub'
 import LearningCentre from './pages/LearningCentre'
 import LearningArticles from './pages/LearningArticles'
+import LearningResources from './pages/LearningResources'
 import Blog from './pages/Blog'
-import BlogPost from './pages/BlogPost'
+import ArticleDetail from './pages/ArticleDetail'
+import { Navigate, useParams } from 'react-router-dom'
+function BlogRedirect() { const { slug } = useParams(); return <Navigate to={`/learning-centre/articles/${slug}`} replace /> }
 import FAQ from './pages/FAQ'
 import Booking from './pages/Booking'
 import Contact from './pages/Contact'
@@ -52,8 +55,12 @@ export default function App() {
         <Route path="/wealth-planning/:slug" element={<WealthPlanningSub />} />
         <Route path="/learning-centre" element={<LearningCentre />} />
         <Route path="/learning-centre/articles" element={<LearningArticles />} />
+        <Route path="/learning-centre/home-financing-resources" element={<LearningResources topic="home-financing" />} />
+        <Route path="/learning-centre/wealth-planning-resources" element={<LearningResources topic="wealth-planning" />} />
+        <Route path="/learning-centre/financial-protection-resources" element={<LearningResources topic="financial-protection" />} />
+        <Route path="/learning-centre/articles/:slug" element={<ArticleDetail />} />
         <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/blog/:slug" element={<BlogRedirect />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/booking" element={<Booking />} />
         <Route path="/contact" element={<Contact />} />
