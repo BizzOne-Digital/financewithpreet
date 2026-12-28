@@ -9,7 +9,7 @@ const SUB_LINKS = {
   'First Home Buying Strategy': '/wealth-planning/first-home-buying-strategy',
   'RESP': '/wealth-planning/resp',
   'Education Planning': '/wealth-planning/education-planning',
-  "Children's Insurance": '/childrens-insurance',
+  "Children's Insurance": '/financial-protection/children-insurance',
   'Non-Registered Investments': '/wealth-planning/non-registered-investments',
   'Investment Planning': '/wealth-planning/investment-planning',
   'RRSP': '/wealth-planning/rrsp',

@@ -4,7 +4,7 @@ export default {
   metaTitle: "RESP Canada | Education Savings, Grants & Contribution Limits",
   metaDescription: "Learn how an RESP works in Canada. Explore government grants, contribution limits, investment options, withdrawal rules and ways to save for your child's education.",
   finalCta: {
-    secondaryLabel: 'Explore Children\'s Insurance', secondaryHref: '/childrens-insurance',
+    secondaryLabel: 'Explore Children\'s Insurance', secondaryHref: '/financial-protection/children-insurance',
     title: "Give Their Future More Financial Possibilities",
     text: "Starting an education savings plan today can help you prepare for tomorrow's opportunities. Let's discuss how an RESP, government incentives and an investment strategy may fit into your family's financial plan.",
   },

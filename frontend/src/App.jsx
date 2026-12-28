@@ -43,18 +43,22 @@ export default function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/financial-protection" element={<FinancialProtection />} />
         <Route path="/protection-assessment" element={<ProtectionAssessment />} />
-        <Route path="/life-insurance" element={<InsuranceSub slug="life-insurance" />} />
-        <Route path="/critical-illness-insurance" element={<InsuranceSub slug="critical-illness-insurance" />} />
-        <Route path="/disability-insurance" element={<InsuranceSub slug="disability-insurance" />} />
-        <Route path="/super-visa-insurance" element={<InsuranceSub slug="super-visa-insurance" />} />
-        <Route path="/childrens-insurance" element={<InsuranceSub slug="childrens-insurance" />} />
-        <Route path="/health-dental-insurance" element={<InsuranceSub slug="health-dental-insurance" />} />
         <Route path="/financial-protection/life-insurance" element={<InsuranceSub slug="life-insurance" />} />
+        <Route path="/financial-protection/life-insurance/term-life-insurance" element={<InsuranceSub slug="life-insurance/term-life-insurance" />} />
+        <Route path="/financial-protection/life-insurance/whole-life-insurance" element={<InsuranceSub slug="life-insurance/whole-life-insurance" />} />
+        <Route path="/financial-protection/life-insurance/universal-life-insurance" element={<InsuranceSub slug="life-insurance/universal-life-insurance" />} />
         <Route path="/financial-protection/critical-illness-insurance" element={<InsuranceSub slug="critical-illness-insurance" />} />
         <Route path="/financial-protection/disability-insurance" element={<InsuranceSub slug="disability-insurance" />} />
         <Route path="/financial-protection/health-dental-insurance" element={<InsuranceSub slug="health-dental-insurance" />} />
-        <Route path="/financial-protection/children-insurance" element={<InsuranceSub slug="childrens-insurance" />} />
-        <Route path="/financial-protection/visitors-to-canada-super-visa-insurance" element={<InsuranceSub slug="super-visa-insurance" />} />
+        <Route path="/financial-protection/children-insurance" element={<InsuranceSub slug="children-insurance" />} />
+        <Route path="/financial-protection/visitors-to-canada-super-visa-insurance" element={<InsuranceSub slug="visitors-to-canada-super-visa-insurance" />} />
+        <Route path="/life-insurance" element={<Navigate to="/financial-protection/life-insurance" replace />} />
+        <Route path="/critical-illness-insurance" element={<Navigate to="/financial-protection/critical-illness-insurance" replace />} />
+        <Route path="/disability-insurance" element={<Navigate to="/financial-protection/disability-insurance" replace />} />
+        <Route path="/super-visa-insurance" element={<Navigate to="/financial-protection/visitors-to-canada-super-visa-insurance" replace />} />
+        <Route path="/childrens-insurance" element={<Navigate to="/financial-protection/children-insurance" replace />} />
+        <Route path="/health-dental-insurance" element={<Navigate to="/financial-protection/health-dental-insurance" replace />} />
+        <Route path="/financial-protection/childrens-insurance" element={<Navigate to="/financial-protection/children-insurance" replace />} />
         <Route path="/home-financing" element={<HomeFinancing />} />
         <Route path="/home-financing/:slug" element={<HomeFinancingSub />} />
         <Route path="/wealth-planning" element={<WealthPlanning />} />

@@ -52,10 +52,12 @@ const dropdowns = [
     viewAll: '/financial-protection',
     items: [
       { name: 'Overview', path: '/financial-protection' },
-      { name: 'Life Insurance', path: '/life-insurance' },
-      { name: 'Critical Illness Insurance', path: '/critical-illness-insurance' },
-      { name: 'Disability Insurance', path: '/disability-insurance' },
-      { name: 'Super Visa Insurance', path: '/super-visa-insurance' },
+      { name: 'Life Insurance', path: '/financial-protection/life-insurance' },
+      { name: 'Critical Illness Insurance', path: '/financial-protection/critical-illness-insurance' },
+      { name: 'Disability Insurance', path: '/financial-protection/disability-insurance' },
+      { name: 'Health & Dental Insurance', path: '/financial-protection/health-dental-insurance' },
+      { name: "Children's Insurance", path: '/financial-protection/children-insurance' },
+      { name: 'Super Visa Insurance', path: '/financial-protection/visitors-to-canada-super-visa-insurance' },
     ],
   },
   {

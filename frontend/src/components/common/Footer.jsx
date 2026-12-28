@@ -40,7 +40,7 @@ const serviceLinks = [
   ['Home Financing', '/home-financing'],
   ['Wealth Planning', '/wealth-planning'],
   ['Financial Protection', '/financial-protection'],
-  ['Visitor to Canada Insurance', '/super-visa-insurance'],
+  ['Visitor to Canada Insurance', '/financial-protection/visitors-to-canada-super-visa-insurance'],
 ]
 
 export default function Footer() {

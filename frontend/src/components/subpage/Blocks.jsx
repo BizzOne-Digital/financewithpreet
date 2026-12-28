@@ -128,7 +128,7 @@ export function CardGrid({ bg = 'white', label, title, text, cards, cols = 3, ct
   )
 }
 
-export function StepTimeline({ bg = 'white', label, title, text, steps, cta }) {
+export function StepTimeline({ bg = 'white', label, title, text, steps, cta, closing }) {
   return (
     <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -153,6 +153,9 @@ export function StepTimeline({ bg = 'white', label, title, text, steps, cta }) {
             </motion.div>
           ))}
         </div>
+        {closing && (
+          <p className={`text-center font-bold max-w-3xl mx-auto mt-10 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{closing}</p>
+        )}
         {cta && (
           <div className="text-center mt-10">
             <ExternalOrInternal href={cta.href} className="btn-primary inline-block">{cta.label}</ExternalOrInternal>
