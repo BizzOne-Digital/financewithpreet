@@ -27,13 +27,13 @@ const resources = [
     icon: <ChartIcon />, title: 'Wealth Planning',
     desc: 'Learn how to save, invest and plan for your financial future.',
     topics: ['Tax-Free Savings Account (TFSA)', 'Registered Retirement Savings Plan (RRSP)', 'First Home Savings Account (FHSA)', 'Registered Education Savings Plan (RESP)', 'Investment Fundamentals', 'ETF Investing', 'Retirement Planning', 'Long-Term Wealth Building'],
-    cta: 'Explore Investment Learning Centre', to: '/learning-centre/wealth-planning-resources',
+    cta: 'Explore Wealth Planning Resources', to: '/learning-centre/wealth-planning-resources',
   },
   {
     icon: <ShieldIcon />, title: 'Financial Protection',
     desc: 'Understand how insurance can help protect your income, family and financial future.',
     topics: ['Life Insurance', 'Critical Illness Insurance', 'Disability Insurance', "Children's Insurance", 'Health & Dental Insurance', 'Visitors to Canada & Super Visa Insurance', 'Understanding Insurance Coverage', 'Insurance Planning for Families'],
-    cta: 'Explore Insurance Resources', to: '/learning-centre/financial-protection-resources',
+    cta: 'Explore Financial Protection Resources', to: '/learning-centre/financial-protection-resources',
   },
 ]
 
@@ -44,17 +44,6 @@ const articleTopics = [
   'Personal finance fundamentals.',
   'Financial planning for families.',
   'Canadian financial programs and resources.',
-]
-
-const faqQuestions = [
-  'How much mortgage can I afford?',
-  'What is the difference between a fixed and variable mortgage?',
-  'Should I choose a TFSA or RRSP?',
-  'How does an RESP work?',
-  'What is the difference between term and permanent life insurance?',
-  'How much life insurance coverage do I need?',
-  'What is critical illness insurance?',
-  'How does mortgage refinancing work?',
 ]
 
 const stages = [
@@ -107,7 +96,7 @@ export default function LearningCentre() {
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=1600&q=80" alt=""
             className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/55" />
+          <div className="absolute inset-0 bg-black/70" />
         </div>
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/40 to-transparent" />
         <motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
@@ -189,30 +178,6 @@ export default function LearningCentre() {
               ))}
             </ul>
           </motion.div>
-        </div>
-      </section>
-
-      {/* 3. Frequently Asked Financial Questions */}
-      <section className="py-24 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader label="FAQs" title="Frequently Asked Financial Questions">
-            <p>Financial decisions often come with questions.</p>
-            <p>Our FAQ resources are designed to provide clear explanations of common topics related to mortgages, investments and insurance.</p>
-          </SectionHeader>
-          <p className="text-center font-semibold text-navy-900 mb-6">Explore questions such as:</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-            {faqQuestions.map((q, i) => (
-              <motion.div key={q} {...fadeUp(i % 2)}
-                className="flex items-center gap-3 bg-gray-50 border border-gray-200 rounded-xl px-5 py-4">
-                <span className="w-8 h-8 bg-gold-500/15 rounded-full flex items-center justify-center text-gold-600 font-bold text-sm flex-shrink-0">?</span>
-                <span className="text-navy-900 text-sm font-medium">{q}</span>
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-center">
-            <p className="text-gray-600 mb-6">Find straightforward explanations to help you better understand your financial options.</p>
-            <Link to="/faq" className="btn-primary inline-block">Explore Financial FAQs</Link>
-          </div>
         </div>
       </section>
 

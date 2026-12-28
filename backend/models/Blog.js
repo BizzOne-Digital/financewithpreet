@@ -18,6 +18,6 @@ const schema = new mongoose.Schema({
   seoDescription: String,
   relatedArticles: [String], // slugs
   relatedService: String, // site path, e.g. /home-financing/first-time-home-buyers
-  status: { type: String, enum: ['draft', 'published'], default: 'published' },
+  status: { type: String, enum: ['draft', 'published', 'archived'], default: 'published' },
 }, { timestamps: true })
 module.exports = mongoose.model('Blog', schema)

@@ -49,6 +49,12 @@ export default function App() {
         <Route path="/super-visa-insurance" element={<InsuranceSub slug="super-visa-insurance" />} />
         <Route path="/childrens-insurance" element={<InsuranceSub slug="childrens-insurance" />} />
         <Route path="/health-dental-insurance" element={<InsuranceSub slug="health-dental-insurance" />} />
+        <Route path="/financial-protection/life-insurance" element={<InsuranceSub slug="life-insurance" />} />
+        <Route path="/financial-protection/critical-illness-insurance" element={<InsuranceSub slug="critical-illness-insurance" />} />
+        <Route path="/financial-protection/disability-insurance" element={<InsuranceSub slug="disability-insurance" />} />
+        <Route path="/financial-protection/health-dental-insurance" element={<InsuranceSub slug="health-dental-insurance" />} />
+        <Route path="/financial-protection/children-insurance" element={<InsuranceSub slug="childrens-insurance" />} />
+        <Route path="/financial-protection/visitors-to-canada-super-visa-insurance" element={<InsuranceSub slug="super-visa-insurance" />} />
         <Route path="/home-financing" element={<HomeFinancing />} />
         <Route path="/home-financing/:slug" element={<HomeFinancingSub />} />
         <Route path="/wealth-planning" element={<WealthPlanning />} />

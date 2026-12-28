@@ -30,7 +30,7 @@ const homeFinancing = {
       image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1400&q=80',
     } },
     { type: 'topics', props: {
-      title: 'Explore Mortgage Topics',
+      bg: 'beige', title: 'Explore Mortgage Topics',
       text: ['Every stage of homeownership comes with different financial considerations.', 'Explore the topics below to find information relevant to your situation.'],
       topics: [
         { icon: '🔑', title: 'First-Time Home Buying', tagline: 'Preparing to Purchase Your First Home? Start Here.',
@@ -48,11 +48,6 @@ const homeFinancing = {
           itemsLabel: 'Explore topics such as:',
           items: ['Mortgage renewal preparation.', 'Renewing with your existing lender.', 'Switching mortgage lenders.', 'Mortgage refinancing.', 'Home Equity Lines of Credit (HELOC).', 'Mortgage prepayment penalties.', 'Accessing home equity.', 'Debt consolidation through refinancing.'],
           to: '/home-financing/mortgage-refinancing', linkText: 'Explore Mortgage Renewal & Refinancing' },
-        { icon: '💼', title: 'Self-Employed & Specialized Mortgages', tagline: 'Understand Financing Options Beyond Traditional Employment.',
-          desc: ['Mortgage qualification can look different for individuals with non-traditional income sources or specialized financing needs.', 'Learn about financing considerations for different employment and property situations.'],
-          itemsLabel: 'Explore topics such as:',
-          items: ['Self-employed mortgage qualification.', 'Business owners and incorporated professionals.', 'Rental income and mortgage qualification.', 'Investment property mortgages.', 'New to Canada mortgage options.', 'Private mortgage financing.', 'Mortgage documentation requirements.'],
-          to: '/home-financing', linkText: 'Explore Specialized Home Financing' },
       ],
     } },
     { type: 'articles', props: {
@@ -118,7 +113,7 @@ const homeFinancing = {
     } },
     { type: 'cards', props: {
       bg: 'navy', title: 'Need Help With Your Mortgage?',
-      text: 'Educational resources can help you understand your options, but selecting the right mortgage also requires considering your individual financial situation. At Finance With Preet, we help individuals and families explore mortgage solutions based on their financial circumstances and homeownership goals. Whether you are purchasing a home, renewing an existing mortgage or exploring refinancing, we can help you understand the available options.',
+      text: ['Educational resources can help you understand your options, but selecting the right mortgage also requires considering your individual financial situation.', 'At Finance With Preet, we help individuals and families explore mortgage solutions based on their financial circumstances and homeownership goals.', 'Whether you are purchasing a home, renewing an existing mortgage or exploring refinancing, we can help you understand the available options.'],
       cols: 3,
       cards: [
         { icon: '🔑', title: 'First-Time Home Buyers', to: '/home-financing/first-time-home-buyers' },
@@ -151,7 +146,7 @@ const wealthPlanning = {
   metaDescription: 'Explore wealth planning resources for Canadians. Learn about TFSA, RRSP, FHSA, RESP, investing, retirement planning and long-term wealth building.',
   finalCta: {
     title: 'Take the Next Step Towards Your Financial Goals',
-    text: "Building financial security starts with understanding your options. Whether you are saving for a home, planning for your child's education, building wealth or preparing for retirement, having a clear financial strategy can help you work towards your goals. Explore our resources, understand your options and get guidance when you need it.",
+    text: ['Building financial security starts with understanding your options.', "Whether you are saving for a home, planning for your child's education, building wealth or preparing for retirement, having a clear financial strategy can help you work towards your goals.", 'Explore our resources, understand your options and get guidance when you need it.'],
     primaryLabel: 'Book a Wealth Planning Consultation', primaryHref: WEALTH_BOOK, contact: true,
   },
   disclaimer: [
@@ -213,7 +208,8 @@ const wealthPlanning = {
     } },
     { type: 'cards', props: {
       bg: 'white', title: 'Important Investment Terms to Understand',
-      text: 'Investment terminology can sometimes make financial decisions confusing. Here are some common terms worth understanding.',
+      text: ['Investment terminology can sometimes make financial decisions confusing.', 'Here are some common terms worth understanding.'],
+      closing: 'Understanding these concepts can help you evaluate investment information and ask better questions when reviewing your financial plan.',
       cols: 3,
       cards: [
         { title: 'Asset Allocation', desc: 'How investments are distributed across different asset classes, such as equities, fixed income and cash.' },
@@ -252,8 +248,8 @@ const wealthPlanning = {
     } },
     { type: 'cards', props: {
       bg: 'navy', title: 'Need Help With Your Investment Planning?',
-      text: "Educational resources can help you understand different investment options, but selecting an appropriate strategy requires considering your individual financial circumstances. At Finance With Preet, we help individuals and families explore investment and savings strategies based on their financial goals, time horizons and risk considerations. Whether you are opening your first registered account, planning for your child's education or reviewing your retirement strategy, we can help you understand the available options.",
-      cols: 4,
+      text: ['Educational resources can help you understand different investment options, but selecting an appropriate strategy requires considering your individual financial circumstances.', 'At Finance With Preet, we help individuals and families explore investment and savings strategies based on their financial goals, time horizons and risk considerations.', "Whether you are opening your first registered account, planning for your child's education or reviewing your retirement strategy, we can help you understand the available options."],
+      cols: 3,
       cards: [
         { icon: '🏠', title: 'First Home Savings', to: '/wealth-planning/first-home-savings' },
         { icon: '🎓', title: 'Education Planning', to: '/wealth-planning/education-planning' },
@@ -264,7 +260,6 @@ const wealthPlanning = {
         { icon: '🔑', title: 'FHSA', to: '/wealth-planning/fhsa' },
         { icon: '📚', title: 'RESP', to: '/wealth-planning/resp' },
         { icon: '📊', title: 'Investment Planning', to: '/wealth-planning/investment-planning' },
-        { icon: '💼', title: 'Non-Registered Investments', to: '/wealth-planning/non-registered-investments' },
       ],
       cta: { label: 'Explore Wealth Planning', href: '/wealth-planning' },
     } },
@@ -273,7 +268,7 @@ const wealthPlanning = {
       text: 'Your financial journey involves more than investing. Explore other educational resources to learn about home financing, mortgages and financial protection.',
       cols: 3,
       cards: [
-        { icon: '🏡', title: 'Home Financing', desc: 'Learn about mortgage pre-approval, home purchases, mortgage renewals and refinancing.', to: '/learning-centre/home-financing-resources', linkText: 'Explore Home Financing' },
+        { icon: '🏡', title: 'Home Financing', desc: 'Learn about mortgage pre-approval, home purchases, mortgage renewals and refinancing.', to: '/learning-centre/home-financing-resources', linkText: 'Explore Home Financing Resources' },
         { icon: '🛡️', title: 'Financial Protection', desc: 'Understand life insurance, critical illness insurance, disability insurance and other protection options.', to: '/learning-centre/financial-protection-resources', linkText: 'Explore Financial Protection Resources' },
         { icon: '📰', title: 'Articles & Insights', desc: 'Read practical articles covering mortgages, investments, insurance and personal finance.', to: '/learning-centre/articles', linkText: 'Explore All Articles & Insights' },
       ],
@@ -286,7 +281,7 @@ const financialProtection = {
   metaDescription: 'Explore financial protection resources for Canadians. Learn about life insurance, critical illness, disability, health and dental coverage, and insurance planning for your family.',
   finalCta: {
     title: "Let's Review Your Financial Protection Plan",
-    text: 'Insurance is not just about purchasing a policy. It is about understanding the financial risks you face and considering appropriate ways to protect yourself and the people who depend on you. Whether you are starting a family, purchasing a home, building your career or reviewing existing coverage, a personalized conversation can help you better understand your options. Book a Financial Protection Review with Preet.',
+    text: ['Insurance is not just about purchasing a policy. It is about understanding the financial risks you face and considering appropriate ways to protect yourself and the people who depend on you.', 'Whether you are starting a family, purchasing a home, building your career or reviewing existing coverage, a personalized conversation can help you better understand your options.', 'Book a Financial Protection Review with Preet.'],
     primaryLabel: 'Book Your Consultation', primaryHref: PROTECTION_BOOK, contact: true,
   },
   sections: [
@@ -308,27 +303,27 @@ const financialProtection = {
         { icon: '❤️', title: 'Life Insurance', tagline: 'Protect the people who depend on you.',
           desc: 'Life insurance can provide a financial benefit to your beneficiaries if you pass away while your policy is in force. It can help your family manage financial responsibilities such as mortgage payments, household expenses, outstanding debts and future financial goals.',
           items: ['How life insurance works.', 'Term Life vs. Permanent Life Insurance.', 'Whole Life and Universal Life Insurance.', 'How much life insurance coverage may be appropriate.', 'Individual vs. employer-provided life insurance.', 'Reviewing and updating your life insurance coverage.'],
-          to: '/life-insurance', linkText: 'Explore Life Insurance' },
+          to: '/financial-protection/life-insurance', linkText: 'Explore Life Insurance' },
         { icon: '🩺', title: 'Critical Illness Insurance', tagline: 'Prepare financially for a serious health event.',
           desc: ["A serious illness can affect more than your health. It may also create additional expenses, interrupt your income or affect your family's financial plans.", "Critical illness insurance can provide a lump-sum benefit if you are diagnosed with a covered condition and meet the policy's requirements."],
           items: ['How critical illness insurance works.', 'Common illnesses covered by policies.', 'Term vs. Permanent Critical Illness Insurance.', 'Understanding survival periods and exclusions.', 'Critical illness insurance vs. disability insurance.', 'Choosing an appropriate coverage amount.'],
-          to: '/critical-illness-insurance', linkText: 'Explore Critical Illness Insurance' },
+          to: '/financial-protection/critical-illness-insurance', linkText: 'Explore Critical Illness Insurance' },
         { icon: '💼', title: 'Disability Insurance', tagline: 'Protect your income if an illness or injury prevents you from working.',
           desc: 'Your ability to earn an income is an important financial asset. Disability insurance can help replace a portion of your income if you become unable to work due to a covered illness or injury.',
           items: ['How disability income insurance works.', 'Short-term vs. long-term disability coverage.', 'Understanding waiting periods and benefit periods.', 'Own occupation vs. regular occupation definitions.', 'Employer disability benefits vs. individual coverage.', 'Disability insurance for self-employed individuals.'],
-          to: '/disability-insurance', linkText: 'Explore Disability Insurance' },
+          to: '/financial-protection/disability-insurance', linkText: 'Explore Disability Insurance' },
         { icon: '🦷', title: 'Health & Dental Insurance', tagline: 'Plan for healthcare expenses beyond your provincial coverage.',
           desc: 'Provincial healthcare plans provide important coverage, but they do not cover every healthcare expense. Health and dental insurance may help with eligible costs such as prescription medications, dental services, vision care and other covered healthcare services.',
           items: ['Individual and family health insurance.', 'Dental and vision coverage.', 'Prescription drug coverage.', 'Health insurance for self-employed individuals.', 'Workplace benefits vs. personal health insurance.', 'Understanding annual maximums, deductibles and exclusions.'],
-          to: '/health-dental-insurance', linkText: 'Explore Health & Dental Insurance' },
+          to: '/financial-protection/health-dental-insurance', linkText: 'Explore Health & Dental Insurance' },
         { icon: '👶', title: "Children's Insurance", tagline: "Consider your child's long-term financial protection.",
           desc: 'Financial planning for children can involve more than saving for education. Permanent life insurance may be one component of a broader financial protection strategy for a child.',
           items: ["How children's whole life insurance works.", 'Understanding permanent insurance for children.', 'Cash value and policy guarantees.', "How children's insurance differs from an RESP.", 'Insurance planning for growing families.', 'Factors to consider before purchasing a policy.'],
-          to: '/childrens-insurance', linkText: "Explore Children's Insurance" },
+          to: '/financial-protection/children-insurance', linkText: "Explore Children's Insurance" },
         { icon: '✈️', title: 'Visitors to Canada & Super Visa Insurance', tagline: 'Help protect visitors against unexpected medical expenses in Canada.',
           desc: 'Healthcare expenses in Canada can be significant for visitors who are not covered by provincial healthcare plans. Visitors to Canada and Super Visa insurance can help cover eligible emergency medical expenses, subject to policy terms and conditions.',
           items: ['How Visitors to Canada insurance works.', 'Super Visa insurance requirements.', 'Emergency medical coverage.', 'Understanding pre-existing medical conditions.', 'Deductibles, exclusions and policy limitations.', 'Choosing coverage for parents and visiting family members.'],
-          to: '/super-visa-insurance', linkText: 'Explore Visitors to Canada & Super Visa Insurance' },
+          to: '/financial-protection/visitors-to-canada-super-visa-insurance', linkText: 'Explore Visitors to Canada & Super Visa Insurance' },
       ],
     } },
     { type: 'cards', props: {
@@ -379,7 +374,7 @@ const financialProtection = {
       text: 'Your financial journey involves more than homeownership. Explore other educational resources to learn about savings, investments, home financing, and mortgages.',
       cols: 3,
       cards: [
-        { icon: '🏡', title: 'Home Financing', desc: 'Learn about mortgage pre-approval, home purchases, mortgage renewals and refinancing.', to: '/learning-centre/home-financing-resources', linkText: 'Explore Home Financing' },
+        { icon: '🏡', title: 'Home Financing', desc: 'Learn about mortgage pre-approval, home purchases, mortgage renewals and refinancing.', to: '/learning-centre/home-financing-resources', linkText: 'Explore Home Financing Resources' },
         { icon: '📈', title: 'Wealth Planning', desc: 'Learn about TFSA, RRSP, FHSA, RESP and investment planning.', to: '/learning-centre/wealth-planning-resources', linkText: 'Explore Wealth Planning Resources' },
         { icon: '📰', title: 'Articles & Insights', desc: 'Read practical articles covering mortgages, investments, insurance and personal finance.', to: '/learning-centre/articles', linkText: 'Explore All Articles & Insights' },
       ],

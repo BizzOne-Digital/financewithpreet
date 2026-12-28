@@ -10,8 +10,19 @@ const UploadIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="n
 
 const EMPTY = { title:'', slug:'', excerpt:'', content:'', category:'', subcategory:'', image:'', imageAlt:'', date:'', updatedDate:'', author:'Preet Kamal Singh', featured:false, popular:false, readingTime:'', seoTitle:'', seoDescription:'', relatedArticles:'', relatedService:'', status:'published' }
 const CATEGORIES = ['Home Financing', 'Wealth Planning', 'Financial Protection']
-const INPUT = 'w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500'
-const LABEL = 'block text-sm font-medium text-gray-700 mb-2'
+const SUBCATEGORIES = {
+  'Home Financing': ['First-Time Home Buying', 'Mortgage Pre-Approval', 'Mortgage Rates', 'Mortgage Renewals', 'Mortgage Refinancing', 'HELOC', 'Specialized Mortgages'],
+  'Wealth Planning': ['FHSA', 'TFSA', 'RRSP', 'RESP', 'Investment Planning', 'Wealth Building', 'Retirement Planning'],
+  'Financial Protection': ['Life Insurance', 'Critical Illness Insurance', 'Disability Insurance', 'Health & Dental Insurance', "Children's Insurance", 'Visitors to Canada & Super Visa Insurance'],
+}
+const STATUS_STYLE = {
+  published: 'bg-green-100 text-green-700',
+  draft: 'bg-yellow-100 text-yellow-800',
+  archived: 'bg-gray-200 text-gray-700',
+}
+const STATUS_LABEL = { published: 'Published', draft: 'Draft', archived: 'Archived' }
+const INPUT = 'w-full border border-gray-300 rounded-xl px-4 py-3 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500'
+const LABEL = 'block text-sm font-medium text-gray-800 mb-2'
 
 export default function AdminBlogs() {
   const [blogs, setBlogs] = useState([])
@@ -25,7 +36,28 @@ export default function AdminBlogs() {
 
   useEffect(() => { load() }, [])
 
-  const handleChange = e => setForm({ ...form, [e.target.name]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
+  const [search, setSearch] = useState('')
+  const [statusFilter, setStatusFilter] = useState('all')
+  const [sort, setSort] = useState({ key: 'date', dir: 'desc' })
+
+  const handleChange = e => {
+    const { name, type, checked, value } = e.target
+    if (name === 'category') return setForm({ ...form, category: value, subcategory: '' })
+    setForm({ ...form, [name]: type === 'checkbox' ? checked : value })
+  }
+
+  const toggleSort = key => setSort(s => s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: key === 'date' ? 'desc' : 'asc' })
+  const q = search.trim().toLowerCase()
+  const visible = blogs
+    .filter(b => statusFilter === 'all' || (b.status || 'published') === statusFilter)
+    .filter(b => !q || [b.title, b.slug, b.category, b.subcategory].some(v => String(v || '').toLowerCase().includes(q)))
+    .sort((a, b) => {
+      const av = sort.key === 'date' ? (a.date || '') : (a.status || 'published')
+      const bv = sort.key === 'date' ? (b.date || '') : (b.status || 'published')
+      const r = av < bv ? -1 : av > bv ? 1 : 0
+      return sort.dir === 'asc' ? r : -r
+    })
+  const subOptions = SUBCATEGORIES[form.category] || []
 
   const handleImageUpload = async e => {
     const file = e.target.files[0]
@@ -99,16 +131,31 @@ export default function AdminBlogs() {
           className="btn-primary flex items-center gap-2"><PlusIcon /> New Post</button>
       </div>
 
+      <div className="flex flex-wrap gap-3 mb-4">
+        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search title, slug, category, subcategory..." className={`${INPUT} flex-1 min-w-[240px]`} />
+        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className={`${INPUT} w-48`}>
+          <option value="all">All statuses</option>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+          <option value="archived">Archived</option>
+        </select>
+      </div>
+
       <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
-        {blogs.length === 0 ? (
-          <p className="text-center text-gray-400 py-20">No blog posts yet. Create your first one!</p>
+        {visible.length === 0 ? (
+          <p className="text-center text-gray-400 py-20">{blogs.length === 0 ? 'No blog posts yet. Create your first one!' : 'No posts match your filters.'}</p>
         ) : (
           <table className="w-full">
             <thead className="bg-gray-50">
-              <tr>{['Image','Title','Category','Status','Date','Actions'].map(h => <th key={h} className="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase">{h}</th>)}</tr>
+              <tr>{['Image','Title','Category','Status','Date','Actions'].map(h => {
+                const key = h === 'Date' ? 'date' : h === 'Status' ? 'status' : null
+                return <th key={h} className="text-left px-6 py-4 text-xs font-semibold text-gray-500 uppercase">
+                  {key ? <button type="button" onClick={() => toggleSort(key)} className="uppercase hover:text-gray-800">{h}{sort.key === key ? (sort.dir === 'asc' ? ' ▲' : ' ▼') : ''}</button> : h}
+                </th>
+              })}</tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
-              {blogs.map(b => (
+              {visible.map(b => (
                 <tr key={b._id} className="hover:bg-gray-50">
                   <td className="px-6 py-4"><img src={b.image} className="w-12 h-12 rounded-lg object-cover" /></td>
                   <td className="px-6 py-4"><p className="font-medium text-gray-800 text-sm line-clamp-2 max-w-xs">{b.title}</p>
@@ -118,7 +165,7 @@ export default function AdminBlogs() {
                     </div></td>
                   <td className="px-6 py-4"><span className="bg-gold-100 text-gold-700 text-xs px-2 py-1 rounded-full">{b.category}</span></td>
                   <td className="px-6 py-4">
-                    <span className={`text-xs px-2 py-1 rounded-full ${b.status === 'draft' ? 'bg-gray-100 text-gray-600' : 'bg-green-100 text-green-700'}`}>{b.status === 'draft' ? 'Draft' : 'Published'}</span>
+                    <span className={`text-xs px-2 py-1 rounded-full ${STATUS_STYLE[b.status || 'published'] || STATUS_STYLE.published}`}>{STATUS_LABEL[b.status || 'published'] || b.status}</span>
                   </td>
                   <td className="px-6 py-4 text-gray-500 text-sm">{b.date?.split('T')[0]}</td>
                   <td className="px-6 py-4">
@@ -141,12 +188,12 @@ export default function AdminBlogs() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Title *</label>
-                  <input name="title" value={form.title} onChange={handleChange} required className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                  <label className={LABEL}>Title *</label>
+                  <input name="title" value={form.title} onChange={handleChange} required className={INPUT} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Slug *</label>
-                  <input name="slug" value={form.slug} onChange={handleChange} required className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                  <label className={LABEL}>Slug *</label>
+                  <input name="slug" value={form.slug} onChange={handleChange} required className={INPUT} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -160,7 +207,11 @@ export default function AdminBlogs() {
                 </div>
                 <div>
                   <label className={LABEL}>Subcategory</label>
-                  <input name="subcategory" value={form.subcategory} onChange={handleChange} placeholder="e.g. Mortgage Renewals, TFSA, Life Insurance" className={INPUT} />
+                  <select name="subcategory" value={form.subcategory} onChange={handleChange} disabled={!form.category} className={`${INPUT} disabled:bg-gray-100 disabled:text-gray-400`}>
+                    <option value="">{form.category ? 'Select subcategory' : 'Select a category first'}</option>
+                    {subOptions.map(s => <option key={s} value={s}>{s}</option>)}
+                    {form.subcategory && !subOptions.includes(form.subcategory) && <option value={form.subcategory}>{form.subcategory} (legacy)</option>}
+                  </select>
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-4">
@@ -177,6 +228,7 @@ export default function AdminBlogs() {
                   <select name="status" value={form.status} onChange={handleChange} className={INPUT}>
                     <option value="published">Published</option>
                     <option value="draft">Draft</option>
+                    <option value="archived">Archived</option>
                   </select>
                 </div>
               </div>
@@ -191,14 +243,14 @@ export default function AdminBlogs() {
                 </div>
               </div>
               <div className="flex gap-6">
-                <label className="flex items-center gap-2 text-sm text-gray-700"><input type="checkbox" name="featured" checked={form.featured} onChange={handleChange} /> Featured Article</label>
-                <label className="flex items-center gap-2 text-sm text-gray-700"><input type="checkbox" name="popular" checked={form.popular} onChange={handleChange} /> Popular Article</label>
+                <label className="flex items-center gap-2 text-sm text-gray-800"><input type="checkbox" name="featured" checked={form.featured} onChange={handleChange} /> Featured Article</label>
+                <label className="flex items-center gap-2 text-sm text-gray-800"><input type="checkbox" name="popular" checked={form.popular} onChange={handleChange} /> Popular Article</label>
               </div>
               {/* Image Upload */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Featured Image</label>
+                <label className={LABEL}>Featured Image</label>
                 <div className="flex gap-3 items-center">
-                  <input name="image" value={form.image} onChange={handleChange} placeholder="Image URL or upload below" className="flex-1 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                  <input name="image" value={form.image} onChange={handleChange} placeholder="Image URL or upload below" className={`${INPUT} flex-1`} />
                   <input ref={fileRef} type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
                   <button type="button" onClick={() => fileRef.current.click()} disabled={uploading}
                     className="flex items-center gap-2 px-4 py-3 border border-primary-300 rounded-xl text-primary-700 hover:bg-primary-50 text-sm">
@@ -212,12 +264,12 @@ export default function AdminBlogs() {
                 <input name="imageAlt" value={form.imageAlt} onChange={handleChange} className={INPUT} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Excerpt</label>
-                <textarea name="excerpt" value={form.excerpt} onChange={handleChange} rows={2} className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500" />
+                <label className={LABEL}>Excerpt</label>
+                <textarea name="excerpt" value={form.excerpt} onChange={handleChange} rows={2} className={INPUT} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Content (HTML supported)</label>
-                <textarea name="content" value={form.content} onChange={handleChange} rows={8} className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500 font-mono text-sm" />
+                <label className={LABEL}>Content (HTML supported)</label>
+                <textarea name="content" value={form.content} onChange={handleChange} rows={8} className={`${INPUT} font-mono text-sm`} />
               </div>
               <div>
                 <label className={LABEL}>SEO Title</label>

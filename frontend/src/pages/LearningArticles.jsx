@@ -232,7 +232,14 @@ export default function LearningArticles() {
           <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6">Have Questions About Your <span className="text-gold-400">Financial Situation?</span></h2>
           <p className="text-gray-300 text-lg mb-4">Reading and understanding your options is an important first step. Sometimes, a conversation can help you connect the information to your own financial circumstances.</p>
           <p className="text-gray-300 text-lg mb-10">Whether you are planning to purchase a home, grow your investments or review your insurance coverage, Finance With Preet can help you explore your options.</p>
-          <a href={CONSULT_URL} target="_blank" rel="noreferrer" className="btn-primary">Book a Consultation</a>
+          <div className="flex flex-wrap justify-center gap-4">
+            <a href={CONSULT_URL} target="_blank" rel="noreferrer" className="btn-primary inline-flex items-center">Book a Consultation</a>
+            <a href="tel:8732882055" className="inline-flex items-center justify-center gap-3 border-2 border-gold-500 bg-gold-500/10 text-gold-300 hover:border-gold-400 hover:bg-gold-500/20 font-bold px-8 py-3 rounded-lg transition-all duration-300">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+              (873) 288-2055
+            </a>
+            <a href="https://wa.me/18732882055" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-8 py-3 rounded-lg transition-all duration-300">WhatsApp</a>
+          </div>
         </div>
       </section>
 

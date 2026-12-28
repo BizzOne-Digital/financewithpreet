@@ -34,7 +34,6 @@ const quickLinks = [
   ['Home', '/'],
   ['About', '/about'],
   ['Learning Centre', '/learning-centre'],
-  ['FAQs', '/faq'],
   ['Financial Calculators', '/learning-centre#tools'],
 ]
 const serviceLinks = [

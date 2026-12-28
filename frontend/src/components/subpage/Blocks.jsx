@@ -82,7 +82,7 @@ export function TextBlock({ bg = 'white', label, title, text, linkText, linkHref
   )
 }
 
-export function CardGrid({ bg = 'white', label, title, text, cards, cols = 3, cta }) {
+export function CardGrid({ bg = 'white', label, title, text, cards, cols = 3, cta, closing }) {
   const colClass = cols === 2 ? 'sm:grid-cols-2' : cols === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : cols === 6 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3'
   return (
     <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
@@ -93,7 +93,9 @@ export function CardGrid({ bg = 'white', label, title, text, cards, cols = 3, ct
             {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
             {title && <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-4 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{title}</h2>}
             <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-4" />
-            {text && <p className={`max-w-2xl mx-auto ${bg === 'navy' ? 'text-gray-300' : 'text-gray-600'}`}>{text}</p>}
+            {(Array.isArray(text) ? text : [text]).filter(Boolean).map((p, i) => (
+              <p key={i} className={`max-w-3xl mx-auto mb-3 last:mb-0 ${bg === 'navy' ? 'text-gray-300' : 'text-gray-600'}`}>{p}</p>
+            ))}
           </motion.div>
         )}
         <div className={`grid grid-cols-1 ${colClass} gap-5`}>
@@ -106,13 +108,16 @@ export function CardGrid({ bg = 'white', label, title, text, cards, cols = 3, ct
               <h3 className={`font-semibold mb-2 text-[15px] ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{c.title}</h3>
               {c.desc && <p className={`text-sm leading-relaxed ${bg === 'navy' ? 'text-gray-400' : 'text-gray-600'}`}>{c.desc}</p>}
               {c.to && (
-                <Link to={c.to} className="inline-flex items-center gap-2 text-gold-600 font-semibold text-sm mt-3">
+                <Link to={c.to} className="inline-flex items-center gap-2 text-gold-600 font-semibold text-sm mt-auto pt-3">
                   {c.linkText || 'Learn More'} <ArrowRight />
                 </Link>
               )}
             </motion.div>
           ))}
         </div>
+        {closing && (
+          <p className={`text-center font-bold max-w-3xl mx-auto mt-10 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{closing}</p>
+        )}
         {cta && (
           <div className="text-center mt-10">
             <ExternalOrInternal href={cta.href} className="btn-primary inline-block">{cta.label}</ExternalOrInternal>
@@ -309,11 +314,15 @@ export function SubFinalCta({ title, text, contact = false, primaryLabel = 'Book
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/50 to-transparent" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-gold-500/6 blur-[100px] rounded-full pointer-events-none" />
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-        className="relative z-10 max-w-2xl mx-auto px-4 text-center">
+        className="relative z-10 max-w-4xl mx-auto px-4 text-center">
         <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-4">{title}</h2>
         <div className="w-16 h-0.5 bg-gold-500 mx-auto mb-6" />
-        <p className="text-gray-300 text-lg mb-10">{text}</p>
-        <div className="flex flex-wrap justify-center gap-4">
+        <div className="max-w-2xl mx-auto mb-10">
+          {(Array.isArray(text) ? text : [text]).filter(Boolean).map((p, i) => (
+            <p key={i} className="text-gray-300 text-lg mb-3 last:mb-0">{p}</p>
+          ))}
+        </div>
+        <div className="flex flex-wrap lg:flex-nowrap justify-center gap-4">
           <ExternalOrInternal href={primaryHref} className="btn-primary">{primaryLabel}</ExternalOrInternal>
           {contact ? (
             <>

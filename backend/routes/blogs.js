@@ -2,7 +2,7 @@ const router = require('express').Router()
 const Blog = require('../models/Blog')
 const auth = require('../middleware/auth')
 
-const PUBLISHED = { status: { $ne: 'draft' } } // missing status = published
+const PUBLISHED = { $or: [{ status: 'published' }, { status: { $exists: false } }] } // missing status = published (legacy)
 
 const calcReadingTime = html => {
   const words = String(html || '').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length

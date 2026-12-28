@@ -6,7 +6,7 @@ const bgMap = { white: 'bg-white', beige: 'bg-[#F8F5F0]' }
 export default function TopicCards({ bg = 'white', title, text, topics }) {
   return (
     <section className={`py-20 ${bgMap[bg] || 'bg-white'}`}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-12">
           {title && <h2 className="font-serif text-2xl md:text-3xl font-bold text-navy-900 mb-4">{title}</h2>}
           <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-4" />

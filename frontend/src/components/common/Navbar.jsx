@@ -59,7 +59,7 @@ const dropdowns = [
     ],
   },
   {
-    name: 'Learning centre',
+    name: 'Learning Centre',
     viewAll: '/learning-centre',
     items: [
       { name: 'Overview', path: '/learning-centre' },
@@ -67,7 +67,6 @@ const dropdowns = [
       { name: 'Home Financing Resources', path: '/learning-centre/home-financing-resources' },
       { name: 'Wealth Planning Resources', path: '/learning-centre/wealth-planning-resources' },
       { name: 'Financial Protection Resources', path: '/learning-centre/financial-protection-resources' },
-      { name: 'FAQs', path: '/faq' },
     ],
   },
 ]
