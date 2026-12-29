@@ -45,9 +45,8 @@ const solutions = [
 ]
 
 const tools = [
-  { icon: <CalcIcon />, title: 'Mortgage Calculator', desc: 'Estimate your monthly mortgage payments and explore different financing scenarios before you begin your home-buying journey.', cta: 'Calculate Now', action: 'calculator' },
-  { icon: <QuestionIcon />, title: 'Mortgage FAQs', desc: 'Find answers to common questions about approvals, down payments, interest rates, renewals, refinancing, and more.', cta: 'View FAQs', to: '/faq?category=Home%20Financing' },
-  { icon: <BookIcon />, title: 'Mortgage Learning Centre', desc: 'Explore practical guides and articles designed to help you make confident mortgage decisions.', cta: 'Read Articles', to: '/learning-centre/articles?category=Home%20Financing' },
+  { icon: <BookIcon />, title: 'Home Financing Articles', desc: 'Explore practical guides and articles designed to help you make confident mortgage decisions.', cta: 'Read Articles', to: '/learning-centre/articles?category=Home%20Financing' },
+  { icon: <HomeIcon />, title: 'Home Financing Resources', desc: 'From understanding mortgage basics to exploring different financing strategies, find the information you need to approach your next mortgage decision with greater confidence.', cta: 'Explore Home Financing Resources', to: '/learning-centre/home-financing-resources' },
 ]
 
 const reviews = [
@@ -184,7 +183,7 @@ export default function HomeFinancing() {
             <div className="w-16 h-0.5 bg-gold-500 mx-auto" />
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {tools.map((t, i) => (
               <motion.div key={t.title}
                 initial={{ opacity: 0, y: 30 }} animate={toolsInView ? { opacity: 1, y: 0 } : {}}
@@ -213,46 +212,6 @@ export default function HomeFinancing() {
               <MortgageCalculatorEmbed />
             </motion.div>
           )}
-        </div>
-      </section>
-
-      {/* Section 5 — Testimonials */}
-      <section className="py-28 bg-gray-50 relative overflow-hidden" ref={reviewsRef}>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }} animate={reviewsInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16">
-            <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">Client Stories</span>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-navy-900 mb-4">Trusted by Homebuyers Across Canada</h2>
-            <div className="w-16 h-0.5 bg-gold-500 mx-auto mb-5" />
-            <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-              Real experiences from clients who trusted Finance With Preet to help them navigate one of life's biggest financial decisions.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {reviews.map((r, i) => (
-              <motion.div key={r.name}
-                initial={{ opacity: 0, y: 30 }} animate={reviewsInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.12 }}
-                className="flex flex-col bg-white border border-gray-200 rounded-2xl p-7">
-                <div className="flex items-center gap-1 text-gold-500 mb-4">
-                  {Array.from({ length: 5 }).map((_, si) => <StarIcon key={si} />)}
-                </div>
-                <p className="text-gray-600 text-sm leading-relaxed mb-6 flex-1">{r.text}</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gold-500/15 text-gold-700 font-semibold text-sm flex items-center justify-center flex-shrink-0">
-                    {r.initials}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-navy-900 text-sm">{r.name}</p>
-                    <p className="text-gray-500 text-xs">{r.category}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 

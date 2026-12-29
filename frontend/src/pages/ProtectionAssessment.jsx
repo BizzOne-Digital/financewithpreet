@@ -67,7 +67,7 @@ export default function ProtectionAssessment() {
               <p className="text-gray-600 mb-8 leading-relaxed">
                 Based on your answers, we're ready to have a personalized conversation about your protection needs. Let's book a free review to go through the details.
               </p>
-              <Link to="/booking" className="btn-primary inline-block">Book a Protection Review</Link>
+              <a href="https://meet.zoho.ca/preet/financial-protection-review" target="_blank" rel="noreferrer" className="btn-primary inline-block">Book a Protection Review</a>
             </motion.div>
           )}
         </div>

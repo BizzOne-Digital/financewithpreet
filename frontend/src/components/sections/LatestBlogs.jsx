@@ -44,7 +44,7 @@ export default function LatestBlogs() {
             <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">Education Hub</span>
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-navy-900 mb-0">Learn Before<br />You Decide</h2>
           </div>
-          <Link to="/blog"
+          <Link to="/learning-centre"
             className="text-gold-600 font-semibold flex items-center gap-2 hover:text-gold-700 transition-colors whitespace-nowrap text-sm group">
             Visit Learning Centre
             <span className="group-hover:translate-x-1 transition-transform duration-200"><ArrowRight /></span>

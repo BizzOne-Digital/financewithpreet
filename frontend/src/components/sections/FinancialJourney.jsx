@@ -32,21 +32,21 @@ const pillars = [
     desc: 'Creating long-term financial growth through smart investing.',
     items: ['Retirement Planning', 'Tax-Efficient Investing', 'RESP', 'Wealth Building Strategies', 'Estate Planning'],
     cta: 'Explore Wealth Planning',
-    to: '/services#wealth-planning',
+    to: '/wealth-planning',
   },
   {
     icon: <ShieldIcon />,
     title: 'Financial Protection',
     desc: 'Protecting what matters most through insurance planning.',
     items: ['Life Insurance', 'Critical Illness Insurance', 'Disability Insurance', 'Visitors to Canada Insurance', 'Group Insurance'],
-    cta: 'Explore Insurance Solutions',
+    cta: 'Explore Financial Protection',
     to: '/financial-protection',
   },
 ]
 
 export default function FinancialJourney() {
   return (
-    <section id="services-section" className="py-28 bg-gray-50 relative overflow-hidden scroll-mt-24">
+    <section id="services-section" className="py-28 bg-[#F8F5F0] relative overflow-hidden scroll-mt-24">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}

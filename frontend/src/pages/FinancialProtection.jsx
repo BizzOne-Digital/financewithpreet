@@ -94,7 +94,7 @@ export default function FinancialProtection() {
           <div className="w-16 h-0.5 bg-gold-500 mx-auto mb-6" />
           <p className="text-gray-300 text-lg mb-10">Protect what matters most with insurance solutions designed to support your family, income, health, and future.</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/booking" className="btn-primary">Book a Protection Review</Link>
+            <a href="https://meet.zoho.ca/preet/financial-protection-review" target="_blank" rel="noreferrer" className="btn-primary">Book a Protection Review</a>
             <a href="#protection-solutions" className="btn-outline">Explore Insurance Solutions</a>
           </div>
         </motion.div>
@@ -128,7 +128,7 @@ export default function FinancialProtection() {
       </section>
 
       {/* Section 3 — Protection Solutions */}
-      <section id="protection-solutions" className="py-24 bg-gray-50 scroll-mt-24">
+      <section id="protection-solutions" className="py-24 bg-[#F8F5F0] scroll-mt-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
             className="text-center mb-14">
@@ -182,7 +182,7 @@ export default function FinancialProtection() {
       <SubFinalCta
         title="Let’s Talk About Protecting What Matters Most."
         text="The best time to plan for the unexpected is before it happens. Let’s build a protection strategy that gives you confidence today and peace of mind for tomorrow."
-        primaryLabel="Book a Protection Review" primaryHref="/booking"
+        primaryLabel="Book a Protection Review" primaryHref="https://meet.zoho.ca/preet/financial-protection-review"
         contact
       />
     </Layout>

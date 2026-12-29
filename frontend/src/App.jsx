@@ -4,7 +4,6 @@ import ScrollToTop from './components/common/ScrollToTop'
 import FloatingActions from './components/common/FloatingActions'
 import Home from './pages/Home'
 import About from './pages/About'
-import Services from './pages/Services'
 import FinancialProtection from './pages/FinancialProtection'
 import InsuranceSub from './pages/InsuranceSub'
 import ProtectionAssessment from './pages/ProtectionAssessment'
@@ -15,12 +14,10 @@ import WealthPlanningSub from './pages/WealthPlanningSub'
 import LearningCentre from './pages/LearningCentre'
 import LearningArticles from './pages/LearningArticles'
 import LearningResources from './pages/LearningResources'
-import Blog from './pages/Blog'
 import ArticleDetail from './pages/ArticleDetail'
 import { Navigate, useParams } from 'react-router-dom'
+function ExternalRedirect({ to }) { if (typeof window !== 'undefined') window.location.replace(to); return null }
 function BlogRedirect() { const { slug } = useParams(); return <Navigate to={`/learning-centre/articles/${slug}`} replace /> }
-import FAQ from './pages/FAQ'
-import Booking from './pages/Booking'
 import Contact from './pages/Contact'
 import AdminLogin from './pages/admin/AdminLogin'
 import AdminDashboard from './pages/admin/AdminDashboard'
@@ -31,16 +28,17 @@ import AdminServices from './pages/admin/AdminServices'
 import AdminSubscribers from './pages/admin/AdminSubscribers'
 import ProtectedRoute from './components/common/ProtectedRoute'
 
-export default function App() {
+// Routes are split out so the build-time prerender (src/entry-server.jsx) can render them with a StaticRouter.
+export function AppRoutes() {
   return (
-    <Router>
+    <>
       <ScrollToTop />
       <Toaster position="top-right" toastOptions={{ duration: 4000, style: { borderRadius: '12px', fontFamily: 'Inter, sans-serif' } }} />
       <FloatingActions />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
+        <Route path="/services" element={<Navigate to="/" replace />} />
         <Route path="/financial-protection" element={<FinancialProtection />} />
         <Route path="/protection-assessment" element={<ProtectionAssessment />} />
         <Route path="/financial-protection/life-insurance" element={<InsuranceSub slug="life-insurance" />} />
@@ -69,10 +67,10 @@ export default function App() {
         <Route path="/learning-centre/wealth-planning-resources" element={<LearningResources topic="wealth-planning" />} />
         <Route path="/learning-centre/financial-protection-resources" element={<LearningResources topic="financial-protection" />} />
         <Route path="/learning-centre/articles/:slug" element={<ArticleDetail />} />
-        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog" element={<Navigate to="/learning-centre/articles" replace />} />
         <Route path="/blog/:slug" element={<BlogRedirect />} />
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="/booking" element={<Booking />} />
+        <Route path="/faq" element={<Navigate to="/learning-centre" replace />} />
+        <Route path="/booking" element={<ExternalRedirect to="https://meet.zoho.ca/preet/intro" />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/admin" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
@@ -82,6 +80,14 @@ export default function App() {
         <Route path="/admin/services" element={<ProtectedRoute><AdminServices /></ProtectedRoute>} />
         <Route path="/admin/subscribers" element={<ProtectedRoute><AdminSubscribers /></ProtectedRoute>} />
       </Routes>
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <Router>
+      <AppRoutes />
     </Router>
   )
 }

@@ -41,9 +41,9 @@ const values = [
 ]
 
 const pillars = [
-  { t: 'Mortgage Solutions', d: 'The right home financing at every stage.', to: '/home-financing' },
-  { t: 'Investment Planning', d: 'Building lasting, long-term wealth.', to: '/services#wealth-planning' },
-  { t: 'Insurance Planning', d: 'Protecting what matters most to your family.', to: '/financial-protection' },
+  { t: 'Home Financing', d: 'The right home financing at every stage.', to: '/home-financing' },
+  { t: 'Wealth Planning', d: 'Building lasting, long-term wealth.', to: '/wealth-planning' },
+  { t: 'Financial Protection', d: 'Protecting what matters most to your family.', to: '/financial-protection' },
 ]
 
 const promises = [
@@ -92,14 +92,14 @@ export default function About() {
             Finance With Preet is a Canada-based financial services brand helping individuals and families make confident decisions in mortgages, insurance, and long-term wealth planning.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/booking" className="btn-primary">Book a Free Consultation</Link>
-            <Link to="/services" className="btn-outline">Explore Services</Link>
+            <a href="https://meet.zoho.ca/preet/intro" target="_blank" rel="noopener noreferrer" className="btn-primary">Book a Free Consultation</a>
+            <Link to="/learning-centre" className="btn-outline">Explore Learning Centre</Link>
           </div>
         </motion.div>
       </section>
 
       {/* Section 2 — Story */}
-      <section className="py-28 bg-[#FAFAF7] overflow-hidden" ref={storyRef}>
+      <section className="py-28 bg-[#F8F5F0] overflow-hidden" ref={storyRef}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={storyInView ? { opacity: 1, y: 0 } : {}}
@@ -193,7 +193,7 @@ export default function About() {
       </section>
 
       {/* Section 4 — Values */}
-      <section className="py-24 bg-gray-50 relative" ref={valuesRef}>
+      <section className="py-24 bg-[#F8F5F0] relative" ref={valuesRef}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={valuesInView ? { opacity: 1, y: 0 } : {}}

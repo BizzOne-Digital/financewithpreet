@@ -58,14 +58,6 @@ export default function Hero() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
 
-          {/* Trust Badge */}
-          <motion.div
-            variants={fadeUp} initial="hidden" animate="visible" custom={0}
-            className="inline-flex items-center gap-2 bg-gold-500/15 border border-gold-400/30 text-gold-300 px-4 py-2 rounded-full text-xs font-semibold mb-8 backdrop-blur-sm"
-          >
-            <ShieldIcon />
-            Trusted by 500+ Canadian Families
-          </motion.div>
 
           {/* Headline */}
           <motion.h1
@@ -107,10 +99,10 @@ export default function Hero() {
             variants={fadeUp} initial="hidden" animate="visible" custom={3}
             className="flex flex-wrap justify-center gap-4 mb-14"
           >
-            <Link to="/booking" className="btn-primary flex items-center gap-2">
+            <a href="https://meet.zoho.ca/preet/intro" target="_blank" rel="noopener noreferrer" className="btn-primary flex items-center gap-2">
               <PlayIcon /> {HERO.ctaPrimary}
-            </Link>
-            <Link to="/services" className="btn-outline flex items-center gap-2">
+            </a>
+            <Link to="/#services-section" className="btn-outline flex items-center gap-2">
               {HERO.ctaSecondary}
             </Link>
           </motion.div>
@@ -121,9 +113,9 @@ export default function Hero() {
             className="flex flex-wrap justify-center gap-x-8 gap-y-3"
           >
             {[
-              { label: 'Mortgages', Icon: HomeIcon },
+              { label: 'Home Financing', Icon: HomeIcon },
               { label: 'Wealth Planning', Icon: TrendingUpIcon },
-              { label: 'Insurance', Icon: InsuranceShieldIcon },
+              { label: 'Financial Protection', Icon: InsuranceShieldIcon },
             ].map(({ label, Icon }) => (
               <div key={label} className="flex items-center gap-2 text-gray-200">
                 <span className="w-6 h-6 bg-gold-500/15 border border-gold-500/30 rounded-full flex items-center justify-center text-gold-400">

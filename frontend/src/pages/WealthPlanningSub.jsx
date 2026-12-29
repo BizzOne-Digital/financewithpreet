@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import Layout from '../components/common/Layout'
-import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, ContinueJourney, SubFinalCta } from '../components/subpage/Blocks'
+import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, ContinueJourney, SubFinalCta, withAlternatingBg } from '../components/subpage/Blocks'
 import { wealthPages } from '../data/wealthPlanningContent'
 
 const BOOK_URL = 'https://meet.zoho.ca/preet/investment-wealth-planning'
@@ -30,7 +30,7 @@ export default function WealthPlanningSub() {
 
   if (!page) return <Navigate to="/wealth-planning" replace />
 
-  const [hero, ...rest] = page.sections
+  const [hero, ...rest] = withAlternatingBg(page.sections)
   const HeroComp = renderers[hero.type]
 
   return (

@@ -66,9 +66,9 @@ const solutions = [
 ]
 
 const insights = [
-  { title: 'TFSA vs RRSP', to: '/blog' },
-  { title: 'RESP Guide', to: '/blog' },
-  { title: 'Retirement Planning Basics', to: '/blog' },
+  { title: 'TFSA vs RRSP', to: '/wealth-planning/tfsa' },
+  { title: 'RESP Guide', to: '/wealth-planning/resp' },
+  { title: 'Retirement Planning Basics', to: '/wealth-planning/retirement-planning' },
 ]
 
 const stories = [
@@ -203,7 +203,7 @@ export default function WealthPlanning() {
       </section>
 
       {/* Section 4 — Wealth Planning Insights */}
-      <section className="py-28 bg-gray-50 relative overflow-hidden">
+      <section className="py-28 bg-[#F8F5F0] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
@@ -233,7 +233,7 @@ export default function WealthPlanning() {
       </section>
 
       {/* Section 5 — Financial Journeys */}
-      <section className="py-28 bg-[#F5F5F5] relative overflow-hidden">
+      <section className="py-28 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}

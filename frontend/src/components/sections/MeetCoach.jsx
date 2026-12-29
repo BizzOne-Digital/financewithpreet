@@ -30,9 +30,9 @@ const badges = [
 
 const COACH = {
   coachImage: '/preet.png',
-  coachName: 'Preet Singh',
+  coachName: 'Preet Kamal Singh',
   coachRole: 'Personal Finance Coach',
-  coachBio: "Hi, I'm Preet Kamal Singh. I founded Finance With Preet because I believe financial decisions shouldn't be confusing.\n\nWhether you're buying a home, planning for retirement, or protecting your family, my goal is to provide honest advice, personalized solutions, and long-term support that helps you achieve financial confidence.",
+  coachBio: "Hi, I'm Preet Kamal Singh. I understand that financial decisions can feel overwhelming. That's why I founded Finance with Preet. My mission is to simplify complex financial decisions and provide personalized strategies that align with your goals, values, and stage of life.\n\nWhether you're buying a home, planning for retirement, or protecting your family, my goal is to provide honest advice, personalized solutions, and long-term support that helps you achieve financial confidence.",
   coachCta: 'Learn More About Preet',
 }
 

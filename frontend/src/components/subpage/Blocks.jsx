@@ -24,6 +24,72 @@ function ExternalOrInternal({ href, children, className }) {
   return <a href={href} target="_blank" rel="noreferrer" className={className}>{children}</a>
 }
 
+// Renders plain strings, turning explicit [label](href) patterns into links. Strings without that pattern render unchanged.
+export function RichText({ text, linkClassName = 'text-gold-600 font-semibold hover:text-gold-700 underline' }) {
+  if (typeof text !== 'string' || !text.includes('](')) return text ?? null
+  const parts = []
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g
+  let last = 0, m, k = 0
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index))
+    parts.push(<ExternalOrInternal key={k++} href={m[2]} className={linkClassName}>{m[1]}</ExternalOrInternal>)
+    last = m.index + m[0].length
+  }
+  if (last < text.length) parts.push(text.slice(last))
+  return <>{parts}</>
+}
+
+const DownArrow = ({ className = '' }) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+)
+
+// Vertical flow of steps joined by arrows. steps: string[] or {title, desc}[]
+export function FlowSteps({ steps = [], dark = false }) {
+  return (
+    <div className="flex flex-col items-center my-8">
+      {steps.map((st, i) => {
+        const item = typeof st === 'string' ? { title: st } : st
+        const isEnd = i === 0 || i === steps.length - 1
+        return (
+          <div key={i} className="flex flex-col items-center w-full">
+            <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.35, delay: i * 0.06 }}
+              className={`w-full max-w-sm text-center rounded-xl px-5 py-3 border ${isEnd
+                ? 'bg-gold-500 border-gold-500 text-navy-950'
+                : dark ? 'bg-white/5 border-gold-500/40 text-white' : 'bg-white border-gold-500/40 text-navy-900 shadow-sm'}`}>
+              <p className="font-semibold text-sm tracking-wide uppercase">{item.title}</p>
+              {item.desc && <p className={`text-xs mt-1 normal-case ${isEnd ? 'text-navy-900' : dark ? 'text-gray-300' : 'text-gray-600'}`}>{item.desc}</p>}
+            </motion.div>
+            {i < steps.length - 1 && <DownArrow className="text-gold-500 my-1.5" />}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+// Label/value rows ending with a highlighted total, plus optional disclaimer. figures: { rows: [{label, value}], total: {label, value}, disclaimer }
+export function FigureRows({ rows = [], total, disclaimer, dark = false }) {
+  return (
+    <div className="my-8">
+      <div className={`rounded-2xl border overflow-hidden ${dark ? 'border-white/10' : 'border-gray-200 bg-white'}`}>
+        {rows.map((r, i) => (
+          <div key={i} className={`flex items-center justify-between gap-4 px-5 py-4 ${i ? (dark ? 'border-t border-white/10' : 'border-t border-gray-100') : ''}`}>
+            <span className={`text-xs sm:text-sm font-semibold uppercase tracking-wide ${dark ? 'text-gray-300' : 'text-gray-600'}`}>{r.label}</span>
+            <span className={`font-serif text-lg sm:text-xl font-bold ${dark ? 'text-white' : 'text-navy-900'}`}>{r.value}</span>
+          </div>
+        ))}
+        {total && (
+          <div className="flex items-center justify-between gap-4 px-5 py-5 bg-gold-500 text-navy-950">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-wide">{total.label}</span>
+            <span className="font-serif text-xl sm:text-2xl font-bold">{total.value}</span>
+          </div>
+        )}
+      </div>
+      {disclaimer && <p className={`text-xs italic mt-3 leading-relaxed ${dark ? 'text-gray-400' : 'text-gray-500'}`}>{disclaimer}</p>}
+    </div>
+  )
+}
+
 export function SubHero({ badge, title, text, primaryCta, primaryHref = APPLY_URL, secondaryCta, secondaryHref = CTA_BUTTON_URL, image }) {
   return (
     <section className="relative bg-navy-950 text-white pt-40 pb-24 overflow-hidden">
@@ -54,7 +120,7 @@ export function SubHero({ badge, title, text, primaryCta, primaryHref = APPLY_UR
 
 const bgMap = { white: 'bg-white', beige: 'bg-[#F8F5F0]', grey: 'bg-gray-50', lightgrey: 'bg-[#F5F5F5]', navy: 'bg-navy-950 text-white' }
 
-export function TextBlock({ bg = 'white', label, title, text, linkText, linkHref, callout }) {
+export function TextBlock({ bg = 'white', label, title, text, linkText, linkHref, callout, flow, figures, closing }) {
   return (
     <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -63,7 +129,7 @@ export function TextBlock({ bg = 'white', label, title, text, linkText, linkHref
           {title && <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-6 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{title}</h2>}
           {(Array.isArray(text) ? text : [text]).filter(Boolean).map((p, i) => (
             <p key={i} className={`leading-relaxed mb-4 ${bg === 'navy' ? 'text-gray-300' : 'text-gray-600'}`}>
-              {p}{i === 0 && linkText && linkHref && (
+              <RichText text={p} />{i === 0 && linkText && linkHref && (
                 <> <ExternalOrInternal href={linkHref} className="text-gold-600 font-semibold hover:text-gold-700 underline">{linkText}</ExternalOrInternal></>
               )}
             </p>
@@ -71,11 +137,14 @@ export function TextBlock({ bg = 'white', label, title, text, linkText, linkHref
           {(Array.isArray(text) ? text : [text]).filter(Boolean).length === 0 && linkText && linkHref && (
             <ExternalOrInternal href={linkHref} className="inline-flex items-center gap-2 text-gold-600 font-semibold hover:text-gold-700">{linkText} <ArrowRight /></ExternalOrInternal>
           )}
+          {flow && <FlowSteps steps={flow} dark={bg === 'navy'} />}
+          {figures && <FigureRows {...figures} dark={bg === 'navy'} />}
           {callout && (
             <div className={`mt-6 rounded-xl border-l-4 border-gold-500 p-5 ${bg === 'navy' ? 'bg-white/5' : 'bg-gold-500/5'}`}>
               <p className={`text-sm leading-relaxed font-medium ${bg === 'navy' ? 'text-gray-200' : 'text-navy-800'}`}>{callout}</p>
             </div>
           )}
+          {closing && <p className={`font-bold mt-6 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}><RichText text={closing} /></p>}
         </motion.div>
       </div>
     </section>
@@ -106,17 +175,23 @@ export function CardGrid({ bg = 'white', label, title, text, cards, cols = 3, ct
               className={`flex flex-col rounded-2xl p-6 border transition-all duration-300 ${bg === 'navy' ? 'bg-white/5 border-white/10 hover:border-gold-500/40' : 'bg-gray-50 border-gray-200 hover:border-gold-500/40 hover:shadow-lg'}`}>
               {c.icon && <div className="text-2xl mb-3 leading-none">{c.icon}</div>}
               <h3 className={`font-semibold mb-2 text-[15px] ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{c.title}</h3>
-              {c.desc && <p className={`text-sm leading-relaxed ${bg === 'navy' ? 'text-gray-400' : 'text-gray-600'}`}>{c.desc}</p>}
+              {(Array.isArray(c.desc) ? c.desc : [c.desc]).filter(Boolean).map((d, di) => (
+                <p key={di} className={`text-sm leading-relaxed mb-2 last:mb-0 ${bg === 'navy' ? 'text-gray-400' : 'text-gray-600'}`}><RichText text={d} /></p>
+              ))}
               {c.to && (
-                <Link to={c.to} className="inline-flex items-center gap-2 text-gold-600 font-semibold text-sm mt-auto pt-3">
+                <ExternalOrInternal href={c.to} className="inline-flex items-center gap-2 text-gold-600 font-semibold text-sm mt-auto pt-3">
                   {c.linkText || 'Learn More'} <ArrowRight />
-                </Link>
+                </ExternalOrInternal>
               )}
             </motion.div>
           ))}
         </div>
         {closing && (
-          <p className={`text-center font-bold max-w-3xl mx-auto mt-10 ${bg === 'navy' ? 'text-white' : 'text-navy-900'}`}>{closing}</p>
+          <div className="max-w-3xl mx-auto mt-10 space-y-3">
+            {(Array.isArray(closing) ? closing : [closing]).map((cl, ci) => (
+              <p key={ci} className={`text-center ${ci === 0 ? 'font-bold' : ''} ${bg === 'navy' ? (ci === 0 ? 'text-white' : 'text-gray-300') : (ci === 0 ? 'text-navy-900' : 'text-gray-600')}`}><RichText text={cl} /></p>
+            ))}
+          </div>
         )}
         {cta && (
           <div className="text-center mt-10">
@@ -166,7 +241,7 @@ export function StepTimeline({ bg = 'white', label, title, text, steps, cta, clo
   )
 }
 
-export function CompareTable({ bg = 'white', title, text, columns, rows, note }) {
+export function CompareTable({ bg = 'white', title, text, columns, rows, note, closing, cta }) {
   return (
     <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -190,14 +265,21 @@ export function CompareTable({ bg = 'white', title, text, columns, rows, note })
               </tbody>
             </table>
           </div>
-          {note && <p className="text-gray-600 mt-6 leading-relaxed">{note}</p>}
+          {note && <p className="text-gray-600 mt-6 leading-relaxed"><RichText text={note} /></p>}
+          {closing && <p className="text-navy-900 font-bold text-center mt-8"><RichText text={closing} /></p>}
+          {cta && (
+            <div className="text-center mt-8">
+              {cta.text && <p className="text-gray-600 mb-4">{cta.text}</p>}
+              <ExternalOrInternal href={cta.href} className="btn-primary inline-block">{cta.label}</ExternalOrInternal>
+            </div>
+          )}
         </motion.div>
       </div>
     </section>
   )
 }
 
-export function ChecklistTwoCol({ bg = 'white', title, text, colA, colB, note }) {
+export function ChecklistTwoCol({ bg = 'white', title, text, colA, colB, note, closing }) {
   return (
     <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -222,6 +304,7 @@ export function ChecklistTwoCol({ bg = 'white', title, text, colA, colB, note })
           ))}
         </div>
         {note && <p className="text-gray-500 text-sm mt-8 italic">{note}</p>}
+        {closing && <p className="text-navy-900 font-bold text-center mt-10">{closing}</p>}
       </div>
     </section>
   )
@@ -243,6 +326,73 @@ export function BulletList({ bg = 'white', title, text, items, closing }) {
           ))}
         </ul>
         {closing && <p className="text-navy-900 font-semibold text-center mt-8">{closing}</p>}
+      </div>
+    </section>
+  )
+}
+
+export function FlowDiagram({ bg = 'white', label, title, text, steps, closing }) {
+  const dark = bg === 'navy'
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
+        {title && <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-4 ${dark ? 'text-white' : 'text-navy-900'}`}>{title}</h2>}
+        {title && <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-4" />}
+        {(Array.isArray(text) ? text : [text]).filter(Boolean).map((p, i) => <p key={i} className={`max-w-2xl mx-auto mb-3 ${dark ? 'text-gray-300' : 'text-gray-600'}`}><RichText text={p} /></p>)}
+        <FlowSteps steps={steps} dark={dark} />
+        {closing && <p className={`font-bold ${dark ? 'text-white' : 'text-navy-900'}`}><RichText text={closing} /></p>}
+      </div>
+    </section>
+  )
+}
+
+export function NumberIllustration({ bg = 'white', label, title, text, rows, total, disclaimer, closing }) {
+  const dark = bg === 'navy'
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
+        {title && <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-4 text-center ${dark ? 'text-white' : 'text-navy-900'}`}>{title}</h2>}
+        {(Array.isArray(text) ? text : [text]).filter(Boolean).map((p, i) => <p key={i} className={`text-center mb-3 ${dark ? 'text-gray-300' : 'text-gray-600'}`}><RichText text={p} /></p>)}
+        <FigureRows rows={rows} total={total} disclaimer={disclaimer} dark={dark} />
+        {closing && <p className={`font-bold text-center ${dark ? 'text-white' : 'text-navy-900'}`}><RichText text={closing} /></p>}
+      </div>
+    </section>
+  )
+}
+
+// N columns of lists. columns: [{ heading, items: string[], tone?: 'good'|'warn'|'alt' }]
+export function ColumnsBlock({ bg = 'white', label, title, text, columns = [], closing }) {
+  const dark = bg === 'navy'
+  const toneClass = { good: 'border-t-emerald-500', warn: 'border-t-amber-500', alt: 'border-t-sky-600' }
+  const gridClass = columns.length === 2 ? 'md:grid-cols-2' : columns.length >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
+          {title && <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-4 ${dark ? 'text-white' : 'text-navy-900'}`}>{title}</h2>}
+          <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-4" />
+          {(Array.isArray(text) ? text : [text]).filter(Boolean).map((p, i) => <p key={i} className={`max-w-3xl mx-auto mb-3 last:mb-0 ${dark ? 'text-gray-300' : 'text-gray-600'}`}><RichText text={p} /></p>)}
+        </div>
+        <div className={`grid grid-cols-1 ${gridClass} gap-5`}>
+          {columns.map((col, ci) => (
+            <motion.div key={ci} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: ci * 0.08 }}
+              className={`rounded-2xl p-6 border border-t-4 ${toneClass[col.tone] || 'border-t-gold-500'} ${dark ? 'bg-white/5 border-white/10' : 'bg-gray-50 border-gray-200'}`}>
+              {col.heading && <h3 className={`font-semibold mb-4 ${dark ? 'text-white' : 'text-navy-900'}`}>{col.heading}</h3>}
+              <ul className="space-y-3">
+                {col.items.map(item => (
+                  <li key={item} className={`flex items-start gap-3 text-sm ${dark ? 'text-gray-300' : 'text-gray-700'}`}>
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold-500 flex-shrink-0 mt-2" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+        {closing && <p className={`text-center font-bold max-w-3xl mx-auto mt-10 ${dark ? 'text-white' : 'text-navy-900'}`}><RichText text={closing} /></p>}
       </div>
     </section>
   )
@@ -345,3 +495,13 @@ export function SubFinalCta({ title, text, contact = false, primaryLabel = 'Book
 }
 
 export { CTA_BUTTON_URL, APPLY_URL }
+
+// Site-wide rule: content sections alternate white / beige. Navy sections keep their colour.
+export function withAlternatingBg(sections) {
+  let n = 0
+  return sections.map(s => {
+    if (s.type === 'hero' || s.props?.bg === 'navy') return s
+    const bg = n++ % 2 === 0 ? 'white' : 'beige'
+    return { ...s, props: { ...s.props, bg } }
+  })
+}

@@ -22,10 +22,9 @@ export const pages = {
         title: 'What Does Mortgage Refinancing Mean?',
         text: [
           'Mortgage refinancing generally means replacing your existing mortgage with a new mortgage, potentially changing the amount you borrow, mortgage terms, amortization, or other features.',
-          'If your mortgage term is simply coming to an end, you may be looking for',
+          'If your mortgage term is simply coming to an end, you may be looking for [mortgage renewal options](/home-financing/mortgage-renewal) instead.',
+          'Unlike a simple renewal, refinancing can allow you to change the structure of your mortgage and, where appropriate, access some of the equity in your home.',
         ],
-        linkText: 'mortgage renewal options',
-        linkHref: '/home-financing/mortgage-renewal',
         callout: 'Refinancing isn’t automatically the right choice. The benefits should be weighed against interest costs, penalties, fees, and your long-term financial goals.',
       } },
       { type: 'cards', props: {
@@ -39,6 +38,10 @@ export const pages = {
           { icon: '👨‍👩‍👧', title: 'Major Life Expenses', desc: 'Refinancing may sometimes be considered for significant planned expenses, depending on your circumstances.' },
           { icon: '🔄', title: 'Restructure Your Mortgage', desc: 'Your financial situation may have changed since you obtained your mortgage — a chance to reassess the structure.' },
         ],
+        closing: [
+          'Some homeowners consider using home equity for investment purposes. This involves additional borrowing and investment risk and should be evaluated carefully.',
+          'If you’re selling your current home and purchasing another property, refinancing may not be the right solution. Explore our guide to [buying a home](/home-financing/buying-a-home) to understand your home purchase financing options.',
+        ],
       } },
       { type: 'table', props: {
         title: 'Mortgage Refinancing or a HELOC?',
@@ -51,7 +54,8 @@ export const pages = {
           ['Purpose', 'Larger planned financing needs', 'Flexible access to funds'],
           ['Best suited for', 'Planned financing strategy', 'Ongoing or flexible borrowing needs'],
         ],
-        note: 'The right option depends on how much you need, why you need it, how you plan to repay it, and your overall financial situation.',
+        closing: 'The right option depends on how much you need, why you need it, how you plan to repay it, and your overall financial situation.',
+        cta: { text: 'Not sure which option fits?', label: 'Book a Mortgage Consultation', href: 'https://meet.zoho.ca/preet/mortgage-consultation' },
       } },
       { type: 'cards', props: {
         bg: 'grey', title: 'Refinancing Comes With Costs',
@@ -63,6 +67,7 @@ export const pages = {
           { icon: '🏠', title: 'Appraisal', desc: 'An appraisal may be required to determine the property’s current value.' },
           { icon: '💵', title: 'Higher Interest Cost', desc: 'Borrowing more or extending the repayment period can increase total interest paid.' },
         ],
+        closing: 'A refinance should make financial sense after considering the costs—not just because you can access more money.',
       } },
       { type: 'steps', props: {
         title: 'Let’s Look at the Bigger Picture',
@@ -157,6 +162,7 @@ export const pages = {
           { title: 'Understand Your Financing', desc: 'Explore mortgage options before making an offer so you know what structure may be appropriate.' },
           { title: 'Evaluate the Property', desc: 'Consider purchase price, rental potential, operating costs and long-term strategy before committing.' },
         ],
+        cta: { label: 'Discuss My Investment Property Plans', href: 'https://meet.zoho.ca/preet/mortgage-consultation' },
       } },
       { type: 'cards', props: {
         bg: 'beige', title: 'Growing an Existing Property Portfolio?',
@@ -461,6 +467,7 @@ export const pages = {
         text: [
           'A private mortgage is financing provided by a private individual or private lending company rather than a traditional bank or other conventional financial institution.',
           'Private mortgages can sometimes provide financing solutions for borrowers or properties that don’t fit conventional lender guidelines, often with different rates, fees, terms and repayment expectations.',
+          'They are often designed for specific circumstances and may have different rates, fees, terms, and repayment expectations than traditional mortgages.',
         ],
         callout: 'Private financing is not automatically better or worse than conventional financing. The important question is whether it is appropriate for your situation and whether you have a realistic plan for repayment or transition.',
       } },
@@ -500,11 +507,23 @@ export const pages = {
           { icon: '🏠', title: 'Appraisal', desc: 'May be required to establish current property value.' },
           { icon: '⚠️', title: 'Penalties', desc: 'Understand what happens paying off or refinancing early.' },
         ],
+        closing: 'Always look at the total cost of borrowing—not just the monthly payment or interest rate.',
       } },
       { type: 'text', props: {
         bg: 'navy', title: 'Before Taking a Private Mortgage, Know Your Exit Strategy',
         text: 'Private mortgages are often intended to solve a short- or medium-term financing need: refinance into a conventional mortgage once qualified, sell the property, improve your financial position, or repay using another planned source of funds.',
-        callout: 'If you don’t know how you’ll repay the mortgage at the end of the term, that’s an important question to address before you proceed.',
+        flow: ['Private Mortgage', 'Improve / Resolve Situation', 'Financial Position Strengthens', 'Review Conventional Options', 'Refinance / Switch / Repay'],
+      } },
+      { type: 'cards', props: {
+        title: 'Four Possible Strategies',
+        cols: 4,
+        cards: [
+          { icon: '🔄', title: 'Refinance', desc: 'Move into a conventional mortgage if you qualify.', to: '/home-financing/mortgage-refinancing', linkText: 'Learn About Refinancing' },
+          { icon: '🏠', title: 'Sell', desc: 'Sell the property and repay the mortgage from the proceeds.' },
+          { icon: '📈', title: 'Improve Financial Position', desc: 'Address credit, income documentation, debt, or other factors affecting conventional qualification.' },
+          { icon: '💰', title: 'Repay', desc: 'Use another planned source of funds to repay the private mortgage.' },
+        ],
+        closing: 'If you don’t know how you’ll repay the mortgage at the end of the term, that’s an important question to address before you proceed.',
       } },
       { type: 'faq', props: { title: 'Private Mortgage FAQ', items: [
         { q: 'What is a private mortgage?', a: 'Financing provided by a private lender rather than a traditional bank, often with different rates, fees, terms and qualification requirements.' },
@@ -524,7 +543,7 @@ export const pages = {
         badge: 'Reverse Mortgages',
         title: 'Use Your Home Equity Without Selling Your Home',
         text: 'A reverse mortgage can allow eligible Canadian homeowners to access a portion of their home’s equity while continuing to live in the property. We’ll help you understand the options, costs, and long-term impact.',
-        primaryCta: 'Discuss My Options', secondaryCta: 'Explore Home Equity Options', secondaryHref: '/home-financing',
+        primaryCta: 'Discuss My Options', primaryHref: 'https://meet.zoho.ca/preet/mortgage-consultation', secondaryCta: 'Explore Home Equity Options', secondaryHref: '/home-financing',
         image: 'https://images.unsplash.com/photo-1447452001602-7090c7ab2db3?w=1400&q=80',
       } },
       { type: 'text', props: {
@@ -582,7 +601,10 @@ export const pages = {
       } },
       { type: 'text', props: {
         title: 'What Happens to Your Home Later?',
-        text: 'A reverse mortgage is secured against your home. The loan and accumulated interest generally become due when a triggering event occurs, such as selling the home, moving out, or the death of the last borrower. The estate generally becomes responsible for repaying the balance within the lender’s required timeframe, which can affect the equity ultimately available to beneficiaries.',
+        text: 'A reverse mortgage is secured against your home. The loan and accumulated interest generally become due when a triggering event occurs, such as selling the home, moving out, or the death of the last borrower, subject to the mortgage agreement.',
+        flow: ['You Live in Your Home', 'Access Home Equity', 'Interest Accumulates', 'Mortgage Becomes Due', 'Home Is Sold / Loan Is Repaid'],
+        callout: 'If the homeowner dies, the estate generally becomes responsible for repaying the reverse mortgage and accumulated interest within the lender’s required timeframe. This can affect the amount of home equity ultimately available to beneficiaries.',
+        closing: 'If leaving the home to your children or other beneficiaries is an important goal, that should be part of the conversation before choosing a reverse mortgage.',
       } },
       { type: 'cards', props: {
         bg: 'beige', title: 'Is a Reverse Mortgage Your Only Option?',
@@ -627,6 +649,15 @@ export const pages = {
         primaryCta: 'Start My Mortgage Application', secondaryCta: 'Discuss My Commercial Financing Needs',
         image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=80',
       } },
+      { type: 'text', props: {
+        title: 'What Is a Commercial Mortgage?',
+        text: [
+          'A commercial mortgage is financing used to purchase, refinance, or otherwise finance eligible commercial real estate.',
+          'Unlike a typical residential mortgage, commercial financing can place greater emphasis on the property itself, its income-producing potential, the borrower’s financial position, and the ability of the property or business to support the debt.',
+          'The exact requirements vary depending on the property type, financing purpose, lender, borrower structure, and transaction.',
+        ],
+        callout: 'Commercial financing isn’t simply about finding the lowest rate. The property, cash flow, financing structure, and long-term plan all matter.',
+      } },
       { type: 'cards', props: {
         bg: 'beige', title: 'Commercial Financing for Different Property Types',
         cards: [
@@ -642,10 +673,10 @@ export const pages = {
         title: 'What Is Your Commercial Financing Goal?',
         cols: 4,
         cards: [
-          { icon: '🛒', title: 'Purchase a Property', desc: 'Buying for your business or as an investment? We’ll help you understand the requirements.' },
-          { icon: '🔄', title: 'Refinance an Existing Property', desc: 'Restructure an existing commercial mortgage or access equity.' },
-          { icon: '🏢', title: 'Expand Your Business', desc: 'Purchasing a property to operate your business from.' },
-          { icon: '📈', title: 'Grow Your Portfolio', desc: 'Already own commercial real estate and looking to acquire more?' },
+          { icon: '🛒', title: 'Purchase a Property', desc: ['Buying a commercial property for your business or as an investment?', 'We’ll help you understand the financing requirements before you commit.'] },
+          { icon: '🔄', title: 'Refinance an Existing Property', desc: ['Looking to restructure an existing commercial mortgage or access equity?', 'We’ll review the property and your financing objectives.'] },
+          { icon: '🏢', title: 'Expand Your Business', desc: ['Purchasing a property to operate your business from can be a significant financial decision.', 'We’ll help you understand the financing side of the transaction.'] },
+          { icon: '📈', title: 'Grow Your Portfolio', desc: ['Already own commercial real estate and looking to acquire another property?', 'Your existing portfolio, income and debt structure may form part of the financing assessment.'] },
         ],
       } },
       { type: 'cards', props: {
@@ -669,20 +700,22 @@ export const pages = {
           ['Documentation', 'Generally simpler', 'Often more detailed'],
           ['Financing structure', 'More standardized', 'Often more customized'],
         ],
+        closing: 'Commercial financing is often more transaction-specific, which is why preparing the property and financial information early can make a significant difference.',
       } },
       { type: 'checklist', props: {
         title: 'Prepare Your Commercial Financing Package',
         colA: { heading: 'Property', items: ['Purchase agreement', 'Property details', 'Appraisal, where required', 'Current leases', 'Rent roll', 'Property tax information'] },
         colB: { heading: 'Borrower / Business', items: ['Personal financial information', 'Business financial statements', 'Corporate documents', 'Tax returns / NOAs', 'Existing mortgage information', 'Bank statements'] },
+        closing: 'You won’t necessarily need every document listed above. We’ll help determine what is relevant to your transaction.',
       } },
       { type: 'cards', props: {
         bg: 'beige', title: 'What Are You Looking to Finance?',
         cols: 4,
         cards: [
-          { icon: '🏢', title: 'Business Property', desc: 'Purchasing a property for your own business operations?' },
-          { icon: '🏬', title: 'Income-Producing Property', desc: 'Purchasing a property that generates rental or commercial income?' },
+          { icon: '🏢', title: 'Business Property', desc: 'Purchasing a property for your own business operations?', to: 'https://meet.zoho.ca/preet/mortgage-consultation', linkText: 'Discuss Business Property Financing' },
+          { icon: '🏬', title: 'Income-Producing Property', desc: 'Purchasing a property that generates rental or other commercial income?', to: 'https://meet.zoho.ca/preet/mortgage-consultation', linkText: 'Discuss Investment Financing' },
           { icon: '🏘️', title: 'Multi-Unit Property', desc: 'Considering a larger multi-unit residential property?', to: '/home-financing/investment-properties', linkText: 'Explore Investment Properties' },
-          { icon: '🏗️', title: 'Construction / Development', desc: 'Building or substantially developing a property?', to: '/home-financing/construction-mortgages', linkText: 'Explore Construction Financing' },
+          { icon: '🏗️', title: 'Construction / Development', desc: 'Building or substantially developing a commercial or multi-unit property?', to: '/home-financing/construction-mortgages', linkText: 'Discuss Construction Financing' },
         ],
       } },
       { type: 'faq', props: { title: 'Commercial Mortgage Questions', items: [
@@ -710,18 +743,22 @@ export const pages = {
         title: 'What Is a Construction Mortgage?',
         text: [
           'A construction mortgage is financing designed to help fund the construction of a new home or other eligible residential project.',
-          'Unlike a traditional mortgage used to purchase a completed property, construction financing may be advanced in stages, or progress draws, as construction reaches agreed milestones.',
+          'Unlike a traditional mortgage used to purchase a completed property, construction financing may be advanced in stages or progress draws as construction reaches agreed milestones.',
+          'For example, CMHC’s current improvement/new-construction framework provides for progress advances for eligible new construction and describes different advancing options depending on the project.',
         ],
+        flow: ['Land / Project', 'Financing Approved', 'Construction Begins', 'Progress Draw', 'Construction Milestone', 'Next Draw', 'Home Completed', 'Final Mortgage'],
         callout: 'Construction financing is about more than qualifying for a mortgage. The financing needs to align with how your project will actually be built and funded.',
       } },
       { type: 'cards', props: {
         bg: 'beige', title: 'What Are You Building?',
+        cols: 4,
         cards: [
           { icon: '🏡', title: 'Building Your Own Home', desc: 'Planning and building on land you own or are acquiring.' },
           { icon: '👷', title: 'Contract-Built Home', desc: 'Your builder agreement, plans, budget and timeline can form part of the review.' },
           { icon: '🏠', title: 'Major Home Improvement', desc: 'Depending on scope and structure, improvement financing may be an option.' },
           { icon: '🏘️', title: 'Multi-Unit Residential', desc: 'Requirements can differ depending on the number of units and project structure.', to: '/home-financing/investment-properties', linkText: 'Explore Investment Properties' },
         ],
+        closing: 'Construction financing is highly dependent on the project and borrower. We’ll help determine which financing structure may be appropriate.',
       } },
       { type: 'steps', props: {
         title: 'From Plans to Possession',
@@ -749,6 +786,7 @@ export const pages = {
         title: 'Get Your Construction File Ready',
         colA: { heading: 'Personal & Financial', items: ['Government-issued identification', 'Proof of income', 'Recent pay statements, where applicable', 'Bank or investment statements', 'Down payment / equity documentation'] },
         colB: { heading: 'Construction & Property', items: ['Land documents', 'Building plans', 'Construction contract, where applicable', 'Detailed construction budget', 'Builder/contractor information', 'Permits and approvals, where applicable'] },
+        closing: 'You may not need every document listed above. We’ll help identify what’s relevant to your project.',
       } },
       { type: 'cards', props: {
         bg: 'beige', title: 'Build Your Budget Before You Build the House',
@@ -759,6 +797,7 @@ export const pages = {
           { icon: '📄', title: 'Professional Costs', desc: 'Architectural, engineering, legal, appraisal expenses.' },
           { icon: '🛠️', title: 'Contingency', desc: 'A contingency plan helps manage unexpected costs.' },
         ],
+        closing: 'A realistic construction budget should leave room for the unexpected—not just the ideal scenario.',
       } },
       { type: 'faq', props: { title: 'Construction Mortgage Questions', items: [
         { q: 'How do construction mortgage draws work?', a: 'Funds may be released through progress advances as agreed construction milestones are reached. The number, timing, and inspection requirements vary by lender.' },
@@ -802,6 +841,14 @@ export const pages = {
       { type: 'text', props: {
         bg: 'beige', title: 'How Much HELOC Could You Qualify For?',
         text: 'FCAC currently states you may borrow up to 65% of your home’s value, while total borrowing secured against your home can generally reach up to 80% under applicable rules. The actual amount depends on your existing mortgage, other secured debt, and lender requirements.',
+        figures: {
+          rows: [
+            { label: 'Home Value', value: '$800,000' },
+            { label: '65% HELOC Limit', value: '$520,000' },
+            { label: 'Less Existing Secured Debt', value: '$350,000' },
+          ],
+          total: { label: 'Illustrative Available Room', value: '$170,000' },
+        },
         callout: 'Illustration only. Your actual HELOC limit may be significantly different based on lender requirements, property value, existing debt, income, credit and other factors.',
       } },
       { type: 'cards', props: {
@@ -816,6 +863,17 @@ export const pages = {
           { icon: '🔧', title: 'Ongoing Projects', desc: 'Useful when expenses occur over time rather than all at once.' },
         ],
       } },
+      { type: 'columns', props: {
+        bg: 'beige', label: 'When Does a HELOC Make Sense?',
+        title: 'A HELOC Can Be Useful. It Isn’t Right for Every Situation.',
+        text: 'A HELOC may make sense when you need flexible access to funds and have a clear reason and repayment strategy.',
+        columns: [
+          { heading: 'May Make Sense', tone: 'good', items: ['Planned renovations', 'Short-term financing need', 'Flexible access to funds', 'Certain debt consolidation', 'Ongoing project expenses'] },
+          { heading: 'Think Carefully', tone: 'warn', items: ['Borrowing for everyday spending', 'No repayment plan', 'Using the full limit unnecessarily', 'Investment speculation', 'Increasing debt without a clear purpose'] },
+          { heading: 'May Have Alternatives', tone: 'alt', items: ['Fixed-rate mortgage', 'Mortgage refinancing', 'Home equity loan', 'Reverse mortgage', 'Personal line of credit'] },
+        ],
+        closing: 'The question isn’t “How much HELOC can I get?” It’s “How much should I borrow, and why?”',
+      } },
       { type: 'table', props: {
         title: 'HELOC or Mortgage Refinancing?',
         columns: ['', 'HELOC', 'Mortgage Refinancing'],
@@ -825,7 +883,18 @@ export const pages = {
           ['Interest', 'Typically variable', 'Can have fixed or variable structure'],
           ['Best suited for', 'Flexible/ongoing borrowing', 'Larger planned financing or restructuring'],
         ],
-        note: 'If you need flexible access over time, a HELOC may be worth considering. If you have a larger defined financing goal, mortgage refinancing may be more appropriate.',
+        note: 'If you need flexible access over time, a HELOC may be worth considering. If you have a larger defined financing goal, [mortgage refinancing](/home-financing/mortgage-refinancing) may be more appropriate.',
+      } },
+      { type: 'cards', props: {
+        title: 'Look Beyond the Interest Rate',
+        text: ['Setting up a HELOC may involve costs beyond the interest charged on the amount you borrow.', 'Depending on the lender and transaction, you may encounter:'],
+        cols: 4,
+        cards: [
+          { icon: '🏠', title: 'Appraisal', desc: 'The lender may require an appraisal to determine your home’s value.' },
+          { icon: '⚖️', title: 'Legal Costs', desc: 'Legal or registration costs may apply when the HELOC is secured against your home.' },
+          { icon: '📄', title: 'Administrative Costs', desc: 'Some lenders may charge setup, annual, discharge, or other fees depending on the product.' },
+          { icon: '🔒', title: 'Collateral', desc: 'Your home is used as security for the borrowing.' },
+        ],
       } },
       { type: 'cards', props: {
         bg: 'beige', title: 'What Do Lenders Look At?',

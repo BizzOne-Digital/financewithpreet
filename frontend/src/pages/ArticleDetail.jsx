@@ -258,7 +258,7 @@ export default function ArticleDetail() {
       </section>
 
       {/* Disclaimer */}
-      <section className="py-12 bg-gray-50">
+      <section className="py-12 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-sm text-gray-500 leading-relaxed space-y-3">
           <h3 className="font-semibold text-navy-900">Article Disclaimer</h3>
           <p>The information provided in this article is for general educational and informational purposes only. It should not be considered personalized financial, mortgage, investment, insurance, tax or legal advice.</p>

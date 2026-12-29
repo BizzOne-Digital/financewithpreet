@@ -14,6 +14,15 @@ const LinkedInIcon = () => (
 const WhatsAppIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>
 )
+const YouTubeIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+)
+const XIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+)
+const TikTokIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+)
 const MailIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
@@ -34,13 +43,11 @@ const quickLinks = [
   ['Home', '/'],
   ['About', '/about'],
   ['Learning Centre', '/learning-centre'],
-  ['Financial Calculators', '/learning-centre#tools'],
 ]
 const serviceLinks = [
   ['Home Financing', '/home-financing'],
   ['Wealth Planning', '/wealth-planning'],
   ['Financial Protection', '/financial-protection'],
-  ['Visitor to Canada Insurance', '/financial-protection/visitors-to-canada-super-visa-insurance'],
 ]
 
 export default function Footer() {
@@ -50,12 +57,12 @@ export default function Footer() {
       <div className="h-px bg-gradient-to-r from-transparent via-gold-500/60 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
 
           {/* Brand */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-4">
             <Link to="/" className="inline-block mb-5">
-              <img src="/Transparent 2.png" alt="Finance With Preet" className="h-16 w-auto object-contain" />
+              <img src="/Transparent 2.png" alt="Finance With Preet" className="h-20 md:h-24 w-auto max-w-full object-contain" />
             </Link>
             <p className="text-gold-400 font-semibold text-sm uppercase tracking-wide mb-4">
               Securing Your Today. Building Your Tomorrow.
@@ -65,14 +72,17 @@ export default function Footer() {
             </p>
             <div>
               <p className="text-gray-500 text-xs uppercase tracking-wider mb-3">Follow Me</p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 {[
                   ['https://instagram.com/financewithpreet', <InstagramIcon key="i" />, 'Instagram'],
                   ['https://facebook.com/financewithpreet', <FacebookIcon key="f" />, 'Facebook'],
-                  ['https://linkedin.com/in/financewithpreet', <LinkedInIcon key="l" />, 'LinkedIn'],
+                  ['https://www.linkedin.com/company/financewithpreet', <LinkedInIcon key="l" />, 'LinkedIn'],
+                  ['https://www.youtube.com/@learnfinancewithpreet', <YouTubeIcon key="y" />, 'YouTube'],
+                  ['https://x.com/PreetFinance', <XIcon key="x" />, 'X (Twitter)'],
+                  ['https://www.tiktok.com/@financewithpreet', <TikTokIcon key="t" />, 'TikTok'],
                   ['https://wa.me/18732882055', <WhatsAppIcon key="w" />, 'WhatsApp'],
                 ].map(([href, icon, label]) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer" title={label}
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" title={label} aria-label={`Finance With Preet on ${label}`}
                     className="w-9 h-9 bg-navy-800 border border-navy-600/50 rounded-lg flex items-center justify-center text-gold-500 hover:text-navy-900 hover:bg-gold-500 hover:border-gold-500 transition-all duration-300">
                     {icon}
                   </a>
@@ -82,7 +92,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-semibold text-gold-400 mb-5 uppercase tracking-wider text-xs">Quick Links</h4>
             <ul className="space-y-3">
               {quickLinks.map(([n, p]) => (
@@ -97,7 +107,7 @@ export default function Footer() {
           </div>
 
           {/* Services */}
-          <div>
+          <div className="lg:col-span-3">
             <h4 className="font-semibold text-gold-400 mb-5 uppercase tracking-wider text-xs">Services</h4>
             <ul className="space-y-3">
               {serviceLinks.map(([n, p]) => (
@@ -112,7 +122,7 @@ export default function Footer() {
           </div>
 
           {/* Contact + Newsletter */}
-          <div>
+          <div className="lg:col-span-3">
             <h4 className="font-semibold text-gold-400 mb-5 uppercase tracking-wider text-xs">Contact Us</h4>
             <ul className="space-y-4 mb-6">
               <li>
@@ -122,7 +132,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:financewithpreet@gmail.com" className="flex items-center gap-3 text-gray-400 hover:text-gold-400 transition-colors text-sm break-all">
+                <a href="mailto:financewithpreet@gmail.com" className="flex items-center gap-3 text-gray-400 hover:text-gold-400 transition-colors text-sm whitespace-nowrap">
                   <div className="w-8 h-8 bg-navy-800 border border-navy-600/50 rounded-lg flex items-center justify-center text-gold-500 shrink-0"><MailIcon /></div>
                   financewithpreet@gmail.com
                 </a>
@@ -140,10 +150,10 @@ export default function Footer() {
       <div className="border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-gray-500 text-xs">
           <p>© {new Date().getFullYear()} Finance With Preet. All rights reserved.</p>
-          <Link to="/booking" className="flex items-center gap-2 hover:text-gold-400 transition-colors">
+          <a href="https://meet.zoho.ca/preet/intro" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-gold-400 transition-colors">
             <span className="w-1.5 h-1.5 bg-gold-500 rounded-full" />
             Book a Free Consultation
-          </Link>
+          </a>
         </div>
       </div>
     </footer>

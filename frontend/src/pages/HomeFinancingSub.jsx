@@ -1,6 +1,6 @@
 import { useParams, Navigate } from 'react-router-dom'
 import Layout from '../components/common/Layout'
-import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, ContinueJourney, SubFinalCta } from '../components/subpage/Blocks'
+import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, FlowDiagram, NumberIllustration, ColumnsBlock, ContinueJourney, SubFinalCta, withAlternatingBg } from '../components/subpage/Blocks'
 import { pages } from '../data/homeFinancingContent'
 
 const renderers = {
@@ -12,6 +12,9 @@ const renderers = {
   checklist: ChecklistTwoCol,
   bullets: BulletList,
   faq: FaqSection,
+  flow: FlowDiagram,
+  figures: NumberIllustration,
+  columns: ColumnsBlock,
 }
 
 export default function HomeFinancingSub() {
@@ -22,7 +25,7 @@ export default function HomeFinancingSub() {
 
   return (
     <Layout>
-      {page.sections.map((s, i) => {
+      {withAlternatingBg(page.sections).map((s, i) => {
         const Comp = renderers[s.type]
         if (!Comp) return null
         return <Comp key={i} {...s.props} />

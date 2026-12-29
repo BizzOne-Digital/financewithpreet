@@ -100,7 +100,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link to="/" className="flex items-center group shrink-0 ml-2 md:ml-4">
             <img src="/Transparent 2.png" alt="Finance With Preet"
-              className="h-11 md:h-12 w-auto object-contain" />
+              className="h-14 md:h-16 w-auto max-w-[220px] md:max-w-[280px] object-contain" />
           </Link>
 
           {/* Desktop Nav */}

@@ -20,7 +20,7 @@ const WhatsAppIcon = () => (
 export default function CTA({
   label = 'Take the First Step',
   heading = <>Ready to Secure Your Family's<br /><span className="text-gold-400">Financial Future?</span></>,
-  text = <>Let's build your financial future together.<br />Book your free 30-minute consultation today — no commitment, no pressure, just honest expert advice for your family.</>,
+  text = <>Let's build your financial future together.<br />Book your consultation today — no commitment, no pressure, just honest expert advice for your family.</>,
   children,
 }) {
   return (
@@ -51,10 +51,10 @@ export default function CTA({
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           {children || (
             <>
-              <Link to="/booking"
+              <a href="https://meet.zoho.ca/preet/intro" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 btn-primary text-base px-8 py-4">
                 <CalendarIcon /> Book a Free Consultation
-              </Link>
+              </a>
               <a href="tel:8732882055"
                 className="inline-flex items-center justify-center gap-3 border-2 border-gold-500 bg-gold-500/10 text-gold-300 hover:border-gold-400 hover:bg-gold-500/20 font-bold px-8 py-4 rounded-lg transition-all duration-300 text-base backdrop-blur-sm shadow-gold">
                 <PhoneIcon /> (873) 288-2055

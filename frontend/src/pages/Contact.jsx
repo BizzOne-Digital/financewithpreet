@@ -154,7 +154,7 @@ export default function Contact() {
       </section>
 
       {/* Section 3 — Contact Form + Business Info */}
-      <section id="message-form" className="py-24 bg-[#F7F8FA] scroll-mt-24">
+      <section id="message-form" className="py-24 bg-[#F8F5F0] scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-[35%_1fr] gap-10">
 
@@ -279,7 +279,7 @@ export default function Contact() {
             {faqs.map(f => <FaqItem key={f.q} q={f.q} a={f.a} />)}
           </div>
           <div className="text-center mt-10">
-            <Link to="/faq" className="text-gold-600 font-semibold hover:text-gold-700">View All FAQs →</Link>
+            <Link to="/learning-centre" className="text-gold-600 font-semibold hover:text-gold-700">Explore the Learning Centre →</Link>
           </div>
         </div>
       </section>

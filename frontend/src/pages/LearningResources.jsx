@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Navigate } from 'react-router-dom'
 import Layout from '../components/common/Layout'
-import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, SubFinalCta } from '../components/subpage/Blocks'
+import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, SubFinalCta, withAlternatingBg } from '../components/subpage/Blocks'
 import ArticleCards from '../components/learning/ArticleCards'
 import TopicCards from '../components/learning/TopicCards'
 import { resourcePages } from '../data/learningResources'
@@ -30,7 +30,7 @@ export default function LearningResources({ topic }) {
 
   if (!page) return <Navigate to="/learning-centre" replace />
 
-  const [hero, ...rest] = page.sections
+  const [hero, ...rest] = withAlternatingBg(page.sections)
   const HeroComp = renderers[hero.type]
 
   return (

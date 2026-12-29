@@ -244,7 +244,7 @@ export default function LearningArticles() {
       </section>
 
       {/* Disclaimer */}
-      <section className="py-12 bg-gray-50">
+      <section className="py-12 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-sm text-gray-500 leading-relaxed space-y-3">
           <h3 className="font-semibold text-navy-900">Educational Disclaimer</h3>
           <p>The articles and information provided on this website are for general educational and informational purposes only. They should not be considered personalized mortgage, investment, insurance, tax or legal advice.</p>

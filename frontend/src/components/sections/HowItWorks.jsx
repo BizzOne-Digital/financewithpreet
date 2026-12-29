@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 const steps = [
   {
     num: '01', title: 'Book a Free Call',
-    desc: 'Schedule your free 30-minute discovery consultation online or call us directly. No paperwork, no pressure.',
+    desc: 'Schedule your free discovery consultation online or call us directly. No paperwork, no pressure.',
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
@@ -51,7 +51,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="py-28 bg-blue-50 relative overflow-hidden">
+    <section className="py-28 bg-[#F8F5F0] relative overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -105,9 +105,9 @@ export default function HowItWorks() {
           transition={{ duration: 0.5, delay: 0.6 }}
           className="text-center mt-16"
         >
-          <Link to="/booking" className="btn-primary inline-block px-10 py-4 text-base">
+          <a href="https://meet.zoho.ca/preet/intro" target="_blank" rel="noopener noreferrer" className="btn-primary inline-block px-10 py-4 text-base">
             Book a Free Call
-          </Link>
+          </a>
         </motion.div>
       </div>
     </section>

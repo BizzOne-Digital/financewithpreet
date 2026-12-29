@@ -66,9 +66,9 @@ export default function WhyUs() {
           initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }}
           className="text-center mt-14">
-          <Link to="/booking" className="btn-primary inline-block px-10 py-4 text-base">
+          <a href="https://meet.zoho.ca/preet/intro" target="_blank" rel="noopener noreferrer" className="btn-primary inline-block px-10 py-4 text-base">
             Schedule Your Consultation
-          </Link>
+          </a>
         </motion.div>
       </div>
     </section>
