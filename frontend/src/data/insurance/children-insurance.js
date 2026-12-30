@@ -27,7 +27,7 @@ export default {
       ],
       primaryCta: "Book a Children's Financial Planning Consultation", primaryHref: CONSULT,
       secondaryCta: "Explore RESP Solutions", secondaryHref: "/wealth-planning/RESP",
-      image: "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=1400&q=80",
+      image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=1600&q=80",
     } },
     { type: "cards", props: {
       title: "Why Consider Whole Life Insurance for Your Child?",
@@ -100,19 +100,23 @@ export default {
         { title: "During early adulthood", desc: "RESP funds may help with eligible post-secondary education costs. The child may eventually become the policy owner, depending on the ownership arrangements and insurer provisions. The whole life policy may continue providing permanent coverage and potential cash value." },
         { title: "Later in adulthood", desc: "The policy may remain part of the individual's broader financial plan. Available policy value may provide additional financial flexibility, subject to loan, withdrawal, tax and policy conditions." },
       ],
+      closing: "The important point is that each strategy has a separate role. Neither should be funded at the expense of essential household needs or appropriate protection for parents.",
     } },
-    { type: "text", props: {
-      callout: "The important point is that each strategy has a separate role. Neither should be funded at the expense of essential household needs or appropriate protection for parents.",
-    } },
-    { type: "table", props: {
-      bg: "beige", title: "An Illustrative Example: Building Two Financial Foundations",
-      text: "Imagine parents begin planning when their child is young. They decide to establish two separate financial arrangements.",
-      columns: ["Financial Strategy", "Primary Purpose"],
-      rows: [
-        ["RESP", "Save for post-secondary education"],
-        ["Children's Whole Life Insurance", "Establish permanent protection and potential cash value"],
+    { type: "rich", props: {
+      title: "An Illustrative Example: Building Two Financial Foundations",
+      text: ["Imagine parents begin planning when their child is young.", "They decide to establish two separate financial arrangements."],
+      parts: [
+        { table: { columns: ["Financial Strategy", "Primary Purpose"], rows: [
+          ["RESP", "Save for post-secondary education"],
+          ["Children's Whole Life Insurance", "Establish permanent protection and potential cash value"],
+        ] } },
+        { text: "Over the years:", items: [
+          "The RESP receives contributions and eligible government incentives.",
+          "The whole life policy receives premiums and develops policy value according to its contractual guarantees and, where applicable, non-guaranteed elements.",
+          "Both arrangements continue serving different financial objectives.",
+        ], after: "The actual outcome will depend on contribution amounts, investment performance within the RESP, policy premiums, insurance costs, guarantees and policy features." },
       ],
-      note: "Over the years: the RESP receives contributions and eligible government incentives; the whole life policy receives premiums and develops policy value according to its contractual guarantees and, where applicable, non-guaranteed elements; both arrangements continue serving different financial objectives. The actual outcome will depend on contribution amounts, investment performance within the RESP, policy premiums, insurance costs, guarantees and policy features. This is an illustration of how two strategies can complement each other, not a projection or guarantee of future returns.",
+      closing: "This is an illustration of how two strategies can complement each other, not a projection or guarantee of future returns.",
     } },
     { type: "cards", props: {
       title: "What Makes Starting Early Worth Considering?",

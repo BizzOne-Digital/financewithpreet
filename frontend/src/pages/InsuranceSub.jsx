@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Navigate } from 'react-router-dom'
 import Layout from '../components/common/Layout'
-import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, ContinueJourney, SubFinalCta, withAlternatingBg } from '../components/subpage/Blocks'
+import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, ContinueJourney, SubFinalCta, withAlternatingBg, RichSection } from '../components/subpage/Blocks'
 import { insurancePages } from '../data/insurance'
 
 const BOOK_URL = 'https://meet.zoho.ca/preet/financial-protection-review'
@@ -9,6 +9,7 @@ const BOOK_URL = 'https://meet.zoho.ca/preet/financial-protection-review'
 const renderers = {
   hero: SubHero, text: TextBlock, cards: CardGrid, steps: StepTimeline,
   table: CompareTable, checklist: ChecklistTwoCol, bullets: BulletList, faq: FaqSection,
+  rich: RichSection,
 }
 
 export default function InsuranceSub({ slug }) {

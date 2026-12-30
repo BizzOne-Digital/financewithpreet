@@ -6,7 +6,7 @@ export default {
   finalCta: {
     contact: true,
     title: "Your Financial Goals Deserve a Clear Investment Strategy",
-    text: "Whether you are just getting started or reviewing an existing portfolio, understanding your investment options is an important step towards making informed financial decisions. Let's discuss your goals and explore an investment strategy that reflects your financial priorities.",
+    text: ["Whether you are just getting started or reviewing an existing portfolio, understanding your investment options is an important step towards making informed financial decisions.", "Let's discuss your goals and explore an investment strategy that reflects your financial priorities."],
   },
   sections: [
     { type: "hero", props: {
@@ -18,129 +18,161 @@ export default {
       ],
       primaryCta: "Book a Consultation", primaryHref: ZOHO,
       secondaryCta: "Explore Wealth Planning", secondaryHref: "/wealth-planning",
-      image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1400&q=80",
+      image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1400&q=80",
     } },
-    { type: "bullets", props: {
-      bg: "white",
-      title: "Give Your Investments a Clear Direction",
-      text: "Investment planning is the process of creating a structured approach to growing and managing your money over time. It considers your financial goals, investment timeline, comfort with risk and overall financial situation to help determine an appropriate investment strategy. A well-structured investment plan can help you:",
-      items: [
-        "Establish clear financial objectives.",
-        "Choose suitable investment accounts and products.",
-        "Understand the relationship between risk and potential returns.",
-        "Build a diversified investment portfolio.",
-        "Develop a consistent contribution strategy.",
-        "Review and adjust your investments as your circumstances change.",
+    { type: "rich", props: {
+      label: "What Is Investment Planning?", title: "Give Your Investments a Clear Direction",
+      text: [
+        "Investment planning is the process of creating a structured approach to growing and managing your money over time.",
+        "It considers your financial goals, investment timeline, comfort with risk and overall financial situation to help determine an appropriate investment strategy.",
+      ],
+      parts: [
+        { text: "A well-structured investment plan can help you:", items: [
+          "Establish clear financial objectives.",
+          "Choose suitable investment accounts and products.",
+          "Understand the relationship between risk and potential returns.",
+          "Build a diversified investment portfolio.",
+          "Develop a consistent contribution strategy.",
+          "Review and adjust your investments as your circumstances change.",
+        ] },
       ],
       closing: "The objective is not simply to invest more. It is to invest with purpose and direction.",
     } },
-    { type: "cards", props: {
-      bg: "beige", label: "Start With Your Financial Goals",
-      title: "Every Investment Should Have a Purpose",
-      text: "Before selecting investments, it is important to understand what you are investing for. Different goals may require different investment strategies.",
-      cards: [
-        { icon: "⏱️", title: "Short-Term Goals", desc: "Timeline: Generally within 1–3 years. Examples: Saving for a planned purchase. Building funds for an upcoming expense. Setting aside money for a major life event. Your priority may be preserving your savings and maintaining access to your money." },
-        { icon: "🏡", title: "Medium-Term Goals", desc: "Timeline: Generally 3–10 years. Examples: Saving for a home purchase. Preparing for a major family expense. Building funds for future financial commitments. Your investment approach should consider the balance between growth potential, risk and when you will need the money." },
-        { icon: "🌳", title: "Long-Term Goals", desc: "Timeline: Generally 10 years or more. Examples: Retirement planning. Long-term wealth accumulation. Building financial resources for future generations. A longer investment horizon may provide more flexibility to manage market fluctuations, depending on your financial situation and risk capacity." },
+    { type: "rich", props: {
+      label: "Start With Your Financial Goals", title: "Every Investment Should Have a Purpose",
+      text: [
+        "Before selecting investments, it is important to understand what you are investing for.",
+        "Different goals may require different investment strategies.",
+      ],
+      parts: [
+        { cols: 3, cards: [
+          { title: "Short-Term Goals", text: ["Timeline: Generally within 1–3 years.", "Examples:"],
+            items: ["Saving for a planned purchase.", "Building funds for an upcoming expense.", "Setting aside money for a major life event."],
+            after: "Your priority may be preserving your savings and maintaining access to your money." },
+          { title: "Medium-Term Goals", text: ["Timeline: Generally 3–10 years.", "Examples:"],
+            items: ["Saving for a home purchase.", "Preparing for a major family expense.", "Building funds for future financial commitments."],
+            after: "Your investment approach should consider the balance between growth potential, risk and when you will need the money." },
+          { title: "Long-Term Goals", text: ["Timeline: Generally 10 years or more.", "Examples:"],
+            items: ["Retirement planning.", "Long-term wealth accumulation.", "Building financial resources for future generations."],
+            after: "A longer investment horizon may provide more flexibility to manage market fluctuations, depending on your financial situation and risk capacity." },
+        ] },
       ],
     } },
-    { type: "checklist", props: {
-      bg: "white",
-      title: "Choose an Investment Approach That Reflects Your Comfort With Risk",
-      text: "Every investment involves some level of risk. Understanding how much risk you can accept and financially manage is an important part of investment planning. Two important considerations are:",
-      colA: { heading: "Risk Tolerance — how comfortable you feel when the value of your investments fluctuates. For example:", items: [
-        "Are you comfortable seeing temporary declines in your portfolio?",
-        "Would market volatility cause you to sell your investments?",
-        "Do you prefer a more stable investment experience?",
-      ] },
-      colB: { heading: "Risk Capacity — your financial ability to withstand investment losses without compromising your financial goals. It may depend on:", items: [
-        "Your income and financial stability.",
-        "Your existing savings and emergency funds.",
-        "Your investment timeline.",
-        "Your debt and financial obligations.",
-        "How soon you need access to your money.",
-      ] },
-      note: "Your investment strategy should consider both your emotional comfort and your financial ability to manage risk.",
-    } },
-    { type: "cards", props: {
-      bg: "grey", label: "Build a Diversified Investment Portfolio",
-      title: "Avoid Depending on a Single Investment",
-      text: "A diversified portfolio spreads investments across different asset classes, industries, geographic regions and investment types. This can help reduce the impact of relying too heavily on one investment or market segment.",
-      cards: [
-        { icon: "📈", title: "Equities", desc: "Investments in companies that offer potential for long-term growth but can experience significant market fluctuations." },
-        { icon: "🏛️", title: "Fixed-Income Investments", desc: "Examples include bonds and certain fixed-income funds. These may provide income and help balance portfolio risk, although they also carry risks." },
-        { icon: "📊", title: "Exchange-Traded Funds (ETFs)", desc: "Funds that trade on stock exchanges and can provide exposure to a collection of investments through a single holding." },
-        { icon: "🤝", title: "Mutual Funds", desc: "Investment funds that pool money from multiple investors and invest according to a defined mandate." },
-        { icon: "🔒", title: "Guaranteed Investment Certificates (GICs)", desc: "Deposits that generally provide a specified interest rate for an agreed period, subject to the terms and conditions of the institution and product." },
+    { type: "rich", props: {
+      label: "Understand Your Investment Risk", title: "Choose an Investment Approach That Reflects Your Comfort With Risk",
+      text: [
+        "Every investment involves some level of risk.",
+        "Understanding how much risk you can accept and financially manage is an important part of investment planning.",
+        "Two important considerations are:",
       ],
+      parts: [
+        { cards: [
+          { title: "Risk Tolerance", text: ["Risk tolerance is how comfortable you feel when the value of your investments fluctuates.", "For example:"], items: [
+            "Are you comfortable seeing temporary declines in your portfolio?",
+            "Would market volatility cause you to sell your investments?",
+            "Do you prefer a more stable investment experience?",
+          ] },
+          { title: "Risk Capacity", text: ["Risk capacity is your financial ability to withstand investment losses without compromising your financial goals.", "It may depend on:"], items: [
+            "Your income and financial stability.",
+            "Your existing savings and emergency funds.",
+            "Your investment timeline.",
+            "Your debt and financial obligations.",
+            "How soon you need access to your money.",
+          ] },
+        ] },
+      ],
+      closing: "Your investment strategy should consider both your emotional comfort and your financial ability to manage risk.",
     } },
-    { type: "bullets", props: {
-      bg: "white",
-      title: "Why Diversification Matters",
-      text: "A diversified portfolio can help:",
-      items: [
-        "Spread investment exposure.",
-        "Reduce concentration in individual companies or sectors.",
-        "Access different markets and asset classes.",
-        "Align portfolio construction with your investment objectives.",
+    { type: "rich", props: {
+      label: "Build a Diversified Investment Portfolio", title: "Avoid Depending on a Single Investment",
+      text: [
+        "A diversified portfolio spreads investments across different asset classes, industries, geographic regions and investment types.",
+        "This can help reduce the impact of relying too heavily on one investment or market segment.",
+      ],
+      parts: [
+        { cols: 3, cards: [
+          { title: "Equities", text: "Investments in companies that offer potential for long-term growth but can experience significant market fluctuations." },
+          { title: "Fixed-Income Investments", text: ["Examples include bonds and certain fixed-income funds.", "These may provide income and help balance portfolio risk, although they also carry risks."] },
+          { title: "Exchange-Traded Funds (ETFs)", text: "Funds that trade on stock exchanges and can provide exposure to a collection of investments through a single holding." },
+          { title: "Mutual Funds", text: "Investment funds that pool money from multiple investors and invest according to a defined mandate." },
+          { title: "Guaranteed Investment Certificates (GICs)", text: "Deposits that generally provide a specified interest rate for an agreed period, subject to the terms and conditions of the institution and product." },
+        ] },
+        { heading: "Why Diversification Matters", text: "A diversified portfolio can help:", items: [
+          "Spread investment exposure.",
+          "Reduce concentration in individual companies or sectors.",
+          "Access different markets and asset classes.",
+          "Align portfolio construction with your investment objectives.",
+        ] },
       ],
       closing: "Diversification does not eliminate investment risk or guarantee a profit.",
     } },
     { type: "cards", props: {
-      bg: "beige", label: "Choose the Right Investment Account",
+      label: "Choose the Right Investment Account",
       title: "The Account You Choose Matters",
-      text: "In Canada, different investment accounts have different tax treatments, contribution rules and purposes. Choosing the appropriate account is an important part of your overall investment strategy. The appropriate account depends on your goals, eligibility, available contribution room, tax situation and investment timeline.",
+      text: [
+        "In Canada, different investment accounts have different tax treatments, contribution rules and purposes.",
+        "Choosing the appropriate account is an important part of your overall investment strategy.",
+      ],
       cards: [
-        { icon: "💰", title: "TFSA – Tax-Free Savings Account", desc: "A TFSA can support short-term and long-term financial goals. Investment income and qualifying withdrawals are generally tax-free.", to: "/wealth-planning/tfsa", linkText: "Explore TFSA Planning" },
-        { icon: "🧓", title: "RRSP – Registered Retirement Savings Plan", desc: "An RRSP is designed primarily to support retirement savings. Contributions may be tax-deductible, and investment income is generally tax-deferred until withdrawn.", to: "/wealth-planning/retirement-planning", linkText: "Explore Retirement Planning" },
-        { icon: "🏠", title: "FHSA – First Home Savings Account", desc: "An FHSA is designed to help eligible Canadians save towards purchasing their first qualifying home. Eligible contributions may be tax-deductible, and qualifying withdrawals are tax-free.", to: "/wealth-planning/fhsa", linkText: "Explore FHSA Planning" },
-        { icon: "🎓", title: "RESP – Registered Education Savings Plan", desc: "An RESP helps families save for a child's post-secondary education. Eligible contributions may attract government education savings incentives.", to: "/wealth-planning/resp", linkText: "Explore RESP Planning" },
-        { icon: "📂", title: "Non-Registered Investment Account", desc: "A non-registered account provides additional investment flexibility without the contribution limits associated with registered accounts. However, investment income and realized gains may be taxable.", to: "/wealth-planning/non-registered-investments", linkText: "Explore Non-Registered Investments" },
+        { icon: "💰", title: "TFSA – Tax-Free Savings Account", desc: ["A TFSA can support short-term and long-term financial goals.", "Investment income and qualifying withdrawals are generally tax-free."], to: "/wealth-planning/tfsa", linkText: "Explore TFSA Planning" },
+        { icon: "🧓", title: "RRSP – Registered Retirement Savings Plan", desc: ["An RRSP is designed primarily to support retirement savings.", "Contributions may be tax-deductible, and investment income is generally tax-deferred until withdrawn."], to: "/wealth-planning/retirement-planning", linkText: "Explore Retirement Planning" },
+        { icon: "🏠", title: "FHSA – First Home Savings Account", desc: ["An FHSA is designed to help eligible Canadians save towards purchasing their first qualifying home.", "Eligible contributions may be tax-deductible, and qualifying withdrawals are tax-free."], to: "/wealth-planning/fhsa", linkText: "Explore FHSA Planning" },
+        { icon: "🎓", title: "RESP – Registered Education Savings Plan", desc: ["An RESP helps families save for a child's post-secondary education.", "Eligible contributions may attract government education savings incentives."], to: "/wealth-planning/resp", linkText: "Explore RESP Planning" },
+        { icon: "📂", title: "Non-Registered Investment Account", desc: ["A non-registered account provides additional investment flexibility without the contribution limits associated with registered accounts.", "However, investment income and realized gains may be taxable."], to: "/wealth-planning/non-registered-investments", linkText: "Explore Non-Registered Investments" },
       ],
+      closing: "The appropriate account depends on your goals, eligibility, available contribution room, tax situation and investment timeline.",
     } },
-    { type: "table", props: {
-      bg: "white",
-      title: "Small, Consistent Contributions Can Support Long-Term Goals",
-      text: "Building an investment portfolio does not always require a large initial investment. A regular contribution strategy can help make investing part of your financial routine. For example:",
-      columns: ["Monthly Contribution", "Annual Contribution", "Contribution Over 10 Years"],
-      rows: [
-        ["$100", "$1,200", "$12,000"],
-        ["$250", "$3,000", "$30,000"],
-        ["$500", "$6,000", "$60,000"],
-        ["$750", "$9,000", "$90,000"],
-        ["$1,000", "$12,000", "$120,000"],
+    { type: "rich", props: {
+      label: "Develop a Consistent Investment Strategy", title: "Small, Consistent Contributions Can Support Long-Term Goals",
+      text: [
+        "Building an investment portfolio does not always require a large initial investment.",
+        "A regular contribution strategy can help make investing part of your financial routine.",
       ],
-      note: "Illustrative contribution amounts only. Investment growth, fees, taxes and market fluctuations are not included.",
-    } },
-    { type: "bullets", props: {
-      bg: "grey",
-      title: "Benefits of Regular Investing",
-      items: [
-        "Encourages financial discipline.",
-        "Helps make investing part of your monthly budget.",
-        "Reduces the pressure to identify one perfect time to invest.",
-        "Allows you to build your portfolio gradually.",
+      parts: [
+        { heading: "For example:", table: {
+          columns: ["Monthly Contribution", "Annual Contribution", "Contribution Over 10 Years"],
+          rows: [
+            ["$100", "$1,200", "$12,000"],
+            ["$250", "$3,000", "$30,000"],
+            ["$500", "$6,000", "$60,000"],
+            ["$750", "$9,000", "$90,000"],
+            ["$1,000", "$12,000", "$120,000"],
+          ],
+        }, note: "Illustrative contribution amounts only. Investment growth, fees, taxes and market fluctuations are not included." },
+        { heading: "Benefits of Regular Investing", items: [
+          "Encourages financial discipline.",
+          "Helps make investing part of your monthly budget.",
+          "Reduces the pressure to identify one perfect time to invest.",
+          "Allows you to build your portfolio gradually.",
+        ] },
       ],
       closing: "Consistency does not remove market risk, but it can help you follow a structured investment approach.",
     } },
-    { type: "bullets", props: {
-      bg: "white",
-      title: "Your Investment Strategy Should Evolve With Your Life",
-      text: "Your financial goals and circumstances may change over time. An investment strategy that was suitable several years ago may need to be reviewed as you approach a major financial milestone. Consider reviewing your investment plan when:",
-      items: [
-        "Your income or employment situation changes.",
-        "You purchase a home or take on significant debt.",
-        "You start a family.",
-        "Your retirement timeline changes.",
-        "Your investment goals or risk tolerance change.",
-        "Your portfolio moves away from its intended asset allocation.",
+    { type: "rich", props: {
+      label: "Review and Monitor Your Investments", title: "Your Investment Strategy Should Evolve With Your Life",
+      text: [
+        "Your financial goals and circumstances may change over time.",
+        "An investment strategy that was suitable several years ago may need to be reviewed as you approach a major financial milestone.",
+      ],
+      parts: [
+        { text: "Consider reviewing your investment plan when:", items: [
+          "Your income or employment situation changes.",
+          "You purchase a home or take on significant debt.",
+          "You start a family.",
+          "Your retirement timeline changes.",
+          "Your investment goals or risk tolerance change.",
+          "Your portfolio moves away from its intended asset allocation.",
+        ] },
       ],
       closing: "Regular reviews can help assess whether your investment strategy continues to reflect your financial objectives.",
     } },
     { type: "cards", props: {
-      bg: "beige", label: "Connect Your Investments With Your Life Goals", cols: 4,
+      label: "Connect Your Investments With Your Life Goals", cols: 4,
       title: "One Financial Plan. Multiple Goals.",
-      text: "Investment planning should work alongside your broader financial plan. Explore how different investment strategies can support the milestones that matter to you.",
+      text: [
+        "Investment planning should work alongside your broader financial plan.",
+        "Explore how different investment strategies can support the milestones that matter to you.",
+      ],
       cards: [
         { icon: "🏠", title: "Planning for Your First Home", desc: "Understand how FHSA and TFSA strategies may support your down payment savings.", to: "/wealth-planning/first-home-savings", linkText: "Explore First Home Savings" },
         { icon: "🎓", title: "Planning for Your Child's Education", desc: "Learn how an RESP and eligible government incentives can support future education expenses.", to: "/wealth-planning/education-planning", linkText: "Explore Education Planning" },
@@ -148,26 +180,27 @@ export default {
         { icon: "🌅", title: "Preparing for Retirement", desc: "Understand how RRSP, TFSA and other investment strategies can support your retirement objectives.", to: "/wealth-planning/retirement-planning", linkText: "Explore Retirement Planning" },
       ],
     } },
-    { type: "bullets", props: {
-      bg: "white",
-      title: "Investment Planning That Starts With Understanding Your Goals",
-      text: "Every financial situation is different. Your investment strategy should reflect your priorities, financial circumstances and comfort with risk. At Finance With Preet, the focus is on helping you understand your options and make informed financial decisions. Our investment planning discussions may include:",
-      items: [
-        "Understanding your current financial position.",
-        "Identifying short-term and long-term investment goals.",
-        "Reviewing your investment timeline and risk profile.",
-        "Exploring suitable investment account options.",
-        "Understanding diversification and portfolio structure.",
-        "Establishing a contribution and review strategy.",
+    { type: "rich", props: {
+      label: "How Finance With Preet Can Help", title: "Investment Planning That Starts With Understanding Your Goals",
+      text: [
+        "Every financial situation is different. Your investment strategy should reflect your priorities, financial circumstances and comfort with risk.",
+        "At Finance With Preet, the focus is on helping you understand your options and make informed financial decisions.",
+      ],
+      parts: [
+        { text: "Our investment planning discussions may include:", items: [
+          "Understanding your current financial position.",
+          "Identifying short-term and long-term investment goals.",
+          "Reviewing your investment timeline and risk profile.",
+          "Exploring suitable investment account options.",
+          "Understanding diversification and portfolio structure.",
+          "Establishing a contribution and review strategy.",
+        ] },
       ],
       closing: "The goal is to help you approach investing with greater clarity and a plan that reflects your financial priorities.",
-    } },
-    { type: "cards", props: {
-      bg: "grey", cols: 2, cards: [], title: null,
       cta: { label: "Book an Investment Planning Consultation", href: ZOHO },
     } },
     { type: "faq", props: {
-      bg: "beige", title: "Investment Planning FAQs",
+      title: "Investment Planning FAQs",
       items: [
         { q: "What is investment planning?", a: "Investment planning is the process of developing a strategy for investing your money based on your financial goals, time horizon, risk tolerance and financial circumstances." },
         { q: "How do I start investing in Canada?", a: "Start by reviewing your financial situation, establishing an emergency savings plan, identifying your goals and understanding your investment timeline and risk tolerance.\n\nYou can then explore suitable investment accounts and products based on your circumstances." },

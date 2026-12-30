@@ -212,7 +212,7 @@ export function StepTimeline({ bg = 'white', label, title, text, steps, cta, clo
           {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
           {title && <h2 className="font-serif text-2xl md:text-3xl font-bold text-navy-900 mb-4">{title}</h2>}
           <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-4" />
-          {text && <p className="text-gray-600 max-w-2xl mx-auto">{text}</p>}
+          {(Array.isArray(text) ? text : [text]).filter(Boolean).map((p, i) => <p key={i} className="text-gray-600 max-w-2xl mx-auto mb-3 last:mb-0">{p}</p>)}
         </motion.div>
         <div className="space-y-4">
           {steps.map((s, i) => (
@@ -504,4 +504,96 @@ export function withAlternatingBg(sections) {
     const bg = n++ % 2 === 0 ? 'white' : 'beige'
     return { ...s, props: { ...s.props, bg } }
   })
+}
+
+// One content section holding several sub-parts (sub-headings, paragraphs, lists, tables, cards, callouts) in source order.
+// parts: [{ heading, text, items, itemStyle: 'check'|'chips'|'dot', table: {columns, rows}, cards: [{title, text, items}], cols, figures, note, callout, link: {label, href} }]
+function asArr(v) { return (Array.isArray(v) ? v : [v]).filter(Boolean) }
+function RichItems({ items, style = 'check', dark }) {
+  if (style === 'chips') return (
+    <ul className="flex flex-wrap justify-center gap-3 my-5">
+      {items.map(it => <li key={it} className={`flex items-center gap-2 text-sm font-medium rounded-full px-4 py-2 border ${dark ? 'border-white/15 text-gray-200' : 'bg-white border-gray-200 text-navy-900'}`}><span className="text-gold-600"><CheckIcon /></span>{it}</li>)}
+    </ul>
+  )
+  return (
+    <ul className="space-y-2.5 my-4">
+      {items.map(it => (
+        <li key={it} className={`flex items-start gap-3 text-[15px] ${dark ? 'text-gray-300' : 'text-gray-700'}`}>
+          {style === 'dot'
+            ? <span className="w-1.5 h-1.5 rounded-full bg-gold-500 flex-shrink-0 mt-2.5" />
+            : <span className="w-5 h-5 bg-gold-500/15 rounded-full flex items-center justify-center text-gold-600 flex-shrink-0 mt-0.5"><CheckIcon /></span>}
+          <span><RichText text={it} /></span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+function RichTable({ columns, rows, dark }) {
+  return (
+    <div className="overflow-x-auto rounded-xl border border-gray-200 my-5 bg-white">
+      <table className="w-full text-sm">
+        <thead><tr className="bg-navy-900 text-white">{columns.map(c => <th key={c} className="px-4 py-3 text-left font-semibold">{c}</th>)}</tr></thead>
+        <tbody>{rows.map((r, i) => (
+          <tr key={i} className={i % 2 ? 'bg-gray-50' : 'bg-white'}>{r.map((cell, j) => <td key={j} className={`px-4 py-3 border-t border-gray-100 ${dark ? 'text-gray-700' : 'text-gray-700'} ${j === 0 ? 'font-medium text-navy-900' : ''}`}>{cell}</td>)}</tr>
+        ))}</tbody>
+      </table>
+    </div>
+  )
+}
+function RichPart({ p, dark }) {
+  const para = dark ? 'text-gray-300' : 'text-gray-600'
+  const colClass = p.cols === 3 ? 'md:grid-cols-3' : p.cols === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : p.cols === 1 ? '' : 'md:grid-cols-2'
+  return (
+    <div className="mt-10 first:mt-0">
+      {p.heading && <h3 className={`font-serif text-xl md:text-2xl font-bold mb-4 ${dark ? 'text-white' : 'text-navy-900'}`}>{p.heading}</h3>}
+      {asArr(p.text).map((t, i) => <p key={i} className={`leading-relaxed mb-3 ${para}`}><RichText text={t} /></p>)}
+      {p.items && <RichItems items={p.items} style={p.itemStyle} dark={dark} />}
+      {p.table && <RichTable {...p.table} dark={dark} />}
+      {p.figures && <FigureRows {...p.figures} dark={dark} />}
+      {p.cards && (
+        <div className={`grid grid-cols-1 ${colClass} gap-5 my-5`}>
+          {p.cards.map(c => (
+            <div key={c.title} className={`rounded-2xl p-6 border border-t-4 border-t-gold-500 ${dark ? 'bg-white/5 border-white/10' : 'bg-white border-gray-200'}`}>
+              {c.title && <h4 className={`font-semibold mb-3 ${dark ? 'text-white' : 'text-navy-900'}`}>{c.title}</h4>}
+              {asArr(c.text).map((t, i) => <p key={i} className={`text-sm leading-relaxed mb-2 ${para}`}><RichText text={t} /></p>)}
+              {c.items && <RichItems items={c.items} style={c.itemStyle || 'dot'} dark={dark} />}
+              {c.table && <RichTable {...c.table} dark={dark} />}
+              {asArr(c.after).map((t, i) => <p key={i} className={`text-sm leading-relaxed mt-2 ${para}`}><RichText text={t} /></p>)}
+            </div>
+          ))}
+        </div>
+      )}
+      {asArr(p.after).map((t, i) => <p key={i} className={`leading-relaxed mb-3 ${para}`}><RichText text={t} /></p>)}
+      {p.callout && (
+        <div className={`mt-4 rounded-xl border-l-4 border-gold-500 p-5 ${dark ? 'bg-white/5' : 'bg-gold-500/5'}`}>
+          {asArr(p.callout).map((t, i) => <p key={i} className={`text-sm leading-relaxed ${i ? 'mt-2' : 'font-semibold'} ${dark ? 'text-gray-200' : 'text-navy-800'}`}><RichText text={t} /></p>)}
+        </div>
+      )}
+      {p.note && <p className={`text-xs italic text-center mt-3 ${dark ? 'text-gray-400' : 'text-gray-500'}`}>{p.note}</p>}
+      {p.link && <ExternalOrInternal href={p.link.href} className="inline-flex items-center gap-2 text-gold-600 font-semibold hover:text-gold-700 mt-2">{p.link.label} <ArrowRight /></ExternalOrInternal>}
+    </div>
+  )
+}
+// closing: bottom text — first line bold, rest regular. cta: {label, href} primary button.
+export function RichSection({ bg = 'white', label, title, text, parts = [], closing, cta }) {
+  const dark = bg === 'navy'
+  return (
+    <section className={`py-20 ${bgMap[bg]} relative overflow-hidden`}>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-10">
+          {label && <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">{label}</span>}
+          {title && <h2 className={`font-serif text-2xl md:text-3xl font-bold mb-4 ${dark ? 'text-white' : 'text-navy-900'}`}>{title}</h2>}
+          <div className="w-14 h-0.5 bg-gold-500 mx-auto mb-5" />
+          {asArr(text).map((t, i) => <p key={i} className={`max-w-3xl mx-auto mb-3 last:mb-0 leading-relaxed ${dark ? 'text-gray-300' : 'text-gray-600'}`}><RichText text={t} /></p>)}
+        </motion.div>
+        {parts.map((p, i) => <RichPart key={i} p={p} dark={dark} />)}
+        {closing && (
+          <div className="max-w-3xl mx-auto mt-10 text-center space-y-2">
+            {asArr(closing).map((t, i) => <p key={i} className={i === 0 ? `font-bold ${dark ? 'text-white' : 'text-navy-900'}` : (dark ? 'text-gray-300' : 'text-gray-600')}><RichText text={t} /></p>)}
+          </div>
+        )}
+        {cta && <div className="flex flex-wrap justify-center gap-4 mt-8">{asArr(cta).map(c => <ExternalOrInternal key={c.href + c.label} href={c.href} className="btn-primary inline-block">{c.label}</ExternalOrInternal>)}</div>}
+      </div>
+    </section>
+  )
 }

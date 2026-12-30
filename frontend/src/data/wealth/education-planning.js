@@ -5,7 +5,7 @@ export default {
   metaDescription: 'Plan for your child’s future education with a clear savings strategy. Explore RESP contributions, government grants, investment options and education planning in Canada.',
   finalCta: {
     title: 'Start Planning for Their Future Today',
-    text: 'Your child’s education may be years away, but preparing financially can start now. Let’s discuss your family’s education savings goals and build a strategy that fits your financial priorities.',
+    text: ['Your child’s education may be years away, but preparing financially can start now.', 'Let’s discuss your family’s education savings goals and build a strategy that fits your financial priorities.'],
     primaryLabel: 'Book a Wealth Planning Consultation', primaryHref: BOOK,
     secondaryLabel: 'Explore Wealth Planning', secondaryHref: '/wealth-planning',
   },
@@ -20,11 +20,14 @@ export default {
       ],
       primaryCta: 'Explore Education Plans', primaryHref: '#content',
       secondaryCta: 'Learn About RESP', secondaryHref: '/wealth-planning/resp',
-      image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1400&q=80',
+      image: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1400&q=80',
     } },
     { type: 'cards', props: {
       label: 'Why Education Planning Matters', title: 'Give Their Future a Financial Head Start',
-      text: 'The cost of post-secondary education can include much more than tuition. Books, accommodation, transportation, food and other living expenses can add to the overall financial commitment. Planning ahead gives you more time to prepare for these costs rather than relying entirely on savings when your child is ready to pursue further education.',
+      text: [
+        'The cost of post-secondary education can include much more than tuition. Books, accommodation, transportation, food and other living expenses can add to the overall financial commitment.',
+        'Planning ahead gives you more time to prepare for these costs rather than relying entirely on savings when your child is ready to pursue further education.',
+      ],
       cols: 4,
       cards: [
         { icon: '⏰', title: 'Start Early', desc: 'Starting sooner gives you more time to contribute and allows potential investment earnings to accumulate.' },
@@ -34,8 +37,12 @@ export default {
       ],
     } },
     { type: 'cards', props: {
-      bg: 'beige', label: 'How Much Should You Save?', title: 'Start With Your Child’s Future Education Goals',
-      text: 'Before deciding how much to contribute, consider the type of education your child may pursue and the expenses you may need to cover. Education costs will vary depending on the institution, program, location and whether your child lives at home or away from home. What should your education savings plan consider?',
+      label: 'How Much Should You Save?', title: 'Start With Your Child’s Future Education Goals',
+      text: [
+        'Before deciding how much to contribute, consider the type of education your child may pursue and the expenses you may need to cover.',
+        'Education costs will vary depending on the institution, program, location and whether your child lives at home or away from home.',
+        'What Should Your Education Savings Plan Consider?',
+      ],
       cards: [
         { icon: '🏫', title: 'Tuition and Fees', desc: 'Estimate the potential cost of tuition and other institutional fees.' },
         { icon: '🏠', title: 'Accommodation', desc: 'Consider residence, rent and other housing expenses if your child studies away from home.' },
@@ -44,66 +51,78 @@ export default {
         { icon: '🍎', title: 'Living Expenses', desc: 'Include food, personal expenses and other day-to-day costs.' },
         { icon: '🗓️', title: 'Education Timeline', desc: 'Estimate when your child may begin post-secondary education and how long you have to save.' },
       ],
+      closing: 'You don’t need to have the entire education cost figured out today. Start with a reasonable savings target and review it as your child grows and your family’s circumstances change.',
     } },
-    { type: 'text', props: {
-      bg: 'beige',
-      text: [],
-      callout: 'You don’t need to have the entire education cost figured out today. Start with a reasonable savings target and review it as your child grows and your family’s circumstances change.',
-    } },
-    { type: 'bullets', props: {
-      title: 'Understand the Registered Education Savings Plan',
-      text: 'An RESP is one of the main financial tools available to Canadian families saving for post-secondary education. It allows contributions to grow tax-deferred inside the plan, while eligible beneficiaries may receive government education savings incentives. Why consider an RESP?',
-      items: [
-        'Access to the Canada Education Savings Grant (CESG).',
-        'Potential eligibility for the Canada Learning Bond (CLB).',
-        'Tax-deferred investment growth within the plan.',
-        'Education savings for qualifying post-secondary programs.',
-        'Options for individual and family RESP arrangements.',
-      ],
-      closing: 'Understanding Government Support: The basic Canada Education Savings Grant generally matches 20% of eligible contributions, up to $500 per year and $7,200 over the beneficiary’s lifetime. Eligible families may also qualify for additional grant amounts and the Canada Learning Bond.',
-    } },
-    { type: 'text', props: {
-      text: [],
-      linkText: 'Understand How an RESP Works →', linkHref: '/wealth-planning/resp',
-    } },
-    { type: 'table', props: {
-      bg: 'grey', title: 'Build a Contribution Strategy That Fits Your Family',
-      text: 'Your education savings plan should be realistic and sustainable. The amount you contribute will depend on your household budget, your child’s age, your savings target and the government incentives available. Example: Regular RESP Contributions.',
-      columns: ['Monthly Contribution', 'Annual Contribution', 'Basic CESG at 20%', 'Total Annual Addition'],
-      rows: [
-        ['$50', '$600', '$120', '$720'],
-        ['$100', '$1,200', '$240', '$1,440'],
-        ['$150', '$1,800', '$360', '$2,160'],
-        ['$208.33', '$2,500', '$500', '$3,000'],
-        ['$250', '$3,000', '$500', '$3,500'],
-      ],
-      note: 'Illustrations assume the beneficiary is eligible for the basic CESG and has sufficient grant room. They exclude additional grants and investment returns.',
-    } },
-    { type: 'text', props: {
-      bg: 'grey', title: 'A Consistent Approach Can Help',
+    { type: 'rich', props: {
+      label: 'The RESP: A Foundation for Education Savings', title: 'Understand the Registered Education Savings Plan',
       text: [
+        'An RESP is one of the main financial tools available to Canadian families saving for post-secondary education.',
+        'It allows contributions to grow tax-deferred inside the plan, while eligible beneficiaries may receive government education savings incentives.',
+      ],
+      parts: [
+        { heading: 'Why Consider an RESP?', items: [
+          'Access to the Canada Education Savings Grant (CESG).',
+          'Potential eligibility for the Canada Learning Bond (CLB).',
+          'Tax-deferred investment growth within the plan.',
+          'Education savings for qualifying post-secondary programs.',
+          'Options for individual and family RESP arrangements.',
+        ] },
+      ],
+      closing: [
+        'Understanding Government Support',
+        'The basic Canada Education Savings Grant generally matches 20% of eligible contributions, up to $500 per year and $7,200 over the beneficiary’s lifetime.',
+        'Eligible families may also qualify for additional grant amounts and the Canada Learning Bond.',
+      ],
+      cta: { label: 'Understand How an RESP Works →', href: '/wealth-planning/resp' },
+    } },
+    { type: 'rich', props: {
+      label: 'How Much Should You Contribute?', title: 'Build a Contribution Strategy That Fits Your Family',
+      text: [
+        'Your education savings plan should be realistic and sustainable.',
+        'The amount you contribute will depend on your household budget, your child’s age, your savings target and the government incentives available.',
+      ],
+      parts: [
+        { heading: 'Example: Regular RESP Contributions', table: {
+          columns: ['Monthly Contribution', 'Annual Contribution', 'Basic CESG at 20%', 'Total Annual Addition'],
+          rows: [
+            ['$50', '$600', '$120', '$720'],
+            ['$100', '$1,200', '$240', '$1,440'],
+            ['$150', '$1,800', '$360', '$2,160'],
+            ['$208.33', '$2,500', '$500', '$3,000'],
+            ['$250', '$3,000', '$500', '$3,500'],
+          ],
+        }, note: 'Illustrations assume the beneficiary is eligible for the basic CESG and has sufficient grant room. They exclude additional grants and investment returns.' },
+      ],
+      closing: [
+        'A Consistent Approach Can Help',
         'You don’t necessarily need to make a large contribution all at once.',
         'Monthly, biweekly or annual contributions can help you establish a savings routine that works with your income.',
       ],
-      linkText: 'Explore RESP Contribution Options →', linkHref: '/wealth-planning/resp',
+      cta: { label: 'Explore RESP Contribution Options →', href: '/wealth-planning/resp' },
     } },
-    { type: 'steps', props: {
+    { type: 'rich', props: {
       label: 'Investing for Your Child’s Education', title: 'Give Your Education Savings a Strategy',
-      text: 'An education savings plan should consider not only how much you contribute, but also how the money is invested. Your investment approach should reflect your child’s age, the expected withdrawal timeline and your comfort with investment risk.',
-      steps: [
-        { title: 'Early Childhood', desc: 'When your child is young, you may have a longer investment horizon. Depending on your circumstances, a diversified growth-oriented portfolio may be considered.' },
-        { title: 'School Years', desc: 'As your child gets older, review the investment mix and consider whether the level of risk remains appropriate.' },
-        { title: 'Approaching Post-Secondary Education', desc: 'As withdrawals get closer, protecting funds needed for upcoming education expenses may become increasingly important.' },
+      text: [
+        'An education savings plan should consider not only how much you contribute, but also how the money is invested.',
+        'Your investment approach should reflect your child’s age, the expected withdrawal timeline and your comfort with investment risk.',
       ],
-    } },
-    { type: 'bullets', props: {
-      title: 'Investment Considerations',
-      items: ['Time horizon', 'Risk tolerance', 'Diversification', 'Asset allocation', 'Investment fees', 'Liquidity requirements', 'Expected withdrawal schedule'],
-      closing: 'Important: Investment returns are not guaranteed. The value of investments can rise or fall, and an appropriate investment strategy should be reviewed as your circumstances change.',
+      parts: [
+        { heading: 'Different Stages of Education Investing', cols: 3, cards: [
+          { title: 'Early Childhood', text: 'When your child is young, you may have a longer investment horizon. Depending on your circumstances, a diversified growth-oriented portfolio may be considered.' },
+          { title: 'School Years', text: 'As your child gets older, review the investment mix and consider whether the level of risk remains appropriate.' },
+          { title: 'Approaching Post-Secondary Education', text: 'As withdrawals get closer, protecting funds needed for upcoming education expenses may become increasingly important.' },
+        ] },
+        { heading: 'Investment Considerations', itemStyle: 'chips', items: ['Time horizon', 'Risk tolerance', 'Diversification', 'Asset allocation', 'Investment fees', 'Liquidity requirements', 'Expected withdrawal schedule'] },
+      ],
+      closing: 'Investment returns are not guaranteed. The value of investments can rise or fall, and an appropriate investment strategy should be reviewed as your circumstances change.',
     } },
     { type: 'cards', props: {
-      bg: 'beige', label: 'Planning for More Than One Child', title: 'Build an Education Strategy for Your Growing Family',
-      text: 'If you have more than one child, education planning may require additional coordination. You may need to consider different ages, education timelines and savings requirements. What should you consider?',
+      label: 'Planning for More Than One Child', title: 'Build an Education Strategy for Your Growing Family',
+      text: [
+        'If you have more than one child, education planning may require additional coordination.',
+        'You may need to consider different ages, education timelines and savings requirements.',
+        'What Should You Consider?',
+      ],
       cards: [
         { icon: '👶', title: 'Different Starting Ages', desc: 'A younger child may have more time for contributions and investment growth than an older child.' },
         { icon: '⚖️', title: 'Contribution Allocation', desc: 'Decide how much of your household savings should be allocated toward each child’s education.' },
@@ -111,12 +130,9 @@ export default {
         { icon: '🎁', title: 'Grant Opportunities', desc: 'Review how available government grants may apply to each beneficiary.' },
         { icon: '👨‍👩‍👧', title: 'Balancing Family Goals', desc: 'Make sure education savings fit alongside your mortgage, emergency savings, retirement and other financial priorities.' },
       ],
+      closing: 'An education savings strategy should support your family as a whole. It should not place unnecessary pressure on your current financial needs or other long-term goals.',
     } },
-    { type: 'text', props: {
-      bg: 'beige', text: [],
-      callout: 'An education savings strategy should support your family as a whole. It should not place unnecessary pressure on your current financial needs or other long-term goals.',
-    } },
-    { type: 'text', props: {
+    { type: 'rich', props: {
       label: 'What If Your Child Doesn’t Attend University?', title: 'Education Planning Should Allow for Different Paths',
       text: [
         'Post-secondary education does not always mean attending university.',
@@ -124,12 +140,18 @@ export default {
         'An RESP may support a range of eligible post-secondary education pathways, subject to applicable program and institution requirements.',
         'If your child does not pursue an eligible program, there may be other options for managing the RESP, including changing the beneficiary or transferring eligible amounts, depending on the circumstances.',
       ],
-      callout: 'Education Planning Is About Possibilities. Your savings strategy should provide flexibility while respecting the rules of the accounts and investments you use.',
-      linkText: 'Learn About RESP Withdrawal Options →', linkHref: '/wealth-planning/resp',
+      closing: [
+        'Education Planning Is About Possibilities',
+        'Your savings strategy should provide flexibility while respecting the rules of the accounts and investments you use.',
+      ],
+      cta: { label: 'Learn About RESP Withdrawal Options →', href: '/wealth-planning/resp' },
     } },
     { type: 'cards', props: {
-      bg: 'grey', label: 'Balancing Education Savings With Other Financial Goals', title: 'Your Child’s Education Is Important. So Is Your Family’s Financial Future.',
-      text: 'Education savings are one part of your overall financial picture. While preparing for your child’s education, it’s also important to consider your own financial security.',
+      label: 'Balancing Education Savings With Other Financial Goals', title: 'Your Child’s Education Is Important. So Is Your Family’s Financial Future.',
+      text: [
+        'Education savings are one part of your overall financial picture.',
+        'While preparing for your child’s education, it’s also important to consider your own financial security.',
+      ],
       cols: 4,
       cards: [
         { icon: '🏠', title: 'First Home Savings', desc: 'If you’re preparing to purchase a home, balance your down payment savings with your education savings goals.', to: '/wealth-planning/first-home-savings', linkText: 'Explore First Home Savings' },
@@ -137,10 +159,7 @@ export default {
         { icon: '🌅', title: 'Retirement Planning', desc: 'Avoid sacrificing your retirement preparation entirely to fund future education expenses.', to: '/wealth-planning/retirement-planning', linkText: 'Explore Retirement Planning' },
         { icon: '💰', title: 'TFSA Planning', desc: 'A TFSA may provide additional flexibility for savings and investments beyond your RESP.', to: '/wealth-planning/tfsa', linkText: 'Explore TFSA' },
       ],
-    } },
-    { type: 'text', props: {
-      bg: 'grey', text: [],
-      callout: 'A well-rounded financial plan considers your child’s future while also protecting your family’s financial well-being today.',
+      closing: 'A well-rounded financial plan considers your child’s future while also protecting your family’s financial well-being today.',
     } },
     { type: 'steps', props: {
       label: 'How Finance With Preet Can Help', title: 'Turn Your Education Savings Goal Into a Plan',

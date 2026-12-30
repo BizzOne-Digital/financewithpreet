@@ -81,7 +81,7 @@ export default function FinancialProtection() {
       {/* Section 1 — Hero */}
       <section className="relative bg-navy-950 text-white pt-40 pb-24 overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=1400&q=80" alt="Family walking together outdoors"
+          <img src="https://images.unsplash.com/photo-1475503572774-15a45e5d60b9?w=1600&q=80" alt="Parents and child walking together on the beach"
             className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-navy-950/65" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-navy-950/30" />

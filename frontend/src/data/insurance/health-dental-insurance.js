@@ -26,7 +26,7 @@ export default {
       ],
       primaryCta: "Book a Health & Dental Insurance Consultation", primaryHref: CONSULT,
       secondaryCta: "Explore Options", secondaryHref: "#content",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1400&q=80",
+      image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1600&q=80",
     } },
     { type: "bullets", props: {
       title: "Why Consider Health & Dental Insurance?",
@@ -59,37 +59,41 @@ export default {
       ],
       closing: "The benefits, reimbursement percentages, annual maximums and exclusions vary by insurer and plan.",
     } },
-    { type: "bullets", props: {
+    { type: "rich", props: {
       title: "Understanding Different Types of Coverage",
-      text: "Health and dental insurance plans can offer different combinations of benefits. A. Extended Health Insurance — Extended health coverage helps with eligible healthcare expenses beyond those covered by provincial healthcare. Depending on the plan, benefits may include:",
-      items: [
-        "Prescription medications.",
-        "Vision care.",
-        "Physiotherapy.",
-        "Chiropractic services.",
-        "Massage therapy.",
-        "Registered psychologist services.",
-        "Medical equipment and supplies.",
-        "Certain diagnostic and emergency medical expenses.",
-      ],
-      closing: "Coverage depends on the policy's benefit schedule and eligibility requirements.",
-    } },
-    { type: "cards", props: {
-      bg: "grey", title: "B. Dental Insurance",
-      text: ["Dental coverage can help manage the cost of routine and more extensive dental treatments.", "Depending on the plan, it may include:"],
-      cards: [
-        { icon: "🪥", title: "Preventive Services", desc: "Routine examinations. Dental cleanings. X-rays. Preventive treatments." },
-        { icon: "🦷", title: "Basic Services", desc: "Fillings. Simple extractions. Certain restorative procedures." },
-        { icon: "👑", title: "Major Services", desc: "Crowns. Bridges. Dentures. Other eligible major dental treatments." },
-      ],
-      closing: "Some plans also offer orthodontic benefits, subject to specific limits and conditions. Not every plan covers all these services. Waiting periods, annual maximums, reimbursement percentages and exclusions may apply.",
-    } },
-    { type: "text", props: {
-      title: "C. Combined Health & Dental Plans",
-      text: [
-        "Some insurance plans combine extended health and dental coverage into one package.",
-        "This can provide a more comprehensive approach to managing healthcare expenses.",
-        "The right combination depends on your family's healthcare requirements, budget and existing benefits.",
+      text: "Health and dental insurance plans can offer different combinations of benefits.",
+      parts: [
+        { cards: [
+          { title: "Extended Health Insurance",
+            text: ["Extended health coverage helps with eligible healthcare expenses beyond those covered by provincial healthcare.", "Depending on the plan, benefits may include:"],
+            items: [
+              "Prescription medications.",
+              "Vision care.",
+              "Physiotherapy.",
+              "Chiropractic services.",
+              "Massage therapy.",
+              "Registered psychologist services.",
+              "Medical equipment and supplies.",
+              "Certain diagnostic and emergency medical expenses.",
+            ],
+            after: "Coverage depends on the policy's benefit schedule and eligibility requirements." },
+          { title: "Dental Insurance",
+            text: ["Dental coverage can help manage the cost of routine and more extensive dental treatments.", "Depending on the plan, it may include:"],
+            items: [
+              "Preventive Services: Routine examinations. Dental cleanings. X-rays. Preventive treatments.",
+              "Basic Services: Fillings. Simple extractions. Certain restorative procedures.",
+              "Major Services: Crowns. Bridges. Dentures. Other eligible major dental treatments.",
+            ],
+            after: ["Some plans also offer orthodontic benefits, subject to specific limits and conditions.", "Not every plan covers all these services. Waiting periods, annual maximums, reimbursement percentages and exclusions may apply."] },
+        ] },
+        { cols: 1, cards: [
+          { title: "Combined Health & Dental Plans",
+            text: [
+              "Some insurance plans combine extended health and dental coverage into one package.",
+              "This can provide a more comprehensive approach to managing healthcare expenses.",
+              "The right combination depends on your family's healthcare requirements, budget and existing benefits.",
+            ] },
+        ] },
       ],
     } },
     { type: "cards", props: {

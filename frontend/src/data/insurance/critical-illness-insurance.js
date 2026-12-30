@@ -25,7 +25,7 @@ export default {
       ],
       primaryCta: 'Book a Critical Illness Insurance Review', primaryHref: BOOK,
       secondaryCta: 'Explore Financial Protection', secondaryHref: '/financial-protection',
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1400&q=80',
+      image: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1600&q=80',
     } },
     { type: 'bullets', props: {
       title: 'What Is Critical Illness Insurance?',

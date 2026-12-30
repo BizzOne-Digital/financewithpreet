@@ -4,9 +4,21 @@ export default {
   metaTitle: 'Wealth Building Canada | Investment Planning & Strategies',
   metaDescription: 'Build wealth with a financial strategy designed around your goals. Explore TFSA, non-registered investments, diversification and long-term investment planning in Canada.',
   finalCta: {
-    contact: true,
     title: 'Your Financial Future Starts With a Plan',
-    text: "Whether you're beginning to invest or looking to organize your existing investments, having a clear strategy can help you make more informed financial decisions. Let's discuss your goals and explore an investment approach that fits your financial circumstances.",
+    text: [
+      "Whether you're beginning to invest or looking to organize your existing investments, having a clear strategy can help you make more informed financial decisions.",
+      "Let's discuss your goals and explore an investment approach that fits your financial circumstances.",
+    ],
+    primaryLabel: 'Book a Wealth Planning Consultation', primaryHref: CONSULT,
+    secondaryLabel: 'Explore Wealth Planning', secondaryHref: '/wealth-planning',
+  },
+  journey: {
+    title: 'Build a Strategy Around Your Financial Priorities',
+    cols: 2,
+    cards: [
+      { icon: '🌱', title: 'TFSA', desc: 'Explore how a Tax-Free Savings Account can support flexible savings and investment goals.', to: '/wealth-planning/tfsa', linkText: 'Explore TFSA' },
+      { icon: '🌅', title: 'Retirement Planning', desc: 'Prepare for your future by developing a retirement savings and investment strategy.', to: '/wealth-planning/retirement-planning', linkText: 'Explore Retirement Planning' },
+    ],
   },
   sections: [
     { type: 'hero', props: {
@@ -18,35 +30,38 @@ export default {
       ],
       primaryCta: 'Explore Options', primaryHref: '#content',
       secondaryCta: 'Book an Investment Planning Consultation', secondaryHref: CONSULT,
-      image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80',
+      image: 'https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=1600&q=80',
     } },
-    { type: 'bullets', props: {
-      title: 'Wealth Building Starts With a Clear Financial Direction',
-      text: 'Wealth building is the process of growing and managing your financial resources over time. It involves more than putting money into investments. It requires understanding your current financial position, identifying your priorities and making decisions that support your future. A well-considered wealth-building strategy may include:',
-      items: [
+    { type: 'rich', props: {
+      label: 'What Does Wealth Building Mean?', title: 'Wealth Building Starts With a Clear Financial Direction',
+      text: [
+        'Wealth building is the process of growing and managing your financial resources over time.',
+        'It involves more than putting money into investments. It requires understanding your current financial position, identifying your priorities and making decisions that support your future.',
+      ],
+      parts: [{ heading: 'A well-considered wealth-building strategy may include:', items: [
         'Regular savings and investments.',
         'Choosing appropriate investment accounts.',
         'Understanding your investment risk.',
         'Building a diversified portfolio.',
         'Considering tax-efficient investment opportunities.',
         'Reviewing your investments as circumstances change.',
-      ],
+      ] }],
       closing: 'The objective is to create a financial strategy that supports your goals while taking your personal circumstances into account.',
     } },
     { type: 'cards', props: {
-      bg: 'beige', label: 'What Are You Building Wealth For?', title: 'Every Investment Should Have a Purpose',
-      text: 'Your investment strategy should begin with your financial goals. Different goals may require different investment timelines, account types and approaches.',
+      label: 'What Are You Building Wealth For?', title: 'Every Investment Should Have a Purpose',
+      text: ['Your investment strategy should begin with your financial goals.', 'Different goals may require different investment timelines, account types and approaches.'],
       cols: 4,
       cards: [
-        { icon: '🗓️', title: 'Short-Term Financial Goals', desc: 'You may be saving for a major purchase, a future expense or a financial milestone within the next few years. Your focus may be on preserving savings and maintaining access to your money.' },
-        { icon: '🏗️', title: 'Medium-Term Financial Goals', desc: 'You may be planning for a home renovation, a future property purchase or another significant financial commitment. Your strategy should consider the time available and how much investment risk may be appropriate.' },
-        { icon: '🌳', title: 'Long-Term Financial Goals', desc: 'You may want to build wealth, prepare for retirement or create financial flexibility for your family. Longer investment timelines may allow you to consider a broader range of investment strategies, depending on your circumstances and risk tolerance.' },
-        { icon: '🕊️', title: 'Financial Independence', desc: 'You may want to build enough financial resources to have more choices about your lifestyle, work and future priorities. Your strategy should reflect what financial independence means to you.' },
+        { icon: '🗓️', title: 'Short-Term Financial Goals', desc: ['You may be saving for a major purchase, a future expense or a financial milestone within the next few years.', 'Your focus may be on preserving savings and maintaining access to your money.'] },
+        { icon: '🏗️', title: 'Medium-Term Financial Goals', desc: ['You may be planning for a home renovation, a future property purchase or another significant financial commitment.', 'Your strategy should consider the time available and how much investment risk may be appropriate.'] },
+        { icon: '🌳', title: 'Long-Term Financial Goals', desc: ['You may want to build wealth, prepare for retirement or create financial flexibility for your family.', 'Longer investment timelines may allow you to consider a broader range of investment strategies, depending on your circumstances and risk tolerance.'] },
+        { icon: '🕊️', title: 'Financial Independence', desc: ['You may want to build enough financial resources to have more choices about your lifestyle, work and future priorities.', 'Your strategy should reflect what financial independence means to you.'] },
       ],
     } },
     { type: 'cards', props: {
       label: 'Your Wealth-Building Tools', title: 'Choose the Right Investment Accounts for Your Goals',
-      text: 'Different investment accounts serve different purposes. Understanding how they work can help you organize your savings and investment strategy.',
+      text: ['Different investment accounts serve different purposes.', 'Understanding how they work can help you organize your savings and investment strategy.'],
       cards: [
         { icon: '🌱', title: 'Tax-Free Savings Account (TFSA)', desc: 'A TFSA allows eligible Canadians to save and invest while investment income and growth are generally tax-free. It can support different financial goals, including homeownership, long-term wealth accumulation and retirement planning.', to: '/wealth-planning/tfsa', linkText: 'Explore TFSA' },
         { icon: '📊', title: 'Non-Registered Investments', desc: 'Non-registered investment accounts provide another way to invest after considering your available registered account opportunities. They offer flexibility but have different tax implications from registered accounts.', to: '/wealth-planning/non-registered-investments', linkText: 'Explore Non-Registered Investments' },
@@ -54,7 +69,7 @@ export default {
       ],
     } },
     { type: 'steps', props: {
-      bg: 'grey', label: 'How to Build Your Investment Strategy', title: 'A Strategy Should Come Before Investment Selection',
+      label: 'How to Build Your Investment Strategy', title: 'A Strategy Should Come Before Investment Selection',
       text: "Choosing investments without understanding your goals can lead to decisions that don't align with your financial needs. A structured investment strategy considers several important factors.",
       steps: [
         { title: 'Understand Your Financial Position', desc: 'Review your income, expenses, savings, debts, existing investments and financial commitments.' },
@@ -67,7 +82,7 @@ export default {
     } },
     { type: 'cards', props: {
       label: 'Understanding Risk and Diversification', title: 'Building Wealth Requires Understanding Investment Risk',
-      text: 'Every investment involves some level of risk. The value of investments can fluctuate, and different investment types may respond differently to economic and market conditions. Understanding risk is an important part of developing an investment strategy. What should you consider?',
+      text: ['Every investment involves some level of risk.', 'The value of investments can fluctuate, and different investment types may respond differently to economic and market conditions.', 'Understanding risk is an important part of developing an investment strategy.', 'What Should You Consider?'],
       cards: [
         { icon: '🎚️', title: 'Risk Tolerance', desc: 'How comfortable are you with changes in the value of your investments?' },
         { icon: '🛡️', title: 'Risk Capacity', desc: 'How much investment loss could your financial situation reasonably absorb?' },
@@ -75,39 +90,43 @@ export default {
         { icon: '🌐', title: 'Diversification', desc: 'How is your money distributed across different investments, sectors, geographic regions and asset classes?' },
         { icon: '🥧', title: 'Asset Allocation', desc: 'How much of your portfolio is allocated to different types of investments?' },
       ],
+      closing: ['Why Does Diversification Matter?', 'Diversification involves spreading investments across different assets rather than relying heavily on one investment or market segment.', 'It can help manage concentration risk, although it does not eliminate investment risk or guarantee positive returns.'],
     } },
-    { type: 'text', props: {
-      bg: 'beige', title: 'Why Does Diversification Matter?',
-      text: ['Diversification involves spreading investments across different assets rather than relying heavily on one investment or market segment.'],
-      callout: 'It can help manage concentration risk, although it does not eliminate investment risk or guarantee positive returns.',
-    } },
-    { type: 'table', props: {
-      title: 'Give Your Investments Time to Grow',
-      text: 'Time can play an important role in long-term wealth accumulation. When investment earnings are reinvested, future earnings may be generated on both your original contributions and previous investment growth. This is commonly known as compounding. Example: Regular Monthly Investing — consider the following hypothetical illustration:',
-      columns: ['Monthly Contribution', 'Total Contributions Over 20 Years'],
-      rows: [['$100', '$24,000'], ['$250', '$60,000'], ['$500', '$120,000'], ['$750', '$180,000'], ['$1,000', '$240,000']],
-      note: "These figures represent contributions only and exclude investment returns, fees and taxes. What does this tell us? You don't necessarily need to start with a large amount. Consistent contributions, an appropriate investment strategy and time can all play a role in building wealth. Important: Investment returns are not guaranteed. The value of investments may rise or fall, and actual results can differ significantly from any illustration.",
+    { type: 'rich', props: {
+      label: 'The Importance of Starting Early and Investing Consistently', title: 'Give Your Investments Time to Grow',
+      text: [
+        'Time can play an important role in long-term wealth accumulation.',
+        'When investment earnings are reinvested, future earnings may be generated on both your original contributions and previous investment growth. This is commonly known as compounding.',
+      ],
+      parts: [
+        {
+          heading: 'Example: Regular Monthly Investing',
+          text: 'Consider the following hypothetical illustration:',
+          table: { columns: ['Monthly Contribution', 'Total Contributions Over 20 Years'], rows: [['$100', '$24,000'], ['$250', '$60,000'], ['$500', '$120,000'], ['$750', '$180,000'], ['$1,000', '$240,000']] },
+          after: 'These figures represent contributions only and exclude investment returns, fees and taxes.',
+        },
+        {
+          heading: 'What Does This Tell Us?',
+          text: ["You don't necessarily need to start with a large amount.", 'Consistent contributions, an appropriate investment strategy and time can all play a role in building wealth.'],
+          note: 'Investment returns are not guaranteed. The value of investments may rise or fall, and actual results can differ significantly from any illustration.',
+        },
+      ],
     } },
     { type: 'cards', props: {
-      bg: 'grey', label: 'Tax-Efficient Wealth Building', title: 'Consider How Taxes Affect Your Investment Strategy',
-      text: 'Investment accounts can have different tax treatments. Understanding these differences can help you make more informed decisions about where to hold your investments.',
+      label: 'Tax-Efficient Wealth Building', title: 'Consider How Taxes Affect Your Investment Strategy',
+      text: ['Investment accounts can have different tax treatments.', 'Understanding these differences can help you make more informed decisions about where to hold your investments.'],
       cols: 4,
       cards: [
         { icon: '🌱', title: 'TFSA', desc: 'Investment income and qualifying withdrawals are generally tax-free.', to: '/wealth-planning/tfsa', linkText: 'Explore TFSA' },
         { icon: '🏦', title: 'RRSP', desc: 'Eligible contributions are generally tax-deductible, and investment growth is tax-deferred until amounts are withdrawn, subject to applicable rules.', to: '/wealth-planning/rrsp', linkText: 'Explore RRSP' },
         { icon: '🏠', title: 'FHSA', desc: 'Eligible contributions are generally tax-deductible, and qualifying home-purchase withdrawals are tax-free.', to: '/wealth-planning/fhsa', linkText: 'Explore FHSA' },
-        { icon: '📊', title: 'Non-Registered Investments', desc: 'Investment income may be taxable depending on the type of income earned, the investment and your individual circumstances.' },
+        { icon: '📊', title: 'Non-Registered Investments', desc: 'Investment income may be taxable depending on the type of income earned, the investment and your individual circumstances.', to: '/wealth-planning/non-registered-investments', linkText: 'Explore Non-Registered Investments' },
       ],
     } },
-    { type: 'text', props: {
-      label: 'Key Message', title: 'The Right Account Depends on the Bigger Picture',
-      text: ['Consider your income, financial goals, contribution room, investment timeline and expected withdrawals when deciding how different accounts may work together.'],
-      callout: 'The most suitable account is not necessarily the one with the most attractive tax feature in isolation.',
-    } },
-    { type: 'bullets', props: {
-      bg: 'beige', title: 'Your Financial Strategy Should Evolve With Your Life',
-      text: 'Your financial circumstances and priorities may change over time. Reviewing your investment strategy can help ensure it continues to reflect your goals. Consider reviewing your strategy when:',
-      items: [
+    { type: 'rich', props: {
+      label: 'When Should You Review Your Investment Strategy?', title: 'Your Financial Strategy Should Evolve With Your Life',
+      text: ['Your financial circumstances and priorities may change over time.', 'Reviewing your investment strategy can help ensure it continues to reflect your goals.'],
+      parts: [{ heading: 'Consider reviewing your strategy when:', items: [
         'Your income or employment situation changes.',
         'You get married or start a family.',
         'You purchase a home.',
@@ -116,12 +135,12 @@ export default {
         'You are approaching retirement.',
         'Your investments become concentrated in certain areas.',
         'Your expected withdrawal timeline changes.',
-      ],
-      closing: 'Regular Reviews Matter: A review is an opportunity to assess whether your investment strategy remains aligned with your financial objectives, risk tolerance and time horizon.',
+      ] }],
+      closing: ['Regular Reviews Matter', 'A review is an opportunity to assess whether your investment strategy remains aligned with your financial objectives, risk tolerance and time horizon.'],
     } },
     { type: 'steps', props: {
       label: 'How Finance With Preet Can Help', title: 'Build a Wealth Strategy Around Your Financial Goals',
-      text: 'Building wealth is a long-term process. We can help you understand your investment options and consider how different financial tools may support your objectives.',
+      text: ['Building wealth is a long-term process.', 'We can help you understand your investment options and consider how different financial tools may support your objectives.'],
       cta: { label: 'Book an Investment Planning Consultation', href: CONSULT },
       steps: [
         { title: 'Understand Your Financial Position', desc: 'Review your current savings, investments, financial commitments and priorities.' },

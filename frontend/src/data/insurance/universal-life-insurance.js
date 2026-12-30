@@ -25,7 +25,7 @@ export default {
       ],
       primaryCta: 'Book a Universal Life Insurance Review', primaryHref: BOOK,
       secondaryCta: 'Explore Life Insurance Options', secondaryHref: '#content',
-      image: 'https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=1400&q=80',
+      image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80',
     } },
     { type: 'cards', props: {
       title: 'What Is Universal Life Insurance?',
@@ -109,7 +109,7 @@ export default {
         { icon: '➖', title: 'Level Death Benefit', desc: 'Under a level death benefit structure, the death benefit is generally designed to remain at a specified amount. The treatment of the account value depends on the policy contract.' },
         { icon: '⬆️', title: 'Increasing Death Benefit', desc: "Under an increasing death benefit structure, the amount payable may include the base insurance amount plus the policy's accumulated account value. The actual calculation and available options depend on the contract." },
       ],
-      closing: 'Which Option Should You Choose? The appropriate structure depends on your objectives. Consider whether your priority is maintaining a specified level of insurance protection or having the account value form part of the overall death benefit. Premium requirements, policy costs and long-term account value projections should also be reviewed.',
+      closing: ['Which Option Should You Choose?', 'The appropriate structure depends on your objectives.', 'Consider whether your priority is maintaining a specified level of insurance protection or having the account value form part of the overall death benefit.', 'Premium requirements, policy costs and long-term account value projections should also be reviewed.'],
     } },
     { type: 'cards', props: {
       bg: 'grey', title: 'Who Should Consider Universal Life Insurance?',

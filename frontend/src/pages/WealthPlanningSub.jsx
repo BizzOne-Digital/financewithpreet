@@ -1,14 +1,14 @@
 import { useEffect } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import Layout from '../components/common/Layout'
-import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, ContinueJourney, SubFinalCta, withAlternatingBg } from '../components/subpage/Blocks'
+import { SubHero, TextBlock, CardGrid, StepTimeline, CompareTable, ChecklistTwoCol, BulletList, FaqSection, ContinueJourney, SubFinalCta, withAlternatingBg, RichSection } from '../components/subpage/Blocks'
 import { wealthPages } from '../data/wealthPlanningContent'
 
 const BOOK_URL = 'https://meet.zoho.ca/preet/investment-wealth-planning'
 
 const renderers = {
   hero: SubHero, text: TextBlock, cards: CardGrid, steps: StepTimeline,
-  table: CompareTable, checklist: ChecklistTwoCol, bullets: BulletList, faq: FaqSection,
+  table: CompareTable, checklist: ChecklistTwoCol, bullets: BulletList, faq: FaqSection, rich: RichSection,
 }
 
 export default function WealthPlanningSub() {
@@ -43,10 +43,15 @@ export default function WealthPlanningSub() {
           return <Comp key={i} {...s.props} />
         })}
       </div>
-      <ContinueJourney
-        secondTo="/wealth-planning" secondIcon="📈"
-        secondTitle="Explore Wealth Planning" secondText="See all our wealth planning solutions in one place."
-      />
+      {page.journey ? (
+        // Page-specific "Continue Your Financial Journey" cards from the client content file
+        <CardGrid bg="beige" label="Continue Your Financial Journey" {...page.journey} />
+      ) : (
+        <ContinueJourney
+          secondTo="/wealth-planning" secondIcon="📈"
+          secondTitle="Explore Wealth Planning" secondText="See all our wealth planning solutions in one place."
+        />
+      )}
       <SubFinalCta
         primaryLabel="Book a Wealth Planning Consultation" primaryHref={BOOK_URL}
         secondaryLabel="Explore Wealth Planning" secondaryHref="/wealth-planning"

@@ -26,7 +26,7 @@ export default {
       ],
       primaryCta: 'Book a Disability Insurance Review', primaryHref: BOOK,
       secondaryCta: 'Explore Financial Protection', secondaryHref: '/financial-protection',
-      image: 'https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1400&q=80',
+      image: 'https://images.unsplash.com/photo-1604881991720-f91add269bed?w=1600&q=80',
     } },
     { type: 'bullets', props: {
       title: 'What Is Disability Insurance?',

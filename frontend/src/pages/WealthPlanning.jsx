@@ -14,6 +14,7 @@ const SUB_LINKS = {
   'Investment Planning': '/wealth-planning/investment-planning',
   'RRSP': '/wealth-planning/rrsp',
   'Retirement Planning': '/wealth-planning/retirement-planning',
+  'RRIF': '/wealth-planning/rrif',
 }
 
 const BOOK_URL = 'https://meet.zoho.ca/preet/investment-wealth-planning'
@@ -24,7 +25,6 @@ const SproutIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="n
 const BeachIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="10" r="4"/><path d="M2 22c3-4 7-6 10-6s7 2 10 6"/></svg>
 const PhoneIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
 const ArrowRight = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-const CheckIcon = () => <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
 const BookIcon = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
 
 const pillars = [
@@ -61,35 +61,13 @@ const solutions = [
     desc: 'Create a retirement strategy that helps you build confidence for the years ahead.',
     best: 'Professionals and business owners',
     to: '/wealth-planning/retirement-planning',
-    leadsTo: ['RRSP', 'TFSA', 'Retirement Planning'],
+    leadsTo: ['RRSP', 'TFSA', 'RRIF'],
   },
 ]
 
-const insights = [
-  { title: 'TFSA vs RRSP', to: '/wealth-planning/tfsa' },
-  { title: 'RESP Guide', to: '/wealth-planning/resp' },
-  { title: 'Retirement Planning Basics', to: '/wealth-planning/retirement-planning' },
-]
-
-const stories = [
-  {
-    category: 'First-Time Home Buyer', title: 'First Home Dreams',
-    text: 'Buying a first home was an important milestone, but saving for a down payment felt overwhelming. Together, we explored tax-efficient savings strategies and built a plan that aligned with both short-term and long-term financial goals. Rather than focusing on a single account, we developed a savings strategy that balanced flexibility, growth, and future opportunities.',
-    focus: ['First Home Savings', 'Long-Term Planning'],
-    cta: 'Learn About First Home Savings', to: '/wealth-planning/first-home-savings',
-  },
-  {
-    category: 'Growing Family', title: "Investing in a Child's Future",
-    text: 'With a new addition to the family, education became one of the biggest priorities. We helped create a structured education savings plan designed to take advantage of available government incentives while building toward future education expenses. Small, consistent contributions became part of a long-term strategy focused on preparing for tomorrow.',
-    focus: ['Education Planning', 'RESP Strategy'],
-    cta: 'Explore Education Planning', to: '/wealth-planning/education-planning',
-  },
-  {
-    category: 'Long-Term Planning', title: 'Building Toward Retirement',
-    text: "Retirement planning isn't about making dramatic financial decisions overnight—it's about creating consistent habits over time. Working together, we developed an investment strategy that reflected personal goals, time horizon, and comfort with investment risk while staying focused on long-term financial confidence.",
-    focus: ['Retirement Planning', 'Investment Strategy'],
-    cta: 'Learn About Retirement Planning', to: '/wealth-planning/retirement-planning',
-  },
+const resources = [
+  { icon: <HomeIcon />, title: 'Wealth Planning Resources', desc: 'From understanding registered accounts to learning about investment fundamentals, explore resources that support your financial journey.', cta: 'Explore Wealth Planning Resources', to: '/learning-centre/wealth-planning-resources' },
+  { icon: <BookIcon />, title: 'Wealth Planning Articles', desc: 'Explore practical guides and articles designed to help you make confident Wealth Planning decisions.', cta: 'Read Articles', to: '/learning-centre/articles?category=wealth-planning' },
 ]
 
 export default function WealthPlanning() {
@@ -98,7 +76,7 @@ export default function WealthPlanning() {
       {/* Section 1 — Hero */}
       <section className="relative bg-navy-950 text-white pt-40 pb-24 overflow-hidden">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1600&q=80" alt="Family looking toward the future together"
+          <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1600&q=80" alt="Person watching the sunrise with confidence"
             className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/45" />
         </div>
@@ -215,70 +193,18 @@ export default function WealthPlanning() {
               Explore educational tools and guides designed to help you make informed financial decisions.
             </p>
           </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
-            {insights.map((a, i) => (
-              <motion.div key={a.title}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {resources.map((t, i) => (
+              <motion.div key={t.title}
                 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-30px' }} transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-white border border-gray-200 hover:border-gold-500/40 hover:shadow-lg rounded-2xl p-6 flex items-center gap-4 transition-all duration-300">
-                <div className="w-12 h-12 bg-gold-500/10 rounded-xl flex items-center justify-center text-gold-600 flex-shrink-0"><BookIcon /></div>
-                <Link to={a.to} className="font-semibold text-navy-900 hover:text-gold-600 transition-colors">{a.title}</Link>
+                className="group flex flex-col bg-white border border-gray-200 rounded-2xl p-8 hover:border-gold-500/50 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                <div className="w-14 h-14 bg-gold-500/10 rounded-2xl flex items-center justify-center text-gold-600 mb-6 group-hover:bg-gold-500 group-hover:text-white transition-all duration-300">{t.icon}</div>
+                <h3 className="font-serif text-xl font-bold text-navy-900 mb-2">{t.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6 flex-1">{t.desc}</p>
+                <Link to={t.to} className="inline-flex items-center gap-2 text-gold-600 font-semibold text-sm">{t.cta} <ArrowRight /></Link>
               </motion.div>
             ))}
-          </div>
-          <div className="text-center">
-            <Link to="/learning-centre" className="text-gold-600 font-semibold hover:text-gold-700">Visit Learning Centre →</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 5 — Financial Journeys */}
-      <section className="py-28 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }} transition={{ duration: 0.6 }}
-            className="text-center mb-16">
-            <span className="text-gold-600 font-semibold text-sm uppercase tracking-widest mb-3 inline-block">Financial Journeys</span>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-navy-900 mb-4">Real Goals. Thoughtful Planning.<br />Long-Term Confidence.</h2>
-            <div className="w-16 h-0.5 bg-gold-500 mx-auto mb-5" />
-            <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-              Every financial journey is unique. Here are a few examples of how thoughtful planning can help individuals and families work toward meaningful financial goals with confidence.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-            {stories.map((s, i) => (
-              <motion.div key={s.title}
-                initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-30px' }} transition={{ duration: 0.5, delay: i * 0.12 }}
-                className="flex flex-col bg-white border border-gray-200 rounded-2xl p-7">
-                <span className="inline-block self-start bg-gold-500/10 text-gold-600 text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-full mb-4">
-                  {s.category}
-                </span>
-                <h3 className="font-serif text-lg font-bold text-navy-900 mb-3">{s.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-5 flex-1">{s.text}</p>
-                <div className="space-y-2 mb-6">
-                  {s.focus.map(f => (
-                    <div key={f} className="flex items-center gap-2 text-sm text-navy-800">
-                      <span className="w-5 h-5 bg-gold-500/15 rounded-full flex items-center justify-center text-gold-600 flex-shrink-0"><CheckIcon /></span>
-                      {f}
-                    </div>
-                  ))}
-                </div>
-                <Link to={s.to} className="inline-flex items-center gap-2 text-gold-600 font-semibold text-sm mt-auto group">
-                  {s.cta} <ArrowRight />
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="text-center">
-            <h3 className="font-serif text-2xl font-bold text-navy-900 mb-3">Every Journey Begins With a Plan</h3>
-            <p className="text-gray-600 max-w-xl mx-auto mb-7">
-              Whether you're saving for your first home, planning your child's education, or preparing for retirement, every financial goal starts with a clear strategy.
-            </p>
-            <a href={BOOK_URL} target="_blank" rel="noreferrer" className="btn-primary inline-block">Book a Wealth Planning Consultation</a>
           </div>
         </div>
       </section>
@@ -290,12 +216,12 @@ export default function WealthPlanning() {
         text="Whether you're just getting started or reviewing your current investments, we're here to help you create a strategy that supports your goals for years to come."
       >
         <a href={BOOK_URL} target="_blank" rel="noreferrer"
-          className="inline-flex items-center justify-center gap-3 btn-primary text-base px-8 py-4">Book a Wealth Planning Consultation</a>
+          className="inline-flex items-center justify-center gap-3 btn-primary text-base px-8 py-4 whitespace-nowrap">Book a Consultation</a>
         <a href="tel:8732882055"
-          className="inline-flex items-center justify-center gap-3 border-2 border-gold-500 bg-gold-500/10 text-gold-300 hover:border-gold-400 hover:bg-gold-500/20 font-bold px-8 py-4 rounded-lg transition-all duration-300 text-base backdrop-blur-sm shadow-gold">
+          className="inline-flex items-center justify-center gap-3 border-2 border-gold-500 bg-gold-500/10 text-gold-300 hover:border-gold-400 hover:bg-gold-500/20 font-bold px-8 py-4 rounded-lg transition-all duration-300 text-base backdrop-blur-sm shadow-gold whitespace-nowrap">
           <PhoneIcon /> (873) 288-2055</a>
         <a href="https://wa.me/18732882055" target="_blank" rel="noreferrer"
-          className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-8 py-4 rounded-lg transition-all duration-300 text-base">WhatsApp</a>
+          className="inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-8 py-4 rounded-lg transition-all duration-300 text-base whitespace-nowrap">WhatsApp</a>
       </CTA>
     </Layout>
   )

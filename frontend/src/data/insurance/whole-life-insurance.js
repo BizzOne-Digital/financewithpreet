@@ -25,7 +25,7 @@ export default {
       ],
       primaryCta: 'Book a Whole Life Insurance Review', primaryHref: REVIEW,
       secondaryCta: 'Explore Life Insurance Options', secondaryHref: '#content',
-      image: 'https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1400&q=80',
+      image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=1600&q=80',
     } },
     { type: 'bullets', props: {
       title: 'What Is Whole Life Insurance?',
@@ -44,38 +44,49 @@ export default {
         { title: 'Death Benefit Is Paid', desc: "When the insured person passes away, the insurer generally pays the contractual death benefit to the designated beneficiary, subject to the policy terms and applicable requirements. The policy's cash value and death benefit are related, but they are not necessarily separate amounts that beneficiaries receive in addition to one another." },
       ],
     } },
-    { type: 'checklist', props: {
+    { type: 'rich', props: {
       title: 'Understanding Cash Value in Whole Life Insurance',
       text: 'One of the distinguishing features of whole life insurance is its cash value component. Cash value is an amount that builds within an eligible permanent life insurance policy over time. Depending on the contract, it may include guaranteed values and, for participating policies, additional values associated with policy dividends.',
-      colA: { heading: "How Cash Value Works: When you pay premiums, the insurer allocates amounts according to the policy's pricing structure and contractual provisions. Over time, the policy may accumulate cash value. The amount available depends on factors such as:", items: [
-        'Your policy type.', 'Your age when coverage begins.', 'Premium structure.', 'Policy guarantees.', 'Participating or non-participating features.', 'Policy duration.',
-      ] },
-      colB: { heading: 'Can You Access the Cash Value? Depending on the policy, you may have access to cash value through options such as:', items: [
-        'Policy loans.', 'Withdrawals, where permitted.', 'Other contractual options available from the insurer.',
-      ] },
-      note: "Accessing cash value may reduce the death benefit or affect the policy's performance. Policy loans generally involve interest and can have tax consequences if the policy is surrendered or lapses with an outstanding loan. Withdrawals and other transactions may also have tax implications. It is important to understand these consequences before accessing policy values.",
-    } },
-    { type: 'cards', props: {
-      bg: 'grey', title: 'Participating vs Non-Participating Whole Life Insurance', cols: 2,
-      text: ['Whole life insurance policies may be participating or non-participating.', 'Understanding the difference is important when comparing products.'],
-      cards: [
-        { icon: '📊', title: 'Participating Whole Life Insurance', desc: "A participating whole life policy allows eligible policyholders to participate in the experience of the insurer's participating account through potential policy dividends. Dividends are not guaranteed. If declared, dividends may be used in different ways depending on the policy. Common dividend options may include: cash payments; premium reductions; accumulation with the insurer; purchasing paid-up additional insurance. Paid-up additional insurance may increase the policy's death benefit and cash value. The actual options depend on the insurer and policy contract." },
-        { icon: '🔒', title: 'Non-Participating Whole Life Insurance', desc: "A non-participating whole life policy does not participate in the insurer's participating account and does not receive participating policy dividends. Depending on the contract, it may still provide guaranteed premiums, a guaranteed death benefit and guaranteed cash values." },
+      parts: [
+        { cards: [
+          { title: 'How Cash Value Works',
+            text: ["When you pay premiums, the insurer allocates amounts according to the policy's pricing structure and contractual provisions.", 'Over time, the policy may accumulate cash value.', 'The amount available depends on factors such as:'],
+            items: ['Your policy type.', 'Your age when coverage begins.', 'Premium structure.', 'Policy guarantees.', 'Participating or non-participating features.', 'Policy duration.'] },
+          { title: 'Can You Access the Cash Value?',
+            text: 'Depending on the policy, you may have access to cash value through options such as:',
+            items: ['Policy loans.', 'Withdrawals, where permitted.', 'Other contractual options available from the insurer.'] },
+        ], note: "Accessing cash value may reduce the death benefit or affect the policy's performance. Policy loans generally involve interest and can have tax consequences if the policy is surrendered or lapses with an outstanding loan. Withdrawals and other transactions may also have tax implications. It is important to understand these consequences before accessing policy values." },
       ],
-      closing: 'Important Difference: Participating policies may offer additional value through dividends, but these dividends are not guaranteed. When comparing policies, distinguish between guaranteed values and illustrated or projected values.',
     } },
-    { type: 'checklist', props: {
+    { type: 'rich', props: {
+      title: 'Participating vs Non-Participating Whole Life Insurance',
+      text: ['Whole life insurance policies may be participating or non-participating.', 'Understanding the difference is important when comparing products.'],
+      parts: [
+        { cards: [
+          { title: 'Participating Whole Life Insurance',
+            text: ["A participating whole life policy allows eligible policyholders to participate in the experience of the insurer's participating account through potential policy dividends.", 'Dividends are not guaranteed.', 'If declared, dividends may be used in different ways depending on the policy.', 'Common dividend options may include:'],
+            items: ['Cash payments.', 'Premium reductions.', 'Accumulation with the insurer.', 'Purchasing paid-up additional insurance.'],
+            after: ["Paid-up additional insurance may increase the policy's death benefit and cash value.", 'The actual options depend on the insurer and policy contract.'] },
+          { title: 'Non-Participating Whole Life Insurance',
+            text: ["A non-participating whole life policy does not participate in the insurer's participating account and does not receive participating policy dividends.", 'Depending on the contract, it may still provide guaranteed premiums, a guaranteed death benefit and guaranteed cash values.'] },
+        ] },
+      ],
+      closing: ['Important Difference', 'Participating policies may offer additional value through dividends, but these dividends are not guaranteed.', 'When comparing policies, distinguish between guaranteed values and illustrated or projected values.'],
+    } },
+    { type: 'rich', props: {
       title: 'Guaranteed Values vs Illustrated Values',
       text: 'Understanding the difference between guarantees and projections is essential when evaluating whole life insurance.',
-      colA: { heading: 'Guaranteed Values: Guaranteed values are contractual amounts the insurer is obligated to provide when the policy conditions are met. Depending on the policy, these may include:', items: [
-        'Guaranteed premiums.', 'Guaranteed cash values.', 'Guaranteed death benefit.',
-      ] },
-      colB: { heading: 'Illustrated or Projected Values: Illustrated values may show how a policy could perform under certain assumptions. For participating policies, illustrations may include projected dividends. These projections are not guaranteed and may change over time.', items: [] },
-    } },
-    { type: 'bullets', props: {
-      bg: 'beige', title: 'What Should You Review?',
-      text: 'Before purchasing whole life insurance, understand:',
-      items: ['What is guaranteed?', 'What is based on assumptions?', 'How are dividends determined?', 'What happens if dividends are lower than illustrated?', "What are the policy's surrender values?", 'What are the costs of accessing cash value?'],
+      parts: [
+        { cards: [
+          { title: 'Guaranteed Values',
+            text: ['Guaranteed values are contractual amounts the insurer is obligated to provide when the policy conditions are met.', 'Depending on the policy, these may include:'],
+            items: ['Guaranteed premiums.', 'Guaranteed cash values.', 'Guaranteed death benefit.'] },
+          { title: 'Illustrated or Projected Values',
+            text: ['Illustrated values may show how a policy could perform under certain assumptions.', 'For participating policies, illustrations may include projected dividends.', 'These projections are not guaranteed and may change over time.'] },
+        ] },
+        { heading: 'What Should You Review?', text: 'Before purchasing whole life insurance, understand:',
+          items: ['What is guaranteed?', 'What is based on assumptions?', 'How are dividends determined?', 'What happens if dividends are lower than illustrated?', "What are the policy's surrender values?", 'What are the costs of accessing cash value?'] },
+      ],
       closing: 'At Finance With Preet, we believe understanding the guaranteed and non-guaranteed components is an important part of making an informed decision.',
     } },
     { type: 'cards', props: {
@@ -90,19 +101,19 @@ export default {
       ],
       closing: "Its suitability depends on your financial objectives, affordability and the policy's contractual features.",
     } },
-    { type: 'bullets', props: {
-      bg: 'grey', title: 'Whole Life Insurance for Estate and Legacy Planning',
-      text: 'Whole life insurance can be considered as part of a broader estate and legacy planning strategy. Its lifelong coverage may help provide a death benefit to beneficiaries when the insured person passes away. Depending on your circumstances, this may support:',
-      items: ['Providing financial support to family members.', 'Helping beneficiaries manage estate-related expenses.', 'Leaving a financial legacy for children or grandchildren.', 'Supporting charitable giving objectives.', 'Addressing certain estate liquidity needs.'],
-    } },
-    { type: 'text', props: {
-      bg: 'grey', title: 'Why Estate Liquidity Matters',
-      text: [
-        'When someone passes away, their estate may have financial obligations such as taxes, debts, professional fees and other expenses.',
-        'A life insurance death benefit may help provide liquidity to address these responsibilities.',
-        'However, the actual estate-planning benefits depend on policy ownership, beneficiary designations, tax circumstances and applicable laws.',
+    { type: 'rich', props: {
+      title: 'Whole Life Insurance for Estate and Legacy Planning',
+      text: ['Whole life insurance can be considered as part of a broader estate and legacy planning strategy.', 'Its lifelong coverage may help provide a death benefit to beneficiaries when the insured person passes away.'],
+      parts: [
+        { text: 'Depending on your circumstances, this may support:',
+          items: ['Providing financial support to family members.', 'Helping beneficiaries manage estate-related expenses.', 'Leaving a financial legacy for children or grandchildren.', 'Supporting charitable giving objectives.', 'Addressing certain estate liquidity needs.'] },
+        { heading: 'Why Estate Liquidity Matters', text: [
+          'When someone passes away, their estate may have financial obligations such as taxes, debts, professional fees and other expenses.',
+          'A life insurance death benefit may help provide liquidity to address these responsibilities.',
+          'However, the actual estate-planning benefits depend on policy ownership, beneficiary designations, tax circumstances and applicable laws.',
+        ] },
       ],
-      callout: 'Whole life insurance should be coordinated with your broader estate plan.',
+      closing: 'Whole life insurance should be coordinated with your broader estate plan.',
     } },
     { type: 'table', props: {
       title: 'Whole Life Insurance vs Term Life Insurance vs Universal Life Insurance',

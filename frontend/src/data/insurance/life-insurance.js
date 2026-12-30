@@ -24,24 +24,40 @@ export default {
       ],
       primaryCta: 'Book a Life Insurance Review', primaryHref: REVIEW,
       secondaryCta: 'Explore Life Insurance Options', secondaryHref: '#content',
-      image: 'https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=1400&q=80',
+      image: 'https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?w=1600&q=80',
     } },
-    { type: 'bullets', props: {
+    { type: 'rich', props: {
       title: 'Why Life Insurance Matters',
-      text: "Life insurance is an important part of a family's financial protection plan. If you pass away, the financial impact on your loved ones can extend beyond the immediate loss. Your family may need to manage mortgage payments, household expenses, outstanding debts and future financial commitments without your income. A life insurance policy can provide a lump-sum death benefit to your designated beneficiary, helping them manage these financial responsibilities. Life insurance can help your family:",
-      items: ['Replace lost household income.', 'Maintain mortgage and other debt payments.', "Support children's education and future expenses.", 'Cover funeral and final expenses.', 'Protect a surviving spouse or dependent family member.', 'Support longer-term estate and financial planning goals.'],
+      text: [
+        'If you pass away, the financial impact on your loved ones can extend beyond the immediate loss. Your family may need to manage mortgage payments, household expenses, outstanding debts and future financial commitments without your income.',
+        'A life insurance policy can provide a lump-sum death benefit to your designated beneficiary, helping them manage these financial responsibilities.',
+      ],
+      parts: [
+        { heading: 'Life insurance can help your family:', items: ['Replace lost household income.', 'Maintain mortgage and other debt payments.', "Support children's education and future expenses.", 'Cover funeral and final expenses.', 'Protect a surviving spouse or dependent family member.', 'Support longer-term estate and financial planning goals.'] },
+      ],
       closing: 'The right coverage depends on your personal circumstances and the financial support your family may need.',
     } },
-    { type: 'cards', props: {
-      bg: 'beige', title: 'Explore Your Life Insurance Options',
+    { type: 'rich', props: {
+      title: 'Explore Your Life Insurance Options',
       text: [
         "Every family's financial situation is different. The right life insurance solution depends on your protection needs, financial responsibilities, budget and long-term goals.",
         'At Finance With Preet, we offer three main life insurance solutions to help you explore the protection that may be appropriate for your circumstances.',
       ],
-      cards: [
-        { icon: '⏱️', title: 'Term Life Insurance – Protection for a Specific Period', desc: "Term life insurance provides coverage for a selected period and can help protect your family during the years when financial responsibilities are highest. It may help provide financial support for mortgage payments, household expenses, outstanding debts and children's future needs. Key Features: coverage for a defined period; generally lower initial premiums than permanent insurance; options for different coverage periods, depending on the insurer; renewal and conversion options may be available.", to: '/financial-protection/life-insurance/term-life-insurance', linkText: 'Explore Term Life Insurance' },
-        { icon: '♾️', title: 'Whole Life Insurance – Lifelong Protection With Long-Term Value', desc: "Whole life insurance is designed to provide lifelong coverage while building cash value according to the policy's contractual features. It may be considered for long-term family protection, estate planning and legacy objectives. Key Features: designed for lifelong coverage; guaranteed premiums and cash values may be available; participating policies may receive dividends, which are not guaranteed; potential cash value accumulation.", to: '/financial-protection/life-insurance/whole-life-insurance', linkText: 'Explore Whole Life Insurance' },
-        { icon: '📈', title: 'Universal Life Insurance – Permanent Protection With Investment Flexibility', desc: "Universal life insurance combines permanent life insurance coverage with an investment account component. Depending on the policy, it may offer flexibility in premium payments and investment choices. Key Features: designed for lifelong coverage; investment or interest-crediting options; flexible premium structures, subject to policy requirements; potential cash value accumulation; options for different death benefit structures, depending on the policy. Investment performance, policy charges and funding requirements can affect the policy's long-term sustainability.", to: '/financial-protection/life-insurance/universal-life-insurance', linkText: 'Explore Universal Life Insurance' },
+      parts: [
+        { cols: 3, cards: [
+          { title: 'Term Life Insurance',
+            text: ['Protection for a Specific Period', 'Term life insurance provides coverage for a selected period and can help protect your family during the years when financial responsibilities are highest.', "It may help provide financial support for mortgage payments, household expenses, outstanding debts and children's future needs.", 'Key Features:'],
+            items: ['Coverage for a defined period.', 'Generally lower initial premiums than permanent insurance.', 'Options for different coverage periods, depending on the insurer.', 'Renewal and conversion options may be available.'],
+            after: '[Explore Term Life Insurance →](/financial-protection/life-insurance/term-life-insurance)' },
+          { title: 'Whole Life Insurance',
+            text: ['Lifelong Protection With Long-Term Value', "Whole life insurance is designed to provide lifelong coverage while building cash value according to the policy's contractual features.", 'It may be considered for long-term family protection, estate planning and legacy objectives.', 'Key Features:'],
+            items: ['Designed for lifelong coverage.', 'Guaranteed premiums and cash values may be available.', 'Participating policies may receive dividends, which are not guaranteed.', 'Potential cash value accumulation.'],
+            after: '[Explore Whole Life Insurance →](/financial-protection/life-insurance/whole-life-insurance)' },
+          { title: 'Universal Life Insurance',
+            text: ['Permanent Protection With Investment Flexibility', 'Universal life insurance combines permanent life insurance coverage with an investment account component.', 'Depending on the policy, it may offer flexibility in premium payments and investment choices.', 'Key Features:'],
+            items: ['Designed for lifelong coverage.', 'Investment or interest-crediting options.', 'Flexible premium structures, subject to policy requirements.', 'Potential cash value accumulation.', 'Options for different death benefit structures, depending on the policy.'],
+            after: ["Investment performance, policy charges and funding requirements can affect the policy's long-term sustainability.", '[Explore Universal Life Insurance →](/financial-protection/life-insurance/universal-life-insurance)'] },
+        ] },
       ],
     } },
     { type: 'table', props: {
@@ -56,11 +72,8 @@ export default {
         ['Guarantees', 'Depend on contract', 'Contractual guarantees may apply', 'Depend on contract'],
         ['Common purpose', 'Temporary financial protection', 'Lifelong protection and long-term planning', 'Lifelong protection with investment flexibility'],
       ],
-      note: 'There is no universally better option. The appropriate choice depends on your financial responsibilities, budget, coverage needs and long-term objectives.',
-    } },
-    { type: 'text', props: {
-      bg: 'navy', title: 'Not Sure Which Type of Life Insurance Is Right for You?',
-      text: 'Book a Consultation.', linkText: 'Book a Consultation', linkHref: REVIEW,
+      closing: 'The appropriate choice depends on your financial responsibilities, budget, coverage needs and long-term objectives.',
+      cta: { text: 'Not Sure Which Type of Life Insurance Is Right for You?', label: 'Book a Consultation', href: REVIEW },
     } },
     { type: 'cards', props: {
       bg: 'grey', title: 'How Much Life Insurance Do You Need?',

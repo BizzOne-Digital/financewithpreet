@@ -24,7 +24,7 @@ export default {
       ],
       primaryCta: 'Book a Term Life Insurance Review', primaryHref: REVIEW,
       secondaryCta: 'Explore Life Insurance Options', secondaryHref: '#content',
-      image: 'https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=1400&q=80',
+      image: 'https://images.unsplash.com/photo-1484665754804-74b091211472?w=1600&q=80',
     } },
     { type: 'bullets', props: {
       title: 'What Is Term Life Insurance?',
@@ -43,19 +43,21 @@ export default {
         { title: 'Your Family Receives the Death Benefit', desc: 'If you pass away while the policy is active and the claim is payable, your designated beneficiary receives the death benefit. The benefit can help your family manage financial responsibilities during a difficult time.' },
       ],
     } },
-    { type: 'cards', props: {
-      title: 'Understanding Different Term Lengths', cols: 2,
+    { type: 'rich', props: {
+      title: 'Understanding Different Term Lengths',
       text: [
         'Choosing the right term is just as important as choosing the right coverage amount.',
         'The objective is to align your insurance protection with the period during which your family may have significant financial responsibilities.',
       ],
-      cards: [
-        { icon: '⏱️', title: '10-Year Term Life Insurance', desc: 'A shorter coverage period that may suit temporary financial obligations. Common considerations: short-term financial commitments; remaining mortgage obligations; temporary income protection needs; individuals approaching retirement.' },
-        { icon: '📆', title: '15-Year Term Life Insurance', desc: 'A medium-term option that may suit individuals with financial responsibilities expected to reduce over the next 15 years. Common considerations: mortgage repayment planning; children approaching financial independence; income protection during remaining working years.' },
-        { icon: '👨‍👩‍👧', title: '20-Year Term Life Insurance', desc: "A popular option for families with longer-term financial responsibilities. Common considerations: young families; mortgage protection; children's education and upbringing; income replacement during working years." },
-        { icon: '🏡', title: '25-Year or 30-Year Term Life Insurance', desc: 'Longer initial coverage periods may be suitable when financial responsibilities are expected to continue for many years. Common considerations: new homeowners with long mortgage amortizations; parents with young children; individuals looking for protection over an extended working period.' },
+      parts: [
+        { cards: [
+          { title: '10-Year Term Life Insurance', text: ['A shorter coverage period that may suit temporary financial obligations.', 'Common considerations:'], items: ['Short-term financial commitments.', 'Remaining mortgage obligations.', 'Temporary income protection needs.', 'Individuals approaching retirement.'] },
+          { title: '15-Year Term Life Insurance', text: ['A medium-term option that may suit individuals with financial responsibilities expected to reduce over the next 15 years.', 'Common considerations:'], items: ['Mortgage repayment planning.', 'Children approaching financial independence.', 'Income protection during remaining working years.'] },
+          { title: '20-Year Term Life Insurance', text: ['A popular option for families with longer-term financial responsibilities.', 'Common considerations:'], items: ['Young families.', 'Mortgage protection.', "Children's education and upbringing.", 'Income replacement during working years.'] },
+          { title: '25-Year or 30-Year Term Life Insurance', text: ['Longer initial coverage periods may be suitable when financial responsibilities are expected to continue for many years.', 'Common considerations:'], items: ['New homeowners with long mortgage amortizations.', 'Parents with young children.', 'Individuals looking for protection over an extended working period.'] },
+        ] },
       ],
-      closing: 'Available term lengths, eligibility and policy features vary by insurer. The right term should reflect your financial timeline rather than simply selecting the longest available option.',
+      closing: ['Available term lengths, eligibility and policy features vary by insurer.', 'The right term should reflect your financial timeline rather than simply selecting the longest available option.'],
     } },
     { type: 'cards', props: {
       bg: 'grey', title: 'How Much Term Life Insurance Do You Need?',
@@ -92,11 +94,11 @@ export default {
       bg: 'beige', title: 'Who Should Consider Term Life Insurance?',
       text: 'Term life insurance may be worth considering if you have financial responsibilities that will continue for a defined period.',
       cards: [
-        { icon: '🔑', title: 'First-Time Home Buyers', desc: 'A mortgage can create a significant financial obligation. Term life insurance may help provide funds for your family to manage the mortgage and other household expenses.' },
-        { icon: '👶', title: 'Young Families', desc: 'Parents often have financial responsibilities that extend over many years. Coverage can help provide financial support for children if a parent passes away.' },
+        { icon: '🔑', title: 'First-Time Home Buyers', desc: ['A mortgage can create a significant financial obligation.', 'Term life insurance may help provide funds for your family to manage the mortgage and other household expenses.'] },
+        { icon: '👶', title: 'Young Families', desc: ['Parents often have financial responsibilities that extend over many years.', 'Coverage can help provide financial support for children if a parent passes away.'] },
         { icon: '🤝', title: 'Individuals With Dependents', desc: 'If your spouse, children or other family members depend on your income, life insurance may help protect their financial well-being.' },
-        { icon: '💼', title: 'Business Owners', desc: 'Term insurance may be considered for temporary business obligations, including certain loan commitments or business continuity arrangements. The appropriate ownership and beneficiary structure should be reviewed carefully.' },
-        { icon: '🌅', title: 'Individuals Approaching Retirement', desc: 'You may still have mortgage debt, financial dependents or other obligations that require protection before retirement. A term policy may help cover those remaining responsibilities.' },
+        { icon: '💼', title: 'Business Owners', desc: ['Term insurance may be considered for temporary business obligations, including certain loan commitments or business continuity arrangements.', 'The appropriate ownership and beneficiary structure should be reviewed carefully.'] },
+        { icon: '🌅', title: 'Individuals Approaching Retirement', desc: ['You may still have mortgage debt, financial dependents or other obligations that require protection before retirement.', 'A term policy may help cover those remaining responsibilities.'] },
       ],
     } },
     { type: 'cards', props: {
@@ -110,7 +112,7 @@ export default {
         { icon: '♾️', title: 'Option 2 – Convert to Permanent Life Insurance', desc: "Some term policies include a conversion option. This may allow you to convert eligible coverage to a qualifying permanent insurance policy without new medical underwriting, provided you meet the policy's conversion conditions and deadlines. Conversion options vary by insurer and product." },
         { icon: '⏹️', title: 'Option 3 – Let Your Coverage End', desc: 'If you no longer need the protection, you may choose to let the policy end or cancel it according to the contract. Standard term life insurance does not return the premiums you have paid when coverage ends.' },
       ],
-      closing: 'Why Planning Ahead Matters: Your financial responsibilities may change significantly during the original term. Understanding renewal and conversion options at the time of purchase can help you make a more informed decision.',
+      closing: ['Why Planning Ahead Matters', 'Your financial responsibilities may change significantly during the original term.', 'Understanding renewal and conversion options at the time of purchase can help you make a more informed decision.'],
     } },
     { type: 'table', props: {
       bg: 'grey', title: 'Term Life Insurance vs Mortgage Life Insurance',

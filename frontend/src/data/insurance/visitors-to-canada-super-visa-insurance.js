@@ -27,7 +27,7 @@ export default {
       ],
       primaryCta: "Book a Visitors Insurance Consultation", primaryHref: CONSULT,
       secondaryCta: "Explore Options", secondaryHref: "#content",
-      image: "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1400&q=80",
+      image: "https://images.unsplash.com/photo-1593100126453-19b562a800c1?w=1600&q=80",
     } },
     { type: "bullets", props: {
       title: "Why Is Visitors to Canada Insurance Important?",
